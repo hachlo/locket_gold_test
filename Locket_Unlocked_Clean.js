@@ -774,11 +774,12 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
     //   MY_BASE/<id>.png        (khung 1080x1080, ô trong suốt)
     //   MY_BASE/<id>_icon.png   (icon 256x256)
     try {
-        var MY_BASE = "https://hachlo.github.io/photobooth";   // <-- ĐỔI thành đường dẫn của bạn, không có dấu / ở cuối
+        var MY_BASE = "https://hachlo.github.io/photobooth";
         var MY_FRAMES = [
             { id: "my_4o_01", vi: "Khung 4 Ô Hồng Của Tôi", en: "My Pink 4-Cell", c1: "#FF6FA5", c2: "#FFD1E3" }
             // thêm khung mới: { id: "my_4o_02", vi: "...", en: "...", c1: "#hex", c2: "#hex" },
         ];
+        var MY_VER = 2;   // tăng số này (3, 4...) khi đổi ảnh để app tải lại, tránh dùng bản cũ trong bộ nhớ đệm
         var SEC_VI = "Photobooth Của Tôi", SEC_EN = "My Photobooth";
 
         var cfgM = JSON.parse(obj.entries.camera_filter_config || "{}");
@@ -787,8 +788,8 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
         cfgM.sheet_filters = cfgM.sheet_filters || [];
         var ids = [];
         MY_FRAMES.forEach(function (m) {
-            var img = MY_BASE + "/" + m.id + ".png";
-            var ico = MY_BASE + "/" + m.id + "_icon.png";
+            var img = MY_BASE + "/" + m.id + ".png?v=" + MY_VER;
+            var ico = MY_BASE + "/" + m.id + "_icon.png?v=" + MY_VER;
             var entry = {
                 uid: m.id, id: m.id, name: m.vi, title: { en: m.en, vi: m.vi },
                 category: SEC_VI, prompt: m.en, style: "cutout", overlay: true,
