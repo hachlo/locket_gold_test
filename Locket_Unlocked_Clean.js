@@ -6,7 +6,7 @@ if (obj === null || typeof obj !== "object") { $done({}); } else {
 if (/locket/i.test(ua) || obj.entries || obj.state) {
     obj.Attention = "Chúc mừng bạn! Vui lòng không sử dụng chúng dưới mục đích thương mại!";
     obj.entries = obj.entries || {};
-    // Firebase bỏ qua entries nếu state là NO_CHANGE/EMPTY_CONFIG -> ép thành UPDATE
+
     if (obj.state !== "UPDATE") { obj.state = "UPDATE"; }
 
     Object.assign(obj.entries, {
