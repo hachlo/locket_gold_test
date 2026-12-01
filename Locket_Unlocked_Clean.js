@@ -3,7 +3,6 @@ var obj = null;
 try { obj = JSON.parse($response.body || "{}"); } catch (e) { obj = null; }
 if (obj === null || typeof obj !== "object") { $done({}); } else {
 
-// Áp dụng khi UA có "locket" HOẶC phản hồi đúng dạng Remote Config (có entries/state)
 if (/locket/i.test(ua) || obj.entries || obj.state) {
     obj.Attention = "Chúc mừng bạn! Vui lòng không sử dụng chúng dưới mục đích thương mại!";
     obj.entries = obj.entries || {};
@@ -776,11 +775,11 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
     try {
         var MY_BASE = "https://api.locketcamera.com/assets";   // tên miền app tin cậy; proxy sẽ chuyển hướng về GitHub (xem rule)
         var MY_FRAMES = [
-            { id: "my_4o_01", vi: "Khung 4 Ô Hồng Của Tôi", en: "My Pink 4-Cell", c1: "#FF6FA5", c2: "#FFD1E3" }
+            { id: "my_4o_01", vi: "Khung 4 Ô Hồng", en: "Pink 4-Cell", c1: "#FF6FA5", c2: "#FFD1E3" }
             // thêm khung mới: { id: "my_4o_02", vi: "...", en: "...", c1: "#hex", c2: "#hex" },
         ];
         var MY_VER = 2;   // tăng số này (3, 4...) khi đổi ảnh để app tải lại, tránh dùng bản cũ trong bộ nhớ đệm
-        var SEC_VI = "Photobooth Của Tôi", SEC_EN = "My Photobooth";
+        var SEC_VI = "Photobooth (beta)", SEC_EN = "Photobooth (beta)";
 
         var cfgM = JSON.parse(obj.entries.camera_filter_config || "{}");
         cfgM.remote_filters = cfgM.remote_filters || [];
