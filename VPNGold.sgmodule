@@ -16,4 +16,4 @@ pb_Log = type=http-response, pattern=^https:\/\/api\.locketcamera\.com\/generate
 ^https:\/\/api\.locketcamera\.com\/media\/pb_my_([^?\/]*)\.jpg(?:\?.*)?$ 'https://photobooth-compose.vercel.app/api/compose?k=$1' 302
 
 [MITM]
-hostname = %APPEND% api.revenuecat.com, raw.githubusercontent.com, firebaseremoteconfig.googleapis.com, api.locketcamera.com
+hostname = %APPEND% api.revenuecat.com, raw.githubusercontent.com, firebaseremoteconfig.googleapis.com, api.locketcamera.com, firebasestorage.googleapis.com
