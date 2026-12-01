@@ -1,13 +1,9 @@
 var ua = $request.headers["User-Agent"] || $request.headers["user-agent"] || "";
-var obj = {};
-try { obj = JSON.parse($response.body || "{}"); } catch (e) { obj = null; }
-if (obj === null) { $done({}); } else {
+var obj = JSON.parse($response.body);
 
 if (/locket/i.test(ua)) {
     obj.Attention = "Chúc mừng bạn! Vui lòng không sử dụng chúng dưới mục đích thương mại!";
     obj.entries = obj.entries || {};
-    // Firebase bỏ qua entries nếu state là NO_CHANGE/EMPTY_CONFIG -> ép cập nhật
-    if (obj.state === "NO_CHANGE" || obj.state === "EMPTY_CONFIG" || !obj.state) { obj.state = "UPDATE"; }
 
     Object.assign(obj.entries, {
         feature_gates: JSON.stringify({
@@ -769,4 +765,3 @@ if (/locket/i.test(ua)) {
 }
 
 $done({ body: JSON.stringify(obj) });
-}
