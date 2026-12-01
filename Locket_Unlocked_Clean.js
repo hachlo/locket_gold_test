@@ -643,6 +643,53 @@ if (/locket/i.test(ua)) {
         show_no_friends_bottom_sheet: "true",
         share_history_config: JSON.stringify({ prompt_enabled: true, fetching_enabled: true })
     });
+
+    // ===== Bật: Photobooth + Hẹn giờ chụp + Trả lời bằng ảnh =====
+    Object.assign(obj.entries, {
+        photobooth: "true",
+        photobooth_enabled: "true",
+        photo_booth_enabled: "true",
+        photobooth_camera_enabled: "true",
+        photobooth_strip_enabled: "true",
+        photobooth_button_enabled: "true",
+        photobooth_icon_enabled: "true",
+        grid_capture_enabled: "true",
+        multishot_enabled: "true",
+        multi_shot_enabled: "true",
+        camera_mode_options: JSON.stringify(["normal", "dual", "photobooth", "video"]),
+        camera_modes_list: JSON.stringify(["normal", "dual", "photobooth", "video"]),
+        timer_enabled: "true",
+        camera_timer: "true",
+        camera_timer_enabled: "true",
+        self_timer_enabled: "true",
+        camera_self_timer_enabled: "true",
+        photo_timer_enabled: "true",
+        capture_timer_enabled: "true",
+        countdown_timer: "true",
+        countdown_timer_enabled: "true",
+        countdown_enabled: "true",
+        camera_countdown_options: JSON.stringify([3, 5, 10]),
+        reply_moment_photo_enabled: "true",
+        photo_reply_enabled: "true",
+        moment_photo_reply_enabled: "true",
+        history_camera_reply_enabled: "true"
+    });
+
+    // Gộp thêm vào feature_gates và camera (giữ nguyên các giá trị cũ)
+    try {
+        var gates = JSON.parse(obj.entries.feature_gates || "{}");
+        ["photobooth", "photo_booth", "photobooth_mode", "photobooth_camera", "photobooth_strip",
+         "photobooth_button", "photobooth_icon", "grid_capture", "camera_mode", "camera_modes",
+         "camera_mode_button", "camera_timer", "countdown_timer", "timer", "countdown", "self_timer",
+         "reply_moment_photo", "direct_message_camera_reply", "photo_reply", "moment_photo_reply",
+         "reply_moment_with_photo", "history_photo_reply"].forEach(function (k) { gates[k] = "enabled"; });
+        obj.entries.feature_gates = JSON.stringify(gates);
+    } catch (e) {}
+    try {
+        var cam = JSON.parse(obj.entries.camera || "{}");
+        cam.timer = true; cam.self_timer = true; cam.countdown_timer = true;
+        obj.entries.camera = JSON.stringify(cam);
+    } catch (e) {}
 }
 
 $done({ body: JSON.stringify(obj) });
