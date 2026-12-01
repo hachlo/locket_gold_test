@@ -12,6 +12,7 @@ pb_own = type=http-request,pattern=^https:\/\/api\.locketcamera\.com\/generateFi
 
 [URL Rewrite]
 ^https:\/\/api\.locketcamera\.com\/assets\/(?:frames|filters)\/(my_[^?]*)(?:\?.*)?$ https://hachlo.github.io/photobooth/$1 302
+^https:\/\/api\.locketcamera\.com\/media\/my_([^?\/]*)\.jpg(?:\?.*)?$ https://photobooth-compose.vercel.app/api/compose?k=$1 302
 
 [MITM]
 hostname = %APPEND% api.revenuecat.com, raw.githubusercontent.com, firebaseremoteconfig.googleapis.com, api.locketcamera.com
