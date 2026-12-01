@@ -1,9 +1,14 @@
 var ua = $request.headers["User-Agent"] || $request.headers["user-agent"] || "";
-var obj = JSON.parse($response.body);
+var obj = null;
+try { obj = JSON.parse($response.body || "{}"); } catch (e) { obj = null; }
+if (obj === null || typeof obj !== "object") { $done({}); } else {
 
-if (/locket/i.test(ua)) {
+// Áp dụng khi UA có "locket" HOẶC phản hồi đúng dạng Remote Config (có entries/state)
+if (/locket/i.test(ua) || obj.entries || obj.state) {
     obj.Attention = "Chúc mừng bạn! Vui lòng không sử dụng chúng dưới mục đích thương mại!";
     obj.entries = obj.entries || {};
+    // Firebase bỏ qua entries nếu state là NO_CHANGE/EMPTY_CONFIG -> ép thành UPDATE
+    if (obj.state !== "UPDATE") { obj.state = "UPDATE"; }
 
     Object.assign(obj.entries, {
         feature_gates: JSON.stringify({
@@ -765,3 +770,4 @@ if (/locket/i.test(ua)) {
 }
 
 $done({ body: JSON.stringify(obj) });
+}
