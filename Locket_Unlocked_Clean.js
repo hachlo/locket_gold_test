@@ -691,6 +691,61 @@ if (/locket/i.test(ua)) {
         obj.entries.camera = JSON.stringify(cam);
     } catch (e) {}
 
+
+    // ===== Giao diện camera mới: viewfinder + hẹn giờ + photobooth (theo RemoteConfig c9d7d0aa) =====
+    Object.assign(obj.entries, {
+        ai_looks: "true",
+        ai_looks_enabled: "true",
+        camera_controls: "true",
+        camera_controls_redesign: "true",
+        camera_looks_enabled: "true",
+        camera_lut: "true",
+        camera_lut_enabled: "true",
+        camera_luts: "true",
+        camera_luts_enabled: "true",
+        camera_mode: "true",
+        camera_mode_button: "true",
+        camera_mode_button_enabled: "true",
+        camera_mode_enabled: "true",
+        camera_mode_picker: "true",
+        camera_mode_picker_enabled: "true",
+        camera_mode_selector: "true",
+        camera_mode_selector_enabled: "true",
+        camera_modes: "true",
+        camera_modes_enabled: "true",
+        camera_presets_enabled: "true",
+        camera_ultra_wide_enabled: "true",
+        camera_viewfinder_controls: "true",
+        camera_viewfinder_controls_enabled: "true",
+        camera_volume_button_enabled: "true",
+        camera_zoom_controls_enabled: "true",
+        camera_zoom_enabled: "true",
+        layout_picker_enabled: "true",
+        locket_looks: "true",
+        locket_looks_enabled: "true",
+        looks: "true",
+        looks_enabled: "true",
+        viewfinder_controls: "true",
+        viewfinder_controls_enabled: "true",
+        viewfinder_redesign: "true",
+        viewfinder_redesign_enabled: "true",
+        zoom_controls: "true",
+        zoom_controls_enabled: "true",
+        zoom_selector_enabled: "true"
+    });
+    try {
+        var g = JSON.parse(obj.entries.feature_gates || "{}");
+        var go = JSON.parse(obj.entries.feature_gates_override || "{}");
+        ["ai_looks", "aspect_ratio", "aspect_ratio_picker", "beauty_filter", "beauty_filters", "camera_color_filter", "camera_color_filters", "camera_controls", "camera_controls_redesign", "camera_controls_v2", "camera_filter", "camera_filter_palette", "camera_filter_sheet", "camera_filters", "camera_looks", "camera_lut", "camera_luts", "camera_mode", "camera_mode_button", "camera_mode_picker", "camera_mode_selector", "camera_mode_toggle", "camera_modes", "camera_modes_picker", "camera_presets", "camera_style_filter", "camera_style_filters", "camera_timer", "camera_ultra_wide", "camera_viewfinder_controls", "camera_zoom", "countdown", "countdown_timer", "custom_looks", "direct_message_camera_reply", "face_filter", "face_filters", "grid_capture", "history_activity_reply", "history_photo_reply", "layout_picker", "locket_looks", "looks", "moment_photo_reply", "overlay_navigator", "overlay_navigator_enabled", "overlay_picker", "overlay_picker_enabled", "overlays", "photo_booth", "photo_reply", "photobooth", "photobooth_button", "photobooth_camera", "photobooth_icon", "photobooth_mode", "photobooth_strip", "presets", "reply_moment_photo", "reply_moment_with_photo", "self_timer", "style_filter", "style_filters", "timer", "viewfinder_controls", "viewfinder_redesign", "zoom", "zoom_controls", "zoom_selector"].forEach(function (k) { g[k] = "enabled"; go[k] = "enabled"; });
+        obj.entries.feature_gates = JSON.stringify(g);
+        obj.entries.feature_gates_override = JSON.stringify(go);
+    } catch (e) {}
+    try {
+        var cam = JSON.parse(obj.entries.camera || "{}");
+        var add = {"ultra_wide": true, "ultraWide": true, "telephoto": true, "lanczos": true, "srgb": true, "flash_button": true, "flashButton": true, "volume_button": true, "volumeButton": true, "filters": true, "looks": true, "camera_filter": true, "microphone": true, "microphone_button": true, "microphoneButton": true, "camera_microphone": true, "cameraMicrophone": true, "camera_microphone_enabled": true, "cameraMicrophoneEnabled": true, "video_sound": true, "videoSound": true, "sound": true, "audio": true, "audio_enabled": true, "sound_enabled": true, "record_audio": true, "timer": true, "self_timer": true, "countdown_timer": true};
+        Object.keys(add).forEach(function (k) { if (!(k in cam)) cam[k] = add[k]; });
+        obj.entries.camera = JSON.stringify(cam);
+    } catch (e) {}
 }
 
 $done({ body: JSON.stringify(obj) });
