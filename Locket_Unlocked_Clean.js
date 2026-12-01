@@ -3,10 +3,11 @@ var obj = null;
 try { obj = JSON.parse($response.body || "{}"); } catch (e) { obj = null; }
 if (obj === null || typeof obj !== "object") { $done({}); } else {
 
+// Áp dụng khi UA có "locket" HOẶC phản hồi đúng dạng Remote Config (có entries/state)
 if (/locket/i.test(ua) || obj.entries || obj.state) {
     obj.Attention = "Chúc mừng bạn! Vui lòng không sử dụng chúng dưới mục đích thương mại!";
     obj.entries = obj.entries || {};
-
+    // Firebase bỏ qua entries nếu state là NO_CHANGE/EMPTY_CONFIG -> ép thành UPDATE
     if (obj.state !== "UPDATE") { obj.state = "UPDATE"; }
 
     Object.assign(obj.entries, {
@@ -648,6 +649,7 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
         share_history_config: JSON.stringify({ prompt_enabled: true, fetching_enabled: true })
     });
 
+    // ===== Bật: Photobooth + Hẹn giờ chụp + Trả lời bằng ảnh =====
     Object.assign(obj.entries, {
         photobooth: "true",
         photobooth_enabled: "true",
@@ -678,6 +680,7 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
         history_camera_reply_enabled: "true"
     });
 
+    // Gộp thêm vào feature_gates và camera (giữ nguyên các giá trị cũ)
     try {
         var gates = JSON.parse(obj.entries.feature_gates || "{}");
         ["photobooth", "photo_booth", "photobooth_mode", "photobooth_camera", "photobooth_strip",
@@ -694,6 +697,7 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
     } catch (e) {}
 
 
+    // ===== Giao diện camera mới: viewfinder + hẹn giờ + photobooth (theo RemoteConfig c9d7d0aa) =====
     Object.assign(obj.entries, {
         ai_looks: "true",
         ai_looks_enabled: "true",
@@ -748,6 +752,7 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
         obj.entries.camera = JSON.stringify(cam);
     } catch (e) {}
 
+    // ===== Chọn kiểu máy ảnh (Digicam / Film / Instant...) + bộ lọc kiểu (theo RemoteConfig c9d7d0aa) =====
     Object.assign(obj.entries, {
         camera_styles_enabled: "true",
         camera_style_filters: "true",
@@ -771,11 +776,11 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
     try {
         var MY_BASE = "https://api.locketcamera.com/assets";   // tên miền app tin cậy; proxy sẽ chuyển hướng về GitHub (xem rule)
         var MY_FRAMES = [
-            { id: "my_4o_01", vi: "Khung 4 Ô Hồng", en: "Pink 4-Cell", c1: "#FF6FA5", c2: "#FFD1E3" }
+            { id: "my_4o_01", vi: "Khung 4 Ô Hồng Của Tôi", en: "My Pink 4-Cell", c1: "#FF6FA5", c2: "#FFD1E3" }
             // thêm khung mới: { id: "my_4o_02", vi: "...", en: "...", c1: "#hex", c2: "#hex" },
         ];
         var MY_VER = 2;   // tăng số này (3, 4...) khi đổi ảnh để app tải lại, tránh dùng bản cũ trong bộ nhớ đệm
-        var SEC_VI = "Photobooth (beta)", SEC_EN = "Photobooth (beta)";
+        var SEC_VI = "Photobooth Của Tôi", SEC_EN = "My Photobooth";
 
         var cfgM = JSON.parse(obj.entries.camera_filter_config || "{}");
         cfgM.remote_filters = cfgM.remote_filters || [];
