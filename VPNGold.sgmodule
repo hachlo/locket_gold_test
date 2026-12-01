@@ -6,10 +6,7 @@ revenuecat = type=http-response, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(r
 deleteHeader = type=http-request, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers), script-path=https://raw.githubusercontent.com/hachlo/locket_gold_test/refs/heads/Module/del_header.js, timeout=60
 locket_rc = type=http-response, pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+, script-path=https://raw.githubusercontent.com/hachlo/locket_gold_test/refs/heads/Module/Locket_Unlocked_Clean.js, requires-body=true, max-size=-1, timeout=60
 locket_rc_us = type=http-request, pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/namespaces\/firebase:fetch, requires-body=1, max-size=0, script-path=https://raw.githubusercontent.com/hachlo/locket_gold_test/refs/heads/Module/Locket_rc_us.js, timeout=10
-#cap_req = type=http-request,pattern=^https:\/\/api\.locketcamera\.com\/generateFilteredImage,requires-body=1,max-size=0,script-path=https://hachlo.github.io/photobooth/cap.js
-#cap_res = type=http-response,pattern=^https:\/\/api\.locketcamera\.com\/generateFilteredImage,requires-body=1,max-size=0,script-path=https://hachlo.github.io/photobooth/cap.js
 pb_own = type=http-request,pattern=^https:\/\/api\.locketcamera\.com\/generateFilteredImage,requires-body=1,max-size=0,script-path=https://hachlo.github.io/photobooth/Locket_PB_Own.js
-pb_own = type=http-response, pattern=^https:\/\/api\.locketcamera\.com\/generateFilteredImage, script-path=https://hachlo.github.io/photobooth/Locket_PB_Own.js, requires-body=true, max-size=0
 
 [URL Rewrite]
 ^https:\/\/api\.locketcamera\.com\/assets\/(?:frames|filters)\/(my_[^?]*)(?:\?.*)?$ https://hachlo.github.io/photobooth/$1 302
