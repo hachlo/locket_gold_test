@@ -746,6 +746,21 @@ if (/locket/i.test(ua)) {
         Object.keys(add).forEach(function (k) { if (!(k in cam)) cam[k] = add[k]; });
         obj.entries.camera = JSON.stringify(cam);
     } catch (e) {}
+
+    // ===== Chọn kiểu máy ảnh (Digicam / Film / Instant...) + bộ lọc kiểu (theo RemoteConfig c9d7d0aa) =====
+    Object.assign(obj.entries, {
+        camera_styles_enabled: "true",
+        camera_style_filters: "true",
+        style_filters: "true",
+        style_filters_enabled: "true",
+        camera_theme_enabled: "true",
+        gold_camera_themes: "true",
+        camera_themes: "[{\"uid\": \"gold\", \"title\": \"Gold\", \"background\": \"#1C1A17\", \"foreground\": \"#FFFFFF\", \"accent\": \"#E5C158\"}, {\"uid\": \"hotToGo\", \"title\": \"Hot To Go\", \"background\": \"#2A0B12\", \"foreground\": \"#FFFFFF\", \"accent\": \"#FF4D4D\"}, {\"uid\": \"sunrise\", \"title\": \"Sunrise\", \"background\": \"#2A120A\", \"foreground\": \"#FFFFFF\", \"accent\": \"#FF9E2C\"}, {\"uid\": \"jewelry\", \"title\": \"Jewelry\", \"background\": \"#241A08\", \"foreground\": \"#FFFFFF\", \"accent\": \"#FFB800\"}, {\"uid\": \"mist\", \"title\": \"Mist\", \"background\": \"#1E242B\", \"foreground\": \"#FFFFFF\", \"accent\": \"#94A3B8\"}, {\"uid\": \"sea\", \"title\": \"Sea\", \"background\": \"#082220\", \"foreground\": \"#FFFFFF\", \"accent\": \"#14B8A6\"}, {\"uid\": \"neptune\", \"title\": \"Neptune\", \"background\": \"#0A1931\", \"foreground\": \"#FFFFFF\", \"accent\": \"#38BDF8\"}, {\"uid\": \"goulash\", \"title\": \"Goulash\", \"background\": \"#28110B\", \"foreground\": \"#FFFFFF\", \"accent\": \"#EA580C\"}, {\"uid\": \"orbit\", \"title\": \"Orbit\", \"background\": \"#1B0B2E\", \"foreground\": \"#FFFFFF\", \"accent\": \"#A855F7\"}, {\"uid\": \"bubbleGum\", \"title\": \"Bubble Gum\", \"background\": \"#2B0C1E\", \"foreground\": \"#FFFFFF\", \"accent\": \"#F472B6\"}, {\"uid\": \"cloud\", \"title\": \"Cloud\", \"background\": \"#18222D\", \"foreground\": \"#FFFFFF\", \"accent\": \"#7DD3FC\"}, {\"uid\": \"crystal\", \"title\": \"Crystal\", \"background\": \"#082026\", \"foreground\": \"#FFFFFF\", \"accent\": \"#22D3EE\"}, {\"uid\": \"midnight\", \"title\": \"Midnight\", \"background\": \"#09090B\", \"foreground\": \"#FFFFFF\", \"accent\": \"#CBD5E1\"}]",
+        camera_filter_palette: "true",
+        camera_filter_palette_enabled: "true",
+        overlay_picker_enabled: "true",
+        presets_enabled: "true"
+    });
 }
 
 $done({ body: JSON.stringify(obj) });
