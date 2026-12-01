@@ -778,7 +778,7 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
             { id: "my_4o_01", vi: "Khung 4 Ô Hồng", en: "Pink 4-Cell", c1: "#FF6FA5", c2: "#FFD1E3" }
             // thêm khung mới: { id: "my_4o_02", vi: "...", en: "...", c1: "#hex", c2: "#hex" },
         ];
-        var MY_VER = 3;   // tăng số này (3, 4...) khi đổi ảnh để app tải lại, tránh dùng bản cũ trong bộ nhớ đệm
+        var MY_VER = 2;   // tăng số này (3, 4...) khi đổi ảnh để app tải lại, tránh dùng bản cũ trong bộ nhớ đệm
         var SEC_VI = "Photobooth (beta)", SEC_EN = "Photobooth (beta)";
 
         var cfgM = JSON.parse(obj.entries.camera_filter_config || "{}");
