@@ -691,32 +691,6 @@ if (/locket/i.test(ua)) {
         obj.entries.camera = JSON.stringify(cam);
     } catch (e) {}
 
-    // ===== Điều khiển viewfinder (nơi chứa nút chế độ chụp / hẹn giờ) =====
-    Object.assign(obj.entries, {
-        camera_viewfinder_controls: "true",
-        camera_viewfinder_controls_enabled: "true",
-        camera_controls: "true",
-        camera_controls_redesign: "true",
-        camera_mode: "true",
-        camera_modes_enabled: "true",
-        camera_mode_enabled: "true",
-        camera_mode_button_enabled: "true",
-        camera_mode_picker_enabled: "true",
-        camera_mode_selector_enabled: "true"
-    });
-    try {
-        var ov = JSON.parse(obj.entries.feature_gates_override || "{}");
-        ["camera_viewfinder_controls", "viewfinder_controls", "viewfinder_redesign", "cameraViewfinderControls",
-         "camera_controls", "camera_controls_v2", "camera_controls_redesign", "camera_mode", "camera_modes",
-         "camera_mode_button", "camera_mode_picker", "camera_mode_selector", "camera_modes_picker",
-         "camera_mode_toggle", "layout_picker", "aspect_ratio_picker", "aspect_ratio",
-         "photobooth", "photo_booth", "photobooth_mode", "camera_timer", "countdown_timer", "timer",
-         "countdown", "self_timer"].forEach(function (k) { ov[k] = "enabled"; });
-        obj.entries.feature_gates_override = JSON.stringify(ov);
-        var g2 = JSON.parse(obj.entries.feature_gates || "{}");
-        Object.keys(ov).forEach(function (k) { g2[k] = ov[k]; });
-        obj.entries.feature_gates = JSON.stringify(g2);
-    } catch (e) {}
 }
 
 $done({ body: JSON.stringify(obj) });
