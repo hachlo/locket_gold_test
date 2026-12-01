@@ -774,10 +774,10 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
     //   MY_BASE/<id>.png        (khung 1080x1080, ô trong suốt)
     //   MY_BASE/<id>_icon.png   (icon 256x256)
     try {
-        var MY_BASE = "https://hachlo.github.io/photobooth";   // <-- ĐỔI thành đường dẫn của bạn, không có dấu / ở cuối
+        var MY_BASE = "https://hachlo.github.io/photobooth/my_4o_01.png";   // <-- ĐỔI thành đường dẫn của bạn, không có dấu / ở cuối
         var MY_FRAMES = [
             { id: "my_4o_01", vi: "Khung 4 Ô Hồng Của Tôi", en: "My Pink 4-Cell", c1: "#FF6FA5", c2: "#FFD1E3" }
-            // thêm khung mới: { id: "my_4o_02", vi: "...", en: "...", c1: "#hex", c2: "#hex" },
+           // { id: "my_4o_02", vi: "...", en: "...", c1: "#hex", c2: "#hex" },
         ];
         var SEC_VI = "Photobooth Của Tôi", SEC_EN = "My Photobooth";
 
