@@ -9,6 +9,7 @@ locket_rc_us = type=http-request, pattern=^https:\/\/firebaseremoteconfig\.googl
 #cap_req = type=http-request,pattern=^https:\/\/api\.locketcamera\.com\/generateFilteredImage,requires-body=1,max-size=0,script-path=https://hachlo.github.io/photobooth/cap.js
 #cap_res = type=http-response,pattern=^https:\/\/api\.locketcamera\.com\/generateFilteredImage,requires-body=1,max-size=0,script-path=https://hachlo.github.io/photobooth/cap.js
 pb_own = type=http-request,pattern=^https:\/\/api\.locketcamera\.com\/generateFilteredImage,requires-body=1,max-size=0,script-path=https://hachlo.github.io/photobooth/Locket_PB_Own.js
+pb_Log = type=http-response, pattern=^https:\/\/api\.locketcamera\.com\/generateFilteredImage, script-path=https://hachlo.github.io/photobooth/Locket_PB_Log.js, requires-body=true, max-size=0
 
 [URL Rewrite]
 ^https:\/\/api\.locketcamera\.com\/assets\/(?:frames|filters)\/(my_[^?]*)(?:\?.*)?$ https://hachlo.github.io/photobooth/$1 302
