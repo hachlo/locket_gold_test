@@ -332,10 +332,10 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
     section: "💌 Hỏi Ẩn Danh",
     items: [
         {
-            overlay_id: "caption:ngl_anonymous_v2",
+            overlay_id: "caption:ngl_anonymous_v3",
             source: "remote",
             caption: {
-                type: "static_content",
+                type: "link",
                 background: {
                     colors: ["#EC4899", "#9333EA"]
                 },
