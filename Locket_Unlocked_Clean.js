@@ -347,7 +347,7 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
                 text: "Hỏi Ẩn Danh (NGL)",
                 text_color: "#FFFFFF",
                 payload: {
-                    url: "https://locket-cukl5s15q-photobooth-compose.vercel.app/"
+                    url: "https://locket-ngl.vercel.app/"
                 }
             }
         }
