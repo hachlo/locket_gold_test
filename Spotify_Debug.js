@@ -1,21 +1,30 @@
 
-var body = $response.body || "{}";
-
 try {
-    var obj = JSON.parse(body);
+    var obj = JSON.parse($response.body || "{}");
     var data = obj.result || obj.data || obj;
 
-    var keys = Object.keys(data);
+    var debug = {
+        artist: data.artist,
+        image_url: data.image_url,
+        isrc: data.isrc,
+        preview_url: data.preview_url,
+        song_name: data.song_name,
+        spotify_url: data.spotify_url,
+        status: data.status
+    };
 
-    console.log("[Spotify Debug] Fields: " + keys.join(", "));
+    var output = JSON.stringify(debug, null, 2);
+
+    console.log(output);
 
     $notification.post(
-        "Spotify Debug",
-        "Đã nhận dữ liệu bài hát",
-        keys.join(", ")
+        "Spotify Debug V2",
+        "Music Caption Data",
+        output
     );
+
 } catch (e) {
-    console.log("[Spotify Debug] Error: " + e.message);
+    console.log("Error: " + e.message);
 }
 
 $done({});
