@@ -349,7 +349,7 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
                     vn: "Hỏi Ẩn Danh (NGL)"
                 },
                 text_color: "#FFFFFF",
-                type: "static_content",
+                type: "link",
                 url: "https://locket-cukl5s15q-photobooth-compose.vercel.app/"
             }
         }
