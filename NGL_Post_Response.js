@@ -6,16 +6,12 @@ try {
     var debug = {
         http_status: $response.status || $response.statusCode,
         result_status: result.status,
-        message: result.message,
-        error: result.error,
-        reason: result.reason,
-        code: result.code,
-        result_keys: Object.keys(result)
+        errors: result.errors || []
     };
 
     $notification.post(
-        "NGL Post Response V2",
-        "Chi tiết lỗi",
+        "NGL Post Response V3",
+        "Chi tiết lỗi máy chủ",
         JSON.stringify(debug, null, 2)
     );
 
