@@ -335,7 +335,7 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
             overlay_id: "caption:ngl_anonymous_v2",
             source: "remote",
             caption: {
-                type: "link",
+                type: "static_content",
                 background: {
                     colors: ["#EC4899", "#9333EA"]
                 },
