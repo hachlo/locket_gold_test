@@ -335,6 +335,7 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
             overlay_id: "caption:ngl_anonymous",
             source: "remote",
             caption: {
+                type: "link",
                 background: {
                     colors: ["#EC4899", "#9333EA"]
                 },
@@ -344,17 +345,15 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
                 },
                 max_lines: 1,
                 text: "Hỏi Ẩn Danh (NGL)",
-                localized_text: {
-                    en: "Ask me anonymously",
-                    vn: "Hỏi Ẩn Danh (NGL)"
-                },
                 text_color: "#FFFFFF",
-                type: "link",
-                url: "https://locket-cukl5s15q-photobooth-compose.vercel.app/"
+                payload: {
+                    url: "https://locket-cukl5s15q-photobooth-compose.vercel.app/"
+                }
             }
         }
     ]
 },
+
 
             {
                 section: "🎨 General",
