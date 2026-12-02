@@ -1,28 +1,26 @@
 
 try {
     var obj = JSON.parse($response.body || "{}");
-    var error = obj.error || {};
+    var result = obj.result || {};
 
     var debug = {
         http_status: $response.status || $response.statusCode,
-        error_code: error.code,
-        error_status: error.status,
-        error_message: error.message,
-        result_status: obj.result && obj.result.status,
-        response_keys: Object.keys(obj)
+        result_status: result.status,
+        message: result.message,
+        error: result.error,
+        reason: result.reason,
+        code: result.code,
+        result_keys: Object.keys(result)
     };
 
     $notification.post(
-        "NGL Post Response",
-        "Kết quả gửi ảnh",
+        "NGL Post Response V2",
+        "Chi tiết lỗi",
         JSON.stringify(debug, null, 2)
     );
+
 } catch (e) {
-    $notification.post(
-        "NGL Post Response",
-        "Lỗi đọc phản hồi",
-        e.message
-    );
+    console.log("NGL Debug: " + e.message);
 }
 
 $done({});
