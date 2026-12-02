@@ -776,7 +776,8 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
         var MY_BASE = "https://api.locketcamera.com/assets";
         var MY_FRAMES = [
             { id: "my_4o_01", vi: "Khung 4 Ô Hồng", en: "Pink 4-Cell", c1: "#FF6FA5", c2: "#FFD1E3" },
-            { id: "my_hk_01", vi: "Khung Polaroid Hồng", en: "Pink Polaroid", c1: "#FF8FB5", c2: "#FFD6E4" }
+            { id: "my_hk_01", vi: "Khung Polaroid Hồng", en: "Pink Polaroid", c1: "#FF8FB5", c2: "#FFD6E4" },
+            { id: "my_toion_01", vi: "Chữ Tôi Ổn", en: "I'm Fine", c1: "#5A4A3C", c2: "#A8683C" }
             // thêm khung mới: { id: "my_4o_02", vi: "...", en: "...", c1: "#hex", c2: "#hex" },
         ];
         var MY_VER = 2;   // tăng số này (3, 4...) khi đổi ảnh để app tải lại, tránh dùng bản cũ trong bộ nhớ đệm
