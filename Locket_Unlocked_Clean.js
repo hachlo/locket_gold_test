@@ -327,6 +327,35 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
             "good_morning", "goodnight", "ootd", "miss_you", "custom", "halloween_2026"
         ]),
         overlay_items: JSON.stringify([
+            
+{
+    section: "💌 Hỏi Ẩn Danh",
+    items: [
+        {
+            overlay_id: "caption:ngl_anonymous",
+            source: "remote",
+            caption: {
+                background: {
+                    colors: ["#EC4899", "#9333EA"]
+                },
+                icon: {
+                    data: "💌",
+                    type: "emoji"
+                },
+                max_lines: 1,
+                text: "Hỏi Ẩn Danh (NGL)",
+                localized_text: {
+                    en: "Ask me anonymously",
+                    vn: "Hỏi Ẩn Danh (NGL)"
+                },
+                text_color: "#FFFFFF",
+                type: "link",
+                url: "https://locket-cukl5s15q-photobooth-compose.vercel.app/"
+            }
+        }
+    ]
+},
+
             {
                 section: "🎨 General",
                 items: [
