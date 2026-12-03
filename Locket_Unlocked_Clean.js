@@ -328,38 +328,6 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
         ]),
         overlay_items: JSON.stringify([
             
-
-{
-    section: "💌 Hỏi Ẩn Danh",
-    items: [
-        {
-            overlay_id: "caption:ngl_anonymous_v2",
-            source: "remote",
-            caption: {
-                type: "music",
-                background: {
-                    colors: ["#EC4899", "#9333EA"]
-                },
-                icon: {
-                    data: "💌",
-                    type: "emoji"
-                },
-                max_lines: 1,
-                text: "NGL",
-                text_color: "#FFFFFF",
-                payload: {
-                    song_title: "Tìm Lại Bầu Trời",
-                    artist: "Tuấn Hưng",
-                    isrc: "VNR011024309",
-                    spotify_url: "https://open.spotify.com/track/6yzR1NyNiAs7FzKJIijEqm",
-                    preview_url: "https://p.scdn.co/mp3-preview/bf638a35e2fce79be0c95a436427acadd0b9759d?cid=f71c515954d84560944cf58409f374a8"
-                }
-            }
-        }
-    ]
-},
-
-
             {
                 section: "🎨 General",
                 items: [
