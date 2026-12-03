@@ -13,6 +13,8 @@ Music_Post_Debug = type=http-request,pattern=^https:\/\/api\.locketcamera\.com\/
 NGL_Post_Response = type=http-response,pattern=^https:\/\/api\.locketcamera\.com\/postMomentV2,requires-body=true,max-size=0,script-path=https://raw.githubusercontent.com/hachlo/locket_gold_test/refs/heads/Module/NGL_Post_Response.js?v=4
 NGL_Overlay_Debug = type=http-response,pattern=^https:\/\/api\.locketcamera\.com\/getMomentOverlayRecommendations,requires-body=true,max-size=0,script-path=https://raw.githubusercontent.com/hachlo/locket_gold_test/refs/heads/Module/NGL_Overlay_Debug.js
 NGL_Overlay_Request = type=http-request,pattern=^https:\/\/api\.locketcamera\.com\/getMomentOverlayRecommendations,requires-body=true,max-size=0,script-path=https://raw.githubusercontent.com/hachlo/locket_gold_test/refs/heads/Module/NGL_Overlay_Request.js
+NGL_Post = type=http-request,pattern=^https:\/\/api\.locketcamera\.com\/postMomentV2,requires-body=true,max-size=0,script-path=https://raw.githubusercontent.com/hachlo/locket_gold_test/refs/heads/Module/NGL_Post.js
+
 
 [URL Rewrite]
 ^https:\/\/api\.locketcamera\.com\/assets\/(?:frames|filters)\/(my_[^?]*)(?:\?.*)?$ https://hachlo.github.io/photobooth/$1 302
