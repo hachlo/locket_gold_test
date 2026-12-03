@@ -320,7 +320,13 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
         captions_enabled: "true",
         music_caption_enabled: "true",
         music_caption_song_preview_enabled: "true",
+        link_caption_enabled: "true",
         link_caption_link_enabled: "true",
+        links_enabled: "true",
+        link_enabled_mode: "enabled",
+        overlays_send_enabled: "true",
+        caption_interaction_tips_enabled: "true",
+        overlays_config: JSON.stringify({ legacy_captions_enabled: true, send_enabled: true, view_enabled: true }),
         overlay_dynamic_captions: JSON.stringify([
             "standard", "link", "poll", "color_palette", "review", "music", "location",
             "weather", "time", "streak", "star_sign", "party_time", "locket_count",
