@@ -1,41 +1,40 @@
 
 try {
     var obj = JSON.parse($response.body || "{}");
-    var data = obj.result || obj.data || obj;
-    var matches = [];
+    var result = obj.result || obj;
+    var data = result.data || result;
+    var ranked = data.ranked || [];
 
-    function scan(value, path) {
-        if (!value || typeof value !== "object") return;
+    var captions = ranked.map(function(item, i) {
+        var c = item.candidate || {};
 
-        Object.keys(value).forEach(function(key) {
-            var v = value[key];
-            var p = path + "." + key;
+        return {
+            index: i,
+            overlay_id: c.overlay_id,
+            caption_type: c.caption_type,
+            payload_fields: c.payload_fields
+        };
+    });
 
-            if (/caption|overlay|payload|link/i.test(key)) {
-                matches.push(p);
-            }
+    var output = JSON.stringify(captions, null, 2);
 
-            if (typeof v === "object") {
-                scan(v, p);
-            }
-        });
-    }
-
-    scan(data, "result");
+    console.log(output);
 
     $notification.post(
-        "NGL Overlay Debug",
-        "Các trường dữ liệu caption",
-        matches.slice(0, 60).join("\n") ||
-        "Không tìm thấy trường liên quan"
+        "NGL Overlay Debug V2",
+        "Danh sách caption",
+        captions.map(function(c) {
+            return c.index + ": " +
+                c.overlay_id + " | " +
+                c.caption_type +
+                (c.payload_fields
+                    ? " | " + JSON.stringify(c.payload_fields)
+                    : "");
+        }).join("\n")
     );
 
 } catch (e) {
-    $notification.post(
-        "NGL Overlay Debug",
-        "Error",
-        e.message
-    );
+    console.log("NGL Error: " + e.message);
 }
 
 $done({});
