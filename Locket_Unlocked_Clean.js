@@ -816,7 +816,6 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
     } catch (e) {}
 }
 
-    e.message);
 
 $done({ body: JSON.stringify(obj) });
 }
