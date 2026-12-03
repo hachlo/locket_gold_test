@@ -5,32 +5,21 @@ try {
     var data = result.data || result;
     var ranked = data.ranked || [];
 
-    var captions = ranked.map(function(item, i) {
+    var links = ranked.filter(function(item) {
         var c = item.candidate || {};
 
-        return {
-            index: i,
-            overlay_id: c.overlay_id,
-            caption_type: c.caption_type,
-            payload_fields: c.payload_fields
-        };
+        return c.caption_type === "link" ||
+            /ngl|link/i.test(c.overlay_id || "");
     });
 
-    var output = JSON.stringify(captions, null, 2);
+    var output = JSON.stringify(links, null, 2);
 
-    console.log(output);
+    console.log("[NGL Overlay V3] " + output);
 
     $notification.post(
-        "NGL Overlay Debug V2",
-        "Danh sách caption",
-        captions.map(function(c) {
-            return c.index + ": " +
-                c.overlay_id + " | " +
-                c.caption_type +
-                (c.payload_fields
-                    ? " | " + JSON.stringify(c.payload_fields)
-                    : "");
-        }).join("\n")
+        "NGL Overlay Debug V3",
+        "Chi tiết Link Caption",
+        output
     );
 
 } catch (e) {
