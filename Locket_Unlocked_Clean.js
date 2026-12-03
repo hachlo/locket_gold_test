@@ -816,24 +816,7 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
     } catch (e) {}
 }
 
-    
-try {
-    var sections = JSON.parse(obj.entries.overlay_items || "[]");
-
-    sections.forEach(function(section) {
-        (section.items || []).forEach(function(item) {
-            if (item.overlay_id === "caption:ngl_anonymous_v2") {
-                $notification.post(
-                    "NGL Config V2",
-                    "Đã chạy cấu hình mới",
-                    JSON.stringify(item.caption, null, 2)
-                );
-            }
-        });
-    });
-} catch (e) {
-    console.log("NGL Debug: " + e.message);
-}
+    e.message);
 
 $done({ body: JSON.stringify(obj) });
 }
