@@ -99,9 +99,7 @@ Các script chỉ đọc được và sửa được phản hồi khi Shadowrock
 | Triệu chứng | Cách xử lý |
 |---|---|
 | Không có tính năng nào được mở | Kiểm tra đã bật giải mã HTTPS và đã **tin cậy hoàn toàn** chứng chỉ; module đang bật |
-| Chỉ mới mở được một vài tính năng | Tắt hẳn Locket rồi mở lại để app tải lại cấu hình |
-| Tắt/bật VPN xong app không nhận | Khởi động lại Locket |
-| Video vẫn 5 giây | Dùng VPN qua Mỹ |
+| Chỉ mới mở được một vài tính năng | Tắt hẳn Locket rồi xóa đi tải lại hoặc xóa RemoteConfig.sqlite3 để load file mới |
 | Mất tính năng sau khi Locket cập nhật | Locket có thể đã đổi cách kiểm tra; chờ bản cập nhật script |
 
 💛 Locket Widget là sản phẩm của **Locket Labs, Inc.**
