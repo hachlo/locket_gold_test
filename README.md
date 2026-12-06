@@ -75,7 +75,7 @@ Các script chỉ đọc được và sửa được phản hồi khi Shadowrock
 1. Bật công tắc kết nối của Shadowrocket (VPN).
 2. **Tắt hẳn rồi mở lại app Locket** để app tải lại cấu hình.
 
-> Nếu tắt VPN rồi bật lại mà Locket không nhận lại tính năng, hãy xóa đi tải lại Locket.
+> Nếu tắt VPN rồi bật lại mà Locket không nhận lại tính năng mà chỉ nhận tính năng Gold cơ bản, hãy xóa đi tải lại Locket.
 
 **Cách khác thì có thể xóa file RemoteConfig.sqlite3 ở trong file Data Locket (nếu iPhone của bạn có quyền can thiệp được hệ thống)**
 
