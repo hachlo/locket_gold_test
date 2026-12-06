@@ -100,7 +100,6 @@ Các script chỉ đọc được và sửa được phản hồi khi Shadowrock
 |---|---|
 | Không có tính năng nào được mở | Kiểm tra đã bật giải mã HTTPS và đã **tin cậy hoàn toàn** chứng chỉ; module đang bật |
 | Chỉ mới mở được một vài tính năng | Tắt hẳn Locket rồi xóa đi tải lại hoặc xóa RemoteConfig.sqlite3 để load file mới |
-| Mất tính năng sau khi Locket cập nhật | Locket có thể đã đổi cách kiểm tra; chờ bản cập nhật script |
 
 💛 Locket Widget là sản phẩm của **Locket Labs, Inc.**
 
