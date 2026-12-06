@@ -13,9 +13,6 @@ Sử dụng phương thức kích hoạt **Scripts** qua Shadowrocket. Giúp b�
 - Tùy biến biểu tượng ứng dụng (Logo app)
 - Hiện số bạn bè xem Locket của mình
 - Tùy biến Widget
-- 🖼️Khung Photobooth riêng (khung 1 ô và nhiều ô)
-- 💬Caption / trích dẫn / tin nóng tuỳ chỉnh
-- 🤖Bộ lọc AI riêng cho các filter có sẵn của Locket _(tuỳ chọn, cần tự dựng backend)_
 
 **Những chức năng không còn hoạt động:**
 - Huy hiệu Locket Gold _(đã bị Locket fix)_
@@ -26,92 +23,80 @@ Sử dụng phương thức kích hoạt **Scripts** qua Shadowrocket. Giúp b�
 
 ---
 
+## Cách hoạt động
+
+Locket quyết định một tài khoản có phải Gold hay không dựa trên hai nguồn: **RevenueCat** (quản lý gói đăng ký) và **Firebase Remote Config** (bật/tắt từng tính năng). Shadowrocket chặn kết nối HTTPS của app tới hai nơi này, rồi script sửa phản hồi trước khi app đọc.
+
+```
+Locket app
+  │
+  ├── api.revenuecat.com ───────────────► (1) gửi request: xoá ETag + đổi thông tin vùng
+  │                                       (2) nhận phản hồi: thêm gói "Gold" còn hạn đến năm 9999
+  │
+  └── firebaseremoteconfig.googleapis.com ► (3) gửi request: đổi quốc gia/múi giờ thành Mỹ
+                                            (4) nhận phản hồi: bật các tính năng Gold
+```
+
+### 1. Mở gói Gold (RevenueCat)
+- `del_header.js` (chạy trên **request**): xoá `X-RevenueCat-ETag` để RevenueCat luôn trả dữ liệu đầy đủ chứ không trả "không đổi" (304), đồng thời đặt các header IP/quốc gia (`X-Forwarded-For`, `CF-IPCountry`…) thành Mỹ.
+- `Locket.js` (chạy trên **phản hồi**): với các đường dẫn `/receipts` và `/subscribers/<id>`, script thêm một gói đăng ký giả `com.locket02.premium.yearly` hết hạn năm 9999 vào `subscriber.subscriptions` và đặt quyền lợi (`entitlements`) tương ứng. App thấy tài khoản đang có gói trả phí.
+
+### 2. Bật tính năng (Firebase Remote Config)
+- `Locket_rc_us.js` (chạy trên **request**): sửa body gửi lên Firebase, đặt `country_code = "us"` và `time_zone = "America/New_York"`. Nhờ đó app nhận cấu hình dành cho Mỹ (ví dụ video 15 giây).
+- `Locket_Unlocked_Clean.js` (chạy trên **phản hồi**): ghi đè các giá trị cấu hình mà app đọc:
+  - `feature_gates`: bật `remove_ads`, `video`, `longer_video`, `long_captions`, `camera_roll`, `camera_theme`, `app_icon_picker`, `locket_views`, `unlimited_friends`, `custom_widget_frames`…
+  - `upsell_features` và `paywall_presentation_config`: tắt các màn hình mời mua Gold.
+  - Cấu hình camera theme, bộ lọc, thành phần giao diện…
+  - Nếu Firebase trả `NO_CHANGE` hoặc rỗng thì ép thành `UPDATE`, vì Firebase sẽ bỏ qua nội dung ghi đè nếu trạng thái là "không đổi".
+
+### 3. Tại sao cần giải mã HTTPS
+Các script chỉ đọc được và sửa được phản hồi khi Shadowrocket **giải mã HTTPS** (MITM). Vì vậy chứng chỉ phải được cài và tin cậy, và các host dưới đây phải nằm trong danh sách MITM (module đã khai báo sẵn):
+
+`api.revenuecat.com`, `firebaseremoteconfig.googleapis.com`, `api.locketcamera.com`, `firebasestorage.googleapis.com`, `raw.githubusercontent.com`
+
 ## Cài đặt
 
-1. Cài **Shadowrocket**, bật **giải mã HTTPS** (HTTPS Decryption), cài và tin cậy chứng chỉ.
-2. Thêm module `VPNGold.sgmodule` của repo này vào Shadowrocket (Cấu hình → Module).
-3. Bật module, mở lại Locket.
+### Bước 1. Cài chứng chỉ để giải mã HTTPS
+1. Mở Shadowrocket → tab **Cấu hình** → chạm biểu tượng `ⓘ` cạnh file cấu hình đang dùng → **HTTPS Decryption**.
+2. Bấm **Cài đặt chứng chỉ**, cho phép tải hồ sơ cấu hình.
+3. Vào **Cài đặt → Đã tải về hồ sơ** (hoặc Cài đặt chung → VPN & Quản lý thiết bị), cài hồ sơ vừa tải, nhập mật mã.
+4. Vào **Cài đặt → Cài đặt chung → Giới thiệu → Cài đặt tin cậy chứng nhận**, bật **tin cậy hoàn toàn** cho chứng chỉ Shadowrocket.
 
-Module tự bật giải mã cho các host: `api.revenuecat.com`, `raw.githubusercontent.com`, `firebaseremoteconfig.googleapis.com`, `api.locketcamera.com`, `firebasestorage.googleapis.com`.
+### Bước 2. Thêm module
+1. Mở Shadowrocket → tab **Cấu hình** → **Module** (hoặc chạm biểu tượng `+` → Module).
+2. Dán đường dẫn module:
 
-## Các script trong module
-
-| Script | Việc làm |
-|---|---|
-| `Locket.js`, `del_header.js` | Mở khoá gói Gold (phản hồi RevenueCat) |
-| `Locket_Unlocked_Clean.js` | Sửa remote config của Locket: bật tính năng, thêm khung photobooth, caption |
-| `Locket_rc_us.js` | Chỉnh request remote config (vùng Mỹ) |
-| `Locket_PB_Own.js` | Bắt `generateFilteredImage`: xử lý khung photobooth riêng và bộ lọc AI riêng |
-| `Locket_Caption_Own.js` | Bắt `generateCaption`: trả nội dung caption / trích dẫn / tin nóng của riêng bạn |
-
-## Photobooth riêng
-
-Chọn một khung `my_*` trong app, chụp, app nhận về ảnh đã ghép sẵn vào khung.
-
-```
-Locket app ──► generateFilteredImage (filter_id = my_*)
-                 │
-   pb_own_req   ghi nhớ ảnh vừa chụp
-                 │
-   Server Locket trả lỗi (không biết filter my_*)
-                 │
-   pb_own_res   đổi lỗi thành "thành công" + link giả:
-        https://api.locketcamera.com/media/pb_<time>_<hex>.jpg?k=<dữ liệu>
-                 │
-   URL Rewrite 302 ──► https://photobooth-compose.vercel.app/api/compose?k=<dữ liệu>
-                 │
-   Vercel tải ảnh chụp + khung PNG, ghép bằng sharp, trả JPEG
-                 │
-Locket hiển thị ảnh đã ghép khung
-```
-
-- Ảnh khung PNG nằm trên GitHub Pages (`https://hachlo.github.io/photobooth/<id>.png`). Ảnh xem trước của khung trong app được chuyển hướng từ `api.locketcamera.com/assets/(frames|filters)/my_*` về cùng nơi đó.
-- Các ô ảnh trong file khung phải **trong suốt** (alpha). Máy chủ ghép ảnh vào từng ô rồi đặt khung lên trên.
-- Khung nhiều ô: script gom đủ số ảnh (khai báo trong `MULTI`), quá 120 giây giữa hai lần chụp thì bắt đầu vòng mới.
-
-### Thêm một khung mới
-
-1. Thiết kế khung PNG, các ô ảnh trong suốt. Đặt tên `my_<ten>_<so>.png`, upload lên GitHub Pages.
-2. Đo toạ độ ô `[x, y, rộng, cao]` theo pixel của file khung, thêm vào `WINDOWS` trong `api/compose.js` (Vercel):
-
-   ```js
-   my_molang_01: [[90, 276, 436, 328], [554, 276, 436, 328], [90, 634, 436, 345], [554, 634, 436, 345]],
    ```
-3. Thêm vào `MY_FRAMES` trong script remote config:
-
-   ```js
-   { id: "my_molang_01", vi: "Molang Vỏ Sò", en: "Molang Seashell", c1: "#F7A6AE", c2: "#FFE3E6" }
+   https://raw.githubusercontent.com/hachlo/locket_gold_test/refs/heads/Main/VPNGold.sgmodule
    ```
-4. Khung nhiều ô: thêm `my_molang_01: 4` vào `MULTI` trong `Locket_PB_Own.js`.
-5. Deploy lại Vercel.
+3. Bật công tắc module.
 
-## Caption riêng
+### Bước 3. Bật kết nối và mở Locket
+1. Bật công tắc kết nối của Shadowrocket (VPN).
+2. **Tắt hẳn rồi mở lại app Locket** để app tải lại cấu hình.
+3. Muốn quay video 15 giây thì dùng thêm VPN qua Mỹ.
 
-`Locket_Caption_Own.js` thay phản hồi `generateCaption` bằng nội dung của bạn. Sửa các danh sách đầu file:
+> Nếu tắt VPN rồi bật lại mà Locket không nhận lại tính năng, hãy khởi động lại app Locket.
 
-- `QUOTES`: chip **Trích dẫn** (`["câu", "tác giả"]`)
-- `NEWS`: chip **Tin nóng** (LNN Live)
-- `LINES`: các chip còn lại
+## Các file trong module
 
-## Bộ lọc AI riêng (tuỳ chọn)
-
-Khi server Locket từ chối một filter có sẵn ("Không thể áp dụng bộ lọc"), `Locket_PB_Own.js` có thể chuyển yêu cầu sang backend của bạn (Vercel + Cloudflare Workers AI) và trả ảnh về như bình thường.
-
-- Giới hạn lượt theo tài khoản Locket mỗi ngày (`AI_LIMIT_DAY`), có danh sách tài khoản không giới hạn (`UNLIMITED`). Hết lượt thì app hiện hộp thoại "Đã đạt giới hạn ảnh" của Locket.
-- Chế độ `AI_MODE`: `fallback` (chỉ khi Locket lỗi), `always`, `off`.
-- ⚠️ `AI_SECRET` phải trùng `FILTER_SECRET` trên Vercel. Nếu script được host công khai thì mọi người đều đọc được khoá này, nên dùng khoá riêng cho dự án này và đừng dùng lại cho thứ khác.
+| File | Chạy ở | Việc làm |
+|---|---|---|
+| `VPNGold.sgmodule` | Shadowrocket | Khai báo script, rule và danh sách host cần giải mã |
+| `Locket.js` | Phản hồi RevenueCat | Thêm gói Gold giả vào thông tin đăng ký |
+| `del_header.js` | Request RevenueCat | Xoá ETag, đặt header vùng thành Mỹ |
+| `Locket_rc_us.js` | Request Firebase Remote Config | Đặt quốc gia/múi giờ thành Mỹ |
+| `Locket_Unlocked_Clean.js` | Phản hồi Firebase Remote Config | Bật các tính năng Gold |
 
 ## Khắc phục sự cố
 
-| Triệu chứng | Nguyên nhân thường gặp |
+| Triệu chứng | Cách xử lý |
 |---|---|
-| Không thấy khung trong app | Module chưa bật, hoặc `MY_FRAMES` thiếu dấu phẩy |
-| Ảnh báo lỗi / trống | Sai tên miền Vercel trong `[URL Rewrite]` |
-| Mở link `…pb_…?k=` trên Safari thấy `error: bad frame` | `id` chưa có trong `WINDOWS` |
-| Ảnh lệch ô | Sai toạ độ `[x, y, rộng, cao]` |
-| Chỉ ghép 1 ảnh trên khung nhiều ô | Chưa khai báo `MULTI` |
-| `error: fetch 404` | Chưa upload `<id>.png` lên GitHub Pages hoặc sai tên file |
-| Tắt rồi bật lại VPN mà Locket không nhận | Khởi động lại app Locket |
+| Không có tính năng nào được mở | Kiểm tra đã bật giải mã HTTPS và đã **tin cậy hoàn toàn** chứng chỉ; module đang bật |
+| Chỉ mới mở được một vài tính năng | Tắt hẳn Locket rồi mở lại để app tải lại cấu hình |
+| Tắt/bật VPN xong app không nhận | Khởi động lại Locket |
+| Video vẫn 5 giây | Dùng VPN qua Mỹ |
+| Mất tính năng sau khi Locket cập nhật | Locket có thể đã đổi cách kiểm tra; chờ bản cập nhật script |
 
 💛 Locket Widget là sản phẩm của **Locket Labs, Inc.**
 
