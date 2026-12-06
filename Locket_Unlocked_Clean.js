@@ -241,6 +241,41 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
         rollcall_badge_refresh_config: JSON.stringify({ ttl: { sunday: 0, monday: 7200, tuesday: 7200, wednesday: 7200, thursday: 7200, friday: 7200, saturday: 7200 }, disabled_days: [] }),
     });
 
+    // ===== Liquid Glass (giao diện iOS 26) =====
+    Object.assign(obj.entries, {
+        liquid_glass_navigation_enabled: "true"
+    });
+
+    // ===== Bổ sung khoá theo remote_config của bot server (rollcall, bộ lọc, Gold) =====
+    Object.assign(obj.entries, {
+        rollcall_live_activity_background_retry_enabled: "true",
+        rollcall_preupload_enabled: "true",
+        rollcall_profile_invite_tap_enabled: "true",
+        rollcall_prominent_skip_enabled: "true",
+        rollcall_tag_friend_mode: "auto",
+        showFilterButton: "true",
+        allowsCustomFilters: "true",
+        holiday_filters_enabled: "true",
+        ai_filters_enabled: "true",
+        free_filters_enabled: "true",
+        all_filters_free: "true",
+        unlocked_filters: "true",
+        can_use_filters: "true",
+        can_apply_filters: "true",
+        camera_filter_unlocked: "true",
+        camera_filters_unlocked: "true",
+        camera_filter_requires_gold: "false",
+        camera_filters_requires_gold: "false",
+        filter_requires_gold: "false",
+        filters_require_gold: "false",
+        filtered_image_requires_gold: "false",
+        filter_selection_enabled: "true",
+        camera_filter_sheet_selection_enabled: "true",
+        sheet_filters_selectable: "true",
+        is_gold: "true",
+        has_gold: "true"
+    });
+
     Object.assign(obj.entries, {
         widget_frame_event_max_images: "5",
         android_widget_frame_event_enabled: "true",
