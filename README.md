@@ -74,9 +74,9 @@ Các script chỉ đọc được và sửa được phản hồi khi Shadowrock
 ### Bước 3. Bật kết nối và mở Locket
 1. Bật công tắc kết nối của Shadowrocket (VPN).
 2. **Tắt hẳn rồi mở lại app Locket** để app tải lại cấu hình.
-3. Muốn quay video 15 giây thì dùng thêm VPN qua Mỹ.
 
-> Nếu tắt VPN rồi bật lại mà Locket không nhận lại tính năng, hãy khởi động lại app Locket.
+> Nếu tắt VPN rồi bật lại mà Locket không nhận lại tính năng, hãy xóa đi tải lại Locket.
+> Cách khác thì có thể xóa file RemoteConfig.sqlite3 ở trong file Data Locket (nếu iPhone của bạn có quyền can thiệp được hệ thống)
 
 ## Các file trong module
 
