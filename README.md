@@ -107,3 +107,5 @@ Các script chỉ đọc được và sửa được phản hồi khi Shadowrock
 💛 Locket Widget là sản phẩm của **Locket Labs, Inc.**
 
 🐈 RevenueCat là sản phẩm của **RevenueCat, Inc.**
+
+🤖 FLUX.2 [klein] 4B là mô hình AI của **Cloudflare, Inc.**
