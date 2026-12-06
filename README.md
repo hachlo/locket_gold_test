@@ -78,6 +78,7 @@ Các script chỉ đọc được và sửa được phản hồi khi Shadowrock
 > Nếu tắt VPN rồi bật lại mà Locket không nhận lại tính năng, hãy xóa đi tải lại Locket.
 
 **Cách khác thì có thể xóa file RemoteConfig.sqlite3 ở trong file Data Locket (nếu iPhone của bạn có quyền can thiệp được hệ thống)**
+
 Đường dẫn cách xóa
 
    ```
