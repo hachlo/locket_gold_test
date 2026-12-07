@@ -1502,6 +1502,7 @@ try {
 
 Object.assign(obj.entries, {
     workout_caption_enabled: "true",
+    steps_caption_enabled: "true",
     camera_rear_photo_framing_fix_enabled: "true",
     camera_roll_video_trimming_enabled: "true",
     caption_interaction_tips_enabled: "true",
@@ -1510,6 +1511,8 @@ Object.assign(obj.entries, {
     history_activity_long_press_replay_enabled: "true",
     history_activity_reaction_preview_enabled: "true",
     history_undo_send_enabled: "true",
+    animations_enabled: "true",
+    suggestion_v2_enabled: "true",
     memory_share_enabled: "true",
     review_caption_location_enabled: "true",
 
