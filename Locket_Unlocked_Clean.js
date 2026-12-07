@@ -1360,7 +1360,6 @@ memory_notifications_config: obj.entries.memory_notifications_config == null ? "
         presets_enabled: "true"
     });
 
-    // ===== CAMERA & LIVE PHOTOS =====
 Object.assign(obj.entries, {
     camera_multitasking_access_enabled: "true",
     camera_try_again_button_enabled: "true",
@@ -1389,7 +1388,6 @@ Object.assign(obj.entries, {
     sticker_button_enabled: "true"
 });
 
-// ===== HISTORY & CHAT =====
 Object.assign(obj.entries, {
     history_friend_card_enabled: "true",
     history_share_button_ellipsis_enabled: "true",
@@ -1414,7 +1412,6 @@ Object.assign(obj.entries, {
     share_templates_enabled: "true"
 });
 
-// ===== FRIENDS & GROUPS =====
 Object.assign(obj.entries, {
     friends_sheet_prioritize_pending_requests: "true",
     friends_sheet_contact_permission_banner: "true",
@@ -1432,7 +1429,6 @@ Object.assign(obj.entries, {
     friends_cache_v2: "true"
 });
 
-// ===== CAPTION & EFFECTS =====
 Object.assign(obj.entries, {
     caption_is_multiline: "true",
     breaking_news_caption: "true",
@@ -1455,7 +1451,6 @@ Object.assign(obj.entries, {
     quote_captions_enabled: "true"
 });
 
-// ===== WIDGET & PROFILE =====
 Object.assign(obj.entries, {
     app_icon_beta: "true",
     birthday_frame_enabled: "true",
@@ -1483,7 +1478,6 @@ Object.assign(obj.entries, {
     enable_friend_suggestions: "true"
 });
 
-// ===== LIVE PHOTOS CONFIG =====
 try {
     var liveCfg = JSON.parse(obj.entries.live_photos || "{}");
 
@@ -1519,6 +1513,19 @@ Object.assign(obj.entries, {
     camera_pause_when_offscreen_enabled: "true",
     profile_gold_banner_features_enabled: "true",
 });
+
+Object.assign(obj.entries, {
+    camera_styles_enabled: "true",
+    history_friend_card_enabled: "true",
+    history_friend_card_ui_variant: "single_person",
+
+    rollcall_feed_suggestions_variant:
+        obj.entries.rollcall_feed_suggestions_variant || "control",
+
+    friend_suggestion_ranking_experiment:
+        obj.entries.friend_suggestion_ranking_experiment ||
+        JSON.stringify({ arm: "control" })
+});    
     
     // ===== PHOTOBOOTH RIÊNG CỦA TÔI =====
     // Chỉ cần sửa 2 chỗ: MY_BASE (nơi lưu ảnh) và danh sách MY_FRAMES.
