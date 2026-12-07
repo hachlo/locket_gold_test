@@ -721,6 +721,7 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
         live_activity_push_to_start_token_logging: "true",
         live_activity_push_to_start_token_manual_refresh: "true",
         live_activity_fires_initially_enabled: "true",
+        status_lock_screen_widget: "true",
         live_activity_onboarding: "true",
         live_activity_onboarding_variant: "friending",
         register_live_activity_push_to_start_token: "true",
