@@ -88,8 +88,8 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
             videoMaxDuration: 60.0,
             max_duration: 60.0,
             maxDuration: 60.0,
-            trim_max_duration: 10.0,
-            trimMaxDuration: 10.0,
+            trim_max_duration: 60.0,
+            trimMaxDuration: 60.0,
             camera_roll_max_duration: 60.0,
             quality_mbps: 0.6,
             qualityMbps: 0.6,
@@ -797,6 +797,19 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
         moment_photo_reply_enabled: "true",
         history_camera_reply_enabled: "true"
     });
+
+    // Cổng video dài / cắt video / bộ lọc theo bot server (đặt enabled)
+    try {
+        var gv = JSON.parse(obj.entries.feature_gates || "{}");
+        var gvo = JSON.parse(obj.entries.feature_gates_override || "{}");
+        ["camera_roll_video", "camera_roll_video_30s", "camera_roll_video_upload", "longer_video_30s",
+         "photo_library_video", "can_upload_30s_video", "can_record_30s_video", "profileBadge", "video_30s",
+         "video_60s", "streaks", "groups", "filter", "filters", "photo_filters", "ai_filters", "holiday_effects",
+         "holiday_filters", "ar_filters", "camera_filter_button", "custom_filters", "create_filter",
+         "extended_video_30s"].forEach(function (k) { gv[k] = "enabled"; gvo[k] = "enabled"; });
+        obj.entries.feature_gates = JSON.stringify(gv);
+        obj.entries.feature_gates_override = JSON.stringify(gvo);
+    } catch (e) {}
 
     // Gộp thêm vào feature_gates và camera (giữ nguyên các giá trị cũ)
     try {
