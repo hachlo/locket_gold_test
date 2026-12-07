@@ -2,6 +2,8 @@
 
 Sử dụng phương thức kích hoạt **Scripts** qua Shadowrocket. Giúp bạn kích hoạt gần như tất cả chức năng của Locket, tận hưởng đầy đủ chức năng
 
+> Dự án chỉ dùng cho mục đích cá nhân, học tập. Không liên quan hay được Locket xác nhận.
+
 **Những chức năng hoạt động:**
 - 🚫Không quảng cáo
 - 🎥Quay video (5s)
