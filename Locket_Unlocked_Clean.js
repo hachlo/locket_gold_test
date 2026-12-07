@@ -1474,7 +1474,6 @@ Object.assign(obj.entries, {
     use_custom_invite_link_interstitial: "true"
 });
 
-// ===== EXPERIMENTAL FLAGS =====
 Object.assign(obj.entries, {
     live_activities_enabled: "true",
     username_search_enabled: "true",
@@ -1501,6 +1500,23 @@ try {
     }
 } catch (e) {}
 
+Object.assign(obj.entries, {
+    workout_caption_enabled: "true",
+    camera_rear_photo_framing_fix_enabled: "true",
+    camera_roll_video_trimming_enabled: "true",
+    caption_interaction_tips_enabled: "true",
+    friend_suggestion_impressions_enabled: "true",
+    friend_suggestions_v2: "true",
+    history_activity_long_press_replay_enabled: "true",
+    history_activity_reaction_preview_enabled: "true",
+    history_undo_send_enabled: "true",
+    memory_share_enabled: "true",
+    review_caption_location_enabled: "true",
+
+    camera_pause_when_offscreen_enabled: "true",
+    profile_gold_banner_features_enabled: "true",
+});
+    
     // ===== PHOTOBOOTH RIÊNG CỦA TÔI =====
     // Chỉ cần sửa 2 chỗ: MY_BASE (nơi lưu ảnh) và danh sách MY_FRAMES.
     // Mỗi khung cần 2 file đặt cùng một chỗ (không cần thư mục):
