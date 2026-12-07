@@ -82,15 +82,15 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
             qualityMbps: 0.6
         }),
         camera_roll: JSON.stringify({
-            gold_max_duration: 30.0,
-            goldMaxDuration: 30.0,
-            video_max_duration: 30.0,
-            videoMaxDuration: 30.0,
-            max_duration: 30.0,
-            maxDuration: 30.0,
-            trim_max_duration: 30.0,
-            trimMaxDuration: 30.0,
-            camera_roll_max_duration: 30.0,
+            gold_max_duration: 60.0,
+            goldMaxDuration: 60.0,
+            video_max_duration: 60.0,
+            videoMaxDuration: 60.0,
+            max_duration: 60.0,
+            maxDuration: 60.0,
+            trim_max_duration: 60.0,
+            trimMaxDuration: 60.0,
+            camera_roll_max_duration: 60.0,
             quality_mbps: 0.6,
             qualityMbps: 0.6,
             flash_button: true
@@ -239,6 +239,38 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
         rollcall_live_activity_config: JSON.stringify({ empty_previews_by_default: true }),
         rollcall_banner_config: JSON.stringify({ display_mode: "active", start_at: "2020-01-01T00:00:00Z", end_at: "2099-12-31T23:59:59Z", recurring_schedule: null }),
         rollcall_badge_refresh_config: JSON.stringify({ ttl: { sunday: 0, monday: 7200, tuesday: 7200, wednesday: 7200, thursday: 7200, friday: 7200, saturday: 7200 }, disabled_days: [] }),
+    });
+
+    // ===== Video / cắt video tối đa 60 giây (khoá cấp trên cùng theo bot server) =====
+    Object.assign(obj.entries, {
+        longer_video: "true",
+        longerVideo: "true",
+        video: "true",
+        gold_max_duration: "60.0",
+        goldMaxDuration: "60.0",
+        video_max_duration: "60.0",
+        max_video_duration: "60",
+        longer_videos_enabled: "true",
+        longer_video_enabled: "true",
+        camera_roll_max_duration: "60.0",
+        camera_roll_video_max_duration: "60.0",
+        camera_roll_duration: "60.0",
+        video_trim_max_duration: "60.0",
+        trim_max_duration: "60.0",
+        video_quality_mbps: "0.7",
+        camera_quality_mbps: "0.7",
+        camera_roll_quality_mbps: "0.7",
+        video_bitrate: "700000",
+        bitrate: "700000",
+        gold_active: "true",
+        video_duration: "60",
+        max_video_length: "60",
+        max_video_length_seconds: "60",
+        video_length_seconds: "60",
+        can_record_long_video: "true",
+        long_video_enabled: "true",
+        longer_video_max_duration: "60",
+        camera_config: JSON.stringify({ gold_max_duration: 60.0, goldMaxDuration: 60.0, max_duration: 60.0, maxDuration: 60.0, ultra_wide: true, ultraWide: true, volume_button: true, volumeButton: true, flash_button: true, telephoto: true, lanczos: true, quality_mbps: 0.7, qualityMbps: 0.7 })
     });
 
     // ===== Liquid Glass (giao diện iOS 26) =====
@@ -866,11 +898,11 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
             { id: "my_campha_02", vi: "Cẩm Phả - Quảng Ninh", en: "Cam Pha - Quang Ninh", c1: "#063779", c2: "#16B5F5" },
             { id: "my_molang_01", vi: "Molang Vỏ Sò", en: "Molang Seashell", c1: "#F7A6AE", c2: "#FFE3E6" },
             { id: "my_dog_bakery", vi: "Tiệm Bánh Cún Con", en: "Dog Bakery", c1: "#F5D982", c2: "#FFF1C4" },
-            { id: "my_chuthe_01", vi: "Chụp với Go Yoon-jung", en: "Taking a photo with Go Yoon-jung", c1: "#5B1030", c2: "#C25BD6" },
             { id: "my_sontung_01", vi: "Chụp với Sơn Tùng M-TP", en: "Taking a photo with Son Tung M-TP", c1: "#8AA0B8", c2: "#6B7A92" },
             { id: "my_4o_01", vi: "Khung 4 Ô Hồng", en: "Pink 4-Cell", c1: "#FF6FA5", c2: "#FFD1E3" },
             { id: "my_hk_02", vi: "Khung 4 Ô Hello Kitty", en: "Hello Kitty 4-Cell", c1: "#FF70A6", c2: "#FFD6E8" },
             { id: "my_hk_01", vi: "Khung 4 Ô Polaroid Hồng", en: "Pink Polaroid", c1: "#FF8FB5", c2: "#FFD6E4" },
+            { id: "my_chuthe_01", vi: "Khung Nhân Vật", en: "Character Frame", c1: "#5B1030", c2: "#C25BD6" },
             // thêm khung mới: { id: "my_4o_02", vi: "...", en: "...", c1: "#hex", c2: "#hex" },
         ];
         var MY_VER = 2;   // tăng số này (3, 4...) khi đổi ảnh để app tải lại, tránh dùng bản cũ trong bộ nhớ đệm
