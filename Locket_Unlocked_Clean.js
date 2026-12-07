@@ -208,6 +208,7 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
         poll_caption: "true",
         poll_caption_enabled: "true",
         review_caption_enabled: "true",
+        review_caption_location_enabled: "true",
         breaking_news_caption_enabled: "true",
         weather_caption_enabled: "true",
         join_community_enabled: "true",
