@@ -1360,6 +1360,146 @@ memory_notifications_config: obj.entries.memory_notifications_config == null ? "
         presets_enabled: "true"
     });
 
+    // ===== CAMERA & LIVE PHOTOS =====
+Object.assign(obj.entries, {
+    camera_multitasking_access_enabled: "true",
+    camera_try_again_button_enabled: "true",
+    camera_unavailable_restart_copy_enabled: "true",
+    camera_filter_sheet: "true",
+    live_photos_capture_enabled: "true",
+    live_photos_viewing_enabled: "true",
+    microphoneConfigured: "true",
+    additional_active_view_audio_signals_enabled: "true",
+    audio_enabled: "true",
+    camera_filter_button: "true",
+    camera_filter_button_enabled: "true",
+    camera_filters: "true",
+    camera_sticker_button: "true",
+    enable_active_view_audio_signals: "true",
+    enable_camera_filter: "true",
+    filter_button: "true",
+    filter_button_enabled: "true",
+    microphoneButtonEnabled: "true",
+    microphone_configured: "true",
+    multitasking_camera_access_enabled: "true",
+    show_camera_filter_button: "true",
+    show_filter_button: "true",
+    sound_enabled: "true",
+    sticker_button: "true",
+    sticker_button_enabled: "true"
+});
+
+// ===== HISTORY & CHAT =====
+Object.assign(obj.entries, {
+    history_friend_card_enabled: "true",
+    history_share_button_ellipsis_enabled: "true",
+    chat_read_receipts: "true",
+    chat_read_receipts_mark_as_delivered_extension: "true",
+    direct_message_camera_enabled: "true",
+    chat_list_friend_request_reminders_enabled: "true",
+    use_reconfigure_items_for_reaction_updates: "true",
+    history_activity_reply_enabled: "true",
+    history_share_v2_enabled: "true",
+    history_undo_send_enabled: "true",
+    memory_share_enabled: "true",
+    moment_share_v2_enabled: "true",
+    photobooth_share_enabled: "true",
+    screenshot_history_sharing_enabled: "true",
+    send_to_self: "true",
+    send_to_self_enabled: "true",
+    share_carousel_enabled: "true",
+    share_moment_v2_enabled: "true",
+    share_sheet_enabled: "true",
+    share_sheet_v2_enabled: "true",
+    share_templates_enabled: "true"
+});
+
+// ===== FRIENDS & GROUPS =====
+Object.assign(obj.entries, {
+    friends_sheet_prioritize_pending_requests: "true",
+    friends_sheet_contact_permission_banner: "true",
+    change_password_enabled: "true",
+    server_friend_suggestions: "true",
+    groups_known_moment_ids_enabled: "true",
+    onboarding_group_chat_invite: "true",
+    onboarding_widget_education_first: "true",
+    onboarding_accept_invites_step: "true",
+    onboarding_contact_permission_review_fix: "true",
+    qr_code_discovery_tooltips_enabled: "true",
+    persist_widget_setup_step: "true",
+    clear_search_on_friend_add: "true",
+    friend_suggestions_v2: "true",
+    friends_cache_v2: "true"
+});
+
+// ===== CAPTION & EFFECTS =====
+Object.assign(obj.entries, {
+    caption_is_multiline: "true",
+    breaking_news_caption: "true",
+    caption_enabled: "true",
+    caption_options: "true",
+    caption_prompts: "true",
+    emoji_reaction_numeric_text_transition_enabled: "true",
+    holiday_effect: "true",
+    holiday_effect_enabled: "true",
+    holiday_effects: "true",
+    holiday_effects_enabled: "true",
+    holiday_filter: "true",
+    holiday_filter_enabled: "true",
+    holiday_filters: "true",
+    legacy_captions_enabled: "true",
+    locket_count_caption: "true",
+    locket_count_caption_enabled: "true",
+    quote_caption: "true",
+    quote_caption_enabled: "true",
+    quote_captions_enabled: "true"
+});
+
+// ===== WIDGET & PROFILE =====
+Object.assign(obj.entries, {
+    app_icon_beta: "true",
+    birthday_frame_enabled: "true",
+    birthday_frame_v2_enabled: "true",
+    open_settings_app_icon: "true",
+    badge_enabled: "true",
+    beta_features: "true",
+    enable_widget_frame_event: "true",
+    holiday_widget_frame_enabled: "true",
+    holiday_widget_frames_enabled: "true",
+    ios_widget_frame_event_enabled: "true",
+    widget_frame_enabled: "true",
+    widget_frame_event_enabled: "true",
+    dynamic_links_as_cloud_function: "true",
+    moment_upload_queue_persistence_v2: "true",
+    use_custom_invite_link_interstitial: "true"
+});
+
+// ===== EXPERIMENTAL FLAGS =====
+Object.assign(obj.entries, {
+    live_activities_enabled: "true",
+    username_search_enabled: "true",
+    usernames_enabled: "true",
+    group_creation_enabled: "true",
+    contact_invites_enabled: "true",
+    enable_friend_suggestions: "true"
+});
+
+// ===== LIVE PHOTOS CONFIG =====
+try {
+    var liveCfg = JSON.parse(obj.entries.live_photos || "{}");
+
+    if (liveCfg && typeof liveCfg === "object" && !Array.isArray(liveCfg)) {
+        Object.assign(liveCfg, {
+            capture: true,
+            video: true,
+            viewing: true,
+            catch_up: true,
+            widget_playback: true
+        });
+
+        obj.entries.live_photos = JSON.stringify(liveCfg);
+    }
+} catch (e) {}
 
     // ===== PHOTOBOOTH RIÊNG CỦA TÔI =====
     // Chỉ cần sửa 2 chỗ: MY_BASE (nơi lưu ảnh) và danh sách MY_FRAMES.
