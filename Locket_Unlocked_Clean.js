@@ -735,6 +735,65 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
         notification_preferences: "true",
         notification_reply_body_visible: "true",
         prompt_notification_permissions_after_friending: "true",
+calendar_emoji_suggestions_enabled: "true",
+calendar_metrics_banner_enabled: "true",
+time_travel_sampled_history_enabled: "true",
+
+journal_holidays: JSON.stringify([
+    {
+        name: "Christmas",
+        icon_url: "https://public.locketcamera.com/locket-public/journal_calendar_assets/holiday_indicators/christmas_indicator%403x.png",
+        date_appearing: { day: 25, month: 12 }
+    },
+    {
+        name: "Fourth of July",
+        icon_url: "https://public.locketcamera.com/locket-public/journal_calendar_assets/holiday_indicators/fourth_of_july_indicator%403x.png",
+        date_appearing: { day: 4, month: 7 }
+    },
+    {
+        name: "Halloween",
+        icon_url: "https://public.locketcamera.com/locket-public/journal_calendar_assets/holiday_indicators/halloween_indicator%403x.png",
+        date_appearing: { day: 31, month: 10 }
+    },
+    {
+        name: "St. Patrick's Day",
+        icon_url: "https://public.locketcamera.com/locket-public/journal_calendar_assets/holiday_indicators/st_patricks_indicator%403x.png",
+        date_appearing: { day: 17, month: 3 }
+    },
+    {
+        name: "Valentine's Day",
+        icon_url: "https://public.locketcamera.com/locket-public/journal_calendar_assets/holiday_indicators/valentines_indicator%403x.png",
+        date_appearing: { day: 14, month: 2 }
+    },
+    {
+        name: "Thanksgiving 2024",
+        icon_url: "https://public.locketcamera.com/locket-public/journal_calendar_assets/holiday_indicators/thanksgiving_indicator%403x.png",
+        date_appearing: { day: 28, month: 11, year: 2024 }
+    },
+    {
+        name: "Thanksgiving 2023",
+        icon_url: "https://public.locketcamera.com/locket-public/journal_calendar_assets/holiday_indicators/thanksgiving_indicator%403x.png",
+        date_appearing: { day: 23, month: 11, year: 2023 }
+    },
+    {
+        name: "Thanksgiving 2022",
+        icon_url: "https://public.locketcamera.com/locket-public/journal_calendar_assets/holiday_indicators/thanksgiving_indicator%403x.png",
+        date_appearing: { day: 24, month: 11, year: 2022 }
+    }
+]),
+
+widget_rewind_monthly_schedule: JSON.stringify({
+    opens_hours_before_month_turn: 24,
+    closes_hours_after_month_turn: 24,
+    time_zone: "current",
+    event_id_template: "rewind_monthly_#month#_#year#",
+    prefetch_moments: false,
+    playback_config: {
+        countdown: true
+    }
+}),
+
+memory_notifications_config: obj.entries.memory_notifications_config == null ? "null" : obj.entries.memory_notifications_config,
         activity_bar_enabled: "true",
         journal_activity_bar_enabled: "true",
         journal_settings: JSON.stringify({
