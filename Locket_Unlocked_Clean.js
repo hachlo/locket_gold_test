@@ -855,7 +855,7 @@ memory_notifications_config: obj.entries.memory_notifications_config == null ? "
         overlay_items: JSON.stringify([
             
             {
-                section: "🎨 General",
+                section: "General",
                 items: [
                     { overlay_id: "caption:standard", source: "local", caption: { type: "standard" } },
                     { overlay_id: "caption:link", source: "local", caption: { type: "link" } },
@@ -888,7 +888,7 @@ memory_notifications_config: obj.entries.memory_notifications_config == null ? "
                 ]
             },
             {
-                section: "🎨 Decorative by Locket",
+                section: "Decorative",
                 items: [
                     { overlay_id: "caption:toi_nho_em", source: "remote", caption: { background: { colors: ["#FFFFFF", "#6D9EEB"] }, max_lines: 1, text: "보고 싶어 🥺", text_color: "#000000E6", type: "static_content" } },
                     { overlay_id: "caption:party_time", source: "remote", caption: { background: { colors: ["#5EFFF5", "#FCFF57"] }, icon: { data: "🪩", type: "emoji" }, max_lines: 1, text: "Party Time!", text_color: "#000000E6", type: "static_content" } },
