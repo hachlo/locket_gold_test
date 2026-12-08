@@ -1361,34 +1361,6 @@ memory_notifications_config: obj.entries.memory_notifications_config == null ? "
     });
 
 Object.assign(obj.entries, {
-    camera_multitasking_access_enabled: "true",
-    camera_try_again_button_enabled: "true",
-    camera_unavailable_restart_copy_enabled: "true",
-    camera_filter_sheet: "true",
-    live_photos_capture_enabled: "true",
-    live_photos_viewing_enabled: "true",
-    microphoneConfigured: "true",
-    additional_active_view_audio_signals_enabled: "true",
-    audio_enabled: "true",
-    camera_filter_button: "true",
-    camera_filter_button_enabled: "true",
-    camera_filters: "true",
-    camera_sticker_button: "true",
-    enable_active_view_audio_signals: "true",
-    enable_camera_filter: "true",
-    filter_button: "true",
-    filter_button_enabled: "true",
-    microphoneButtonEnabled: "true",
-    microphone_configured: "true",
-    multitasking_camera_access_enabled: "true",
-    show_camera_filter_button: "true",
-    show_filter_button: "true",
-    sound_enabled: "true",
-    sticker_button: "true",
-    sticker_button_enabled: "true"
-});
-
-Object.assign(obj.entries, {
     history_friend_card_enabled: "true",
     history_share_button_ellipsis_enabled: "true",
     chat_read_receipts: "true",
