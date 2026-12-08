@@ -41,13 +41,13 @@ Các script chỉ đọc được và sửa được phản hồi khi Shadowrock
 
 ## Cài đặt
 
-### Bước 1. Cài cấu hình và chứng chỉ để giải mã HTTPS
+### Bước 1. Cài file cấu hình và chứng chỉ để giải mã HTTPS
 1. Mở Shadowrocket → tab **Cấu hình** → ấn nút **+** và dán theo đường link này
    ```
    https://raw.githubusercontent.com/hachlo/locket_gold_test/refs/heads/Main/VPNGold.sgmodule
    ```
 
-2. Sau khi thêm cấu hình xong → tab **Cấu hình** → chạm biểu tượng `ⓘ` cạnh file cấu hình đang dùng → **HTTPS Decryption**.
+2. Sau khi cài file cấu hình xong → tab **Cấu hình** → chạm biểu tượng `ⓘ` cạnh file cấu hình đang dùng → **HTTPS Decryption**.
 3. Bấm **Cài đặt chứng chỉ**, cho phép tải hồ sơ cấu hình.
 4. Vào **Cài đặt → Đã tải về hồ sơ** (hoặc Cài đặt chung → VPN & Quản lý thiết bị), cài hồ sơ vừa tải, nhập mật mã.
 5. Vào **Cài đặt → Cài đặt chung → Giới thiệu → Cài đặt tin cậy chứng nhận**, bật **tin cậy hoàn toàn** cho chứng chỉ Shadowrocket.
