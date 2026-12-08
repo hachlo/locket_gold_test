@@ -1527,44 +1527,6 @@ Object.assign(obj.entries, {
         JSON.stringify({ arm: "control" })
 });    
 
-Object.assign(obj.entries, {
-    onboarding_contact_discovery_enabled: "true",
-    persist_manual_contacts: "true",
-    prompt_min_friend_count_sign_up: "true",
-    get_friend_request_reengagement_status: "true",
-    sign_up_prompt_friend_request_reengagement: "true",
-    include_social_metadata_in_invite_link: "true",
-    use_directed_invite_links: "true",
-    upload_use_webp_thumbnail: "true",
-
-    overlay_button_config: JSON.stringify({
-        animation_style: 3,
-        border_style: "sparkles",
-        randomize_icons: true
-    }),
-
-    shop_filter_config: JSON.stringify({
-        showShopButton: true,
-        filters: []
-    }),
-
-    quick_reaction_params: JSON.stringify({
-        default_reactions: ["💛", "🔥", "😂", "😍"],
-        suggestions_enabled: true,
-        time_weight: 0.4,
-        frequency_weight: 0.6,
-        default_bonus_count: 6
-    }),
-
-    chat_reaction_params: JSON.stringify({
-        default_reactions: ["💛", "😍", "🤣", "😭", "🤯"],
-        suggestions_enabled: true,
-        time_weight: 0.4,
-        frequency_weight: 0.6,
-        default_bonus_count: 4
-    })
-});
-    
     // ===== PHOTOBOOTH RIÊNG CỦA TÔI =====
     // Chỉ cần sửa 2 chỗ: MY_BASE (nơi lưu ảnh) và danh sách MY_FRAMES.
     // Mỗi khung cần 2 file đặt cùng một chỗ (không cần thư mục):
