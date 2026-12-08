@@ -857,15 +857,12 @@ memory_notifications_config: obj.entries.memory_notifications_config == null ? "
         captions_enabled: "true",
         music_caption_enabled: "true",
         music_caption_song_preview_enabled: "true",
-        link_caption_enabled: "true",
         link_caption_link_enabled: "true",
-        links_enabled: "true",
-        link_enabled_mode: "enabled",
         overlays_send_enabled: "true",
         caption_interaction_tips_enabled: "true",
         overlays_config: JSON.stringify({ legacy_captions_enabled: true, send_enabled: true, view_enabled: true }),
         overlay_dynamic_captions: JSON.stringify([
-            "standard", "link", "poll", "color_palette", "review", "music", "location",
+            "standard", "poll", "color_palette", "review", "music", "location",
             "weather", "time", "streak", "star_sign", "party_time", "locket_count",
             "good_morning", "goodnight", "ootd", "miss_you", "custom", "halloween_2026"
         ]),
@@ -875,7 +872,6 @@ memory_notifications_config: obj.entries.memory_notifications_config == null ? "
                 section: "🎨 General",
                 items: [
                     { overlay_id: "caption:standard", source: "local", caption: { type: "standard" } },
-                    { overlay_id: "caption:link", source: "local", caption: { type: "link" } },
                     { overlay_id: "caption:review", source: "local", caption: { type: "review" } },
                     { overlay_id: "caption:poll", source: "local", caption: { type: "poll" } },
                     { overlay_id: "caption:music", source: "local", caption: { type: "music" } },
