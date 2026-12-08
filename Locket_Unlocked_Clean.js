@@ -140,7 +140,6 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
         hide_skip_contacts: "true",
         show_all_contacts: "true",
         show_invite_suggestions: "true",
-        show_no_friends_bottom_sheet: "false",
         signup_allow_skip_add_friends: "true",
         signup_custom_profile_picture: "true",
         user_data_export_enabled: "true",
@@ -180,17 +179,11 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
         groups_onboarding_accept_invite_preview_enabled: "true",
         chat_hyperlink_enabled_mode: "always_enabled",
         send_to_self_only_mode: "always_enabled",
-        time_travel_rewind_v2_enabled: "true",
         conversation_drafts_enabled: "true",
         calendar_delete_moment_enabled: "true",
-        calendar_rewind_enabled: "true",
-        locket_yearbook_story_sharing_encouraged: "true",
-        rollcall_enabled: "true",
         rollcall_comment_actions: "true",
-        rollcall_profile_button: "true",
         rollcall_prompt_export_after_share: "true",
         rollcall_confirm_skip_tagging: "true",
-        rollcall_profile_memories_enabled: "true",
         rollcall_tap_to_tag_enabled: "true",
 
         debug_section_in_profile_menu: "true",
@@ -208,13 +201,11 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
         poll_caption: "true",
         poll_caption_enabled: "true",
         review_caption_enabled: "true",
-        review_caption_location_enabled: "true",
         breaking_news_caption_enabled: "true",
         weather_caption_enabled: "true",
         join_community_enabled: "true",
         community_requirements: JSON.stringify({ photos_sent: 0, friends_added: 0 }),
         group_scrapbook_config: JSON.stringify({ enabled: true, locked_state_enabled: false, moment_limit: 99 }),
-        birthday_feature_config: JSON.stringify({ profile_menu: true, prompt_interval: 1209600, show_frame: true }),
         profile_friends_button: JSON.stringify({ enabled: true }),
         capture_classification_config: JSON.stringify({ detection: true, debug_caption: false, expanded_sheet_legacy_support: true, display_reaction_suggestions: true }),
         rollcall_comment_replies: "true",
@@ -349,7 +340,6 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
         "camera_roll_video_trim_max_duration_seconds": "30",
         "camera_roll_video_trim_max_seconds": "30",
         "camera_roll_video_trimmer_enabled": "true",
-        "camera_roll_video_trimming_enabled": "true",
         "camera_roll_video_upload_duration": "30",
         "camera_roll_video_upload_duration_seconds": "30",
         "camera_roll_video_upload_limit_seconds": "30",
@@ -708,10 +698,6 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
         widget_badge_v2: "true",
         widget_auth_fix: "true",
         widget_auth_fix_2: "true",
-        widget_stale_state_enabled: "true",
-        widget_last_sent_indicator: "true",
-        widget_stale_state_enabled: "false",
-        widget_last_sent_indicator: "false",
         widget_sync_token_reload_mode: "clearTokenNever",
         widget_frame_event: JSON.stringify({
             uid: "midautumn_2026",
@@ -843,8 +829,6 @@ memory_notifications_config: obj.entries.memory_notifications_config == null ? "
         privacy_choices_setting: "true",
         request_att_permission: "true",
         invite_link_preview_variant: "4",
-        share_history_config: JSON.stringify({ prompt_enabled: false, fetching_enabled: true }),
-        share_history_prompt_enabled: "false",
         use_thumbnails_for_sharing: "true",
         use_thumbnails_in_timeline: "true",
         persist_onboarding_step: "true",
@@ -857,12 +841,14 @@ memory_notifications_config: obj.entries.memory_notifications_config == null ? "
         captions_enabled: "true",
         music_caption_enabled: "true",
         music_caption_song_preview_enabled: "true",
+        link_caption_enabled: "true",
         link_caption_link_enabled: "true",
+        links_enabled: "true",
+        link_enabled_mode: "enabled",
         overlays_send_enabled: "true",
-        caption_interaction_tips_enabled: "true",
         overlays_config: JSON.stringify({ legacy_captions_enabled: true, send_enabled: true, view_enabled: true }),
         overlay_dynamic_captions: JSON.stringify([
-            "standard", "poll", "color_palette", "review", "music", "location",
+            "standard", "link", "poll", "color_palette", "review", "music", "location",
             "weather", "time", "streak", "star_sign", "party_time", "locket_count",
             "good_morning", "goodnight", "ootd", "miss_you", "custom", "halloween_2026"
         ]),
@@ -872,6 +858,7 @@ memory_notifications_config: obj.entries.memory_notifications_config == null ? "
                 section: "🎨 General",
                 items: [
                     { overlay_id: "caption:standard", source: "local", caption: { type: "standard" } },
+                    { overlay_id: "caption:link", source: "local", caption: { type: "link" } },
                     { overlay_id: "caption:review", source: "local", caption: { type: "review" } },
                     { overlay_id: "caption:poll", source: "local", caption: { type: "poll" } },
                     { overlay_id: "caption:music", source: "local", caption: { type: "music" } },
@@ -1203,7 +1190,6 @@ memory_notifications_config: obj.entries.memory_notifications_config == null ? "
         time_travel_rewind_v2_enabled: "true",
         time_travel_rewind_v2_share_templates: "{\"templates\":[\"rounded_square\",\"grid_collage\",\"cutout_collage\",\"rounded_square_bold\",\"wall_calendar\"],\"random_order\":false}",
         widget_rewind_event: "{\"uid\":\"rewind_monthly_september_2026\",\"override_monthly_schedule\":\"2026-09\",\"start_at\":\"2026-09-30T08:00:00\",\"end_at\":\"2026-10-01T12:00:00\",\"prefetch_moments\":false,\"playback_config\":{\"title\":\"September Rewind\",\"sticker_text\":\"Locket Rewind\",\"absolute_start_date\":\"2026-09-01T00:00:00Z\",\"absolute_end_date\":\"2026-09-29T23:00:00Z\",\"prompt_save\":true,\"prompt_share_options\":false,\"outro\":false,\"countdown\":true,\"campaign\":\"rewind_monthly_september_2026\"},\"widget_config\":{\"title\":\"September Rewind\"}}",
-        rollcall_profile_memories_enabled: "true",
         rollcall_profile_memories_config: "{\"share_previews\":true,\"reactions\":true,\"current_week_placeholder\":true}",
         memory_notification_display_config: "{\"calendar_presentation_mode\":\"full\",\"badge_expiration_seconds\":172800,\"pending_memory_badge\":true}",
         rollcall_enabled: "true",
@@ -1343,7 +1329,6 @@ memory_notifications_config: obj.entries.memory_notifications_config == null ? "
 
     // ===== Chọn kiểu máy ảnh (Digicam / Film / Instant...) + bộ lọc kiểu (theo RemoteConfig c9d7d0aa) =====
     Object.assign(obj.entries, {
-        camera_styles_enabled: "true",
         camera_style_filters: "true",
         style_filters: "true",
         style_filters_enabled: "true",
@@ -1357,7 +1342,6 @@ memory_notifications_config: obj.entries.memory_notifications_config == null ? "
     });
 
 Object.assign(obj.entries, {
-    history_friend_card_enabled: "true",
     history_share_button_ellipsis_enabled: "true",
     chat_read_receipts: "true",
     chat_read_receipts_mark_as_delivered_extension: "true",
@@ -1366,8 +1350,6 @@ Object.assign(obj.entries, {
     use_reconfigure_items_for_reaction_updates: "true",
     history_activity_reply_enabled: "true",
     history_share_v2_enabled: "true",
-    history_undo_send_enabled: "true",
-    memory_share_enabled: "true",
     moment_share_v2_enabled: "true",
     photobooth_share_enabled: "true",
     screenshot_history_sharing_enabled: "true",
@@ -1393,7 +1375,6 @@ Object.assign(obj.entries, {
     qr_code_discovery_tooltips_enabled: "true",
     persist_widget_setup_step: "true",
     clear_search_on_friend_add: "true",
-    friend_suggestions_v2: "true",
     friends_cache_v2: "true"
 });
 
