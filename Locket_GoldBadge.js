@@ -8,7 +8,7 @@ else {
     var reqUrl = String(($request && $request.url) || "");
     var path = reqUrl.replace(/^https?:\/\/[^\/]+/, "").split("?")[0];
     var isSelfReq = reqUrl.indexOf("getAccountInfo") !== -1;
-    var GOLD_NICKS = new Set(["hathuyyyy","nggminnk","minhhhoanggkkk","vudinhlamok","nt.tmai","daoanhhh","hieuchuai1","giahwng","rionprod","baohung1208","hhoatt","deptraikhocuong2010","viemganb","binnbo","fgmbgnn","duyloiv","nguyenvyx","tr_trinhhhh","honganhhhh11","t.tugn208","vtrungxzy","vnhlmhttpszalo.megcpneqp6xeb6lspsgz4zpxoducch","qdatdzvcl","mars.24","duynguyennnnn","duclam1908","ngmaictes1tgioi","phamhung209","tm.qwii","httpslocket.cameralinksd2fem62e15va4sog8","tandat0912","hoangnglee","bao5cu","nhwquynhhh","minhhieuc2","duuxx","manhdong2","ki3nkien","tduczzzd"]);
+    var GOLD_NICKS = new Set(["adsontest123","nggminnk","minhhhoanggkkk","vudinhlamok","nt.tmai","daoanhhh","hieuchuai1","giahwng","rionprod","baohung1208","hhoatt","deptraikhocuong2010","viemganb","binnbo","fgmbgnn","duyloiv","nguyenvyx","tr_trinhhhh","honganhhhh11","t.tugn208","vtrungxzy","vnhlmhttpszalo.megcpneqp6xeb6lspsgz4zpxoducch","qdatdzvcl","mars.24","duynguyennnnn","duclam1908","ngmaictes1tgioi","phamhung209","tm.qwii","httpslocket.cameralinksd2fem62e15va4sog8","tandat0912","hoangnglee","bao5cu","nhwquynhhh","minhhieuc2","duuxx","manhdong2","ki3nkien","tduczzzd"]);
     var seen = 0, badged = 0, sampleKeys = "", oldBadge = "";
     function applyBadge(node, depth) {
       if (!node || typeof node !== "object" || depth > 8) return;
