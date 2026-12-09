@@ -14,8 +14,6 @@ cf_req = type=http-request,pattern=^https:\/\/api\.locketcamera\.com\/(createFil
 cf_res = type=http-response,pattern=^https:\/\/api\.locketcamera\.com\/(createFilter|getFilters|(?i:[^?\/]*(delete|remove|update|rename|edit)[^?\/]*(filter|look|style)[^?\/]*)),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/hachlo/photobooth/refs/heads/main/Locket_CreateFilter.js
 Community_Badge = type=http-response,pattern=^https:\/\/api\.locketcamera\.com\/(fetchUserV2|getAccountInfo|getLatestMomentV2),requires-body=1,max-size=0,timeout=15,script-path=https://raw.githubusercontent.com/hachlo/locket_gold_test/refs/heads/Module/Locket_Community_Badge.js
 
-[MITM]
-hostname = %APPEND% api.locketcamera.com
 [URL Rewrite]
 ^https:\/\/api\.locketcamera\.com\/assets\/(?:frames|filters)\/(my_[^?]*)(?:\?.*)?$ https://hachlo.github.io/photobooth/$1 302
 ^https:\/\/api\.locketcamera\.com\/media\/pb_[0-9]{10}_[0-9a-f]{16}\.jpg\?k=([^&]*).*$ 'https://photobooth-compose.vercel.app/api/compose?k=$1' 302
