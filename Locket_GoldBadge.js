@@ -1,45 +1,125 @@
-// Locket Gold Badge patch (gắn Gold cho bản thân + username trong GOLD_NICKS, chỉ hiện trên máy bạn)
-var DEBUG = true;   // true: hiện thông báo kết quả để dò lỗi (xong thì đổi false)
-var body = $response.body;
-if (!body) { $done({}); }
-else {
-  try {
-    var obj = JSON.parse(body);
-    var reqUrl = String(($request && $request.url) || "");
-    var path = reqUrl.replace(/^https?:\/\/[^\/]+/, "").split("?")[0];
-    var isSelfReq = reqUrl.indexOf("getAccountInfo") !== -1;
-    var GOLD_NICKS = new Set(["hathuyyyy","nggminnk","minhhhoanggkkk","vudinhlamok","nt.tmai","daoanhhh","hieuchuai1","giahwng","rionprod","baohung1208","hhoatt","deptraikhocuong2010","viemganb","binnbo","fgmbgnn","duyloiv","nguyenvyx","tr_trinhhhh","honganhhhh11","t.tugn208","vtrungxzy","vnhlmhttpszalo.megcpneqp6xeb6lspsgz4zpxoducch","qdatdzvcl","mars.24","duynguyennnnn","duclam1908","ngmaictes1tgioi","phamhung209","tm.qwii","httpslocket.cameralinksd2fem62e15va4sog8","tandat0912","hoangnglee","bao5cu","nhwquynhhh","minhhieuc2","duuxx","manhdong2","ki3nkien","tduczzzd"]);
-    var seen = 0, badged = 0, sampleKeys = "", oldBadge = "";
-    // Nhớ uid của chính bạn (lấy từ getAccountInfo) để huy hiệu không mất khi app tải hồ sơ bằng đường dẫn khác
-    var selfUid = "";
-    try { selfUid = $persistentStore.read("gb_self_uid") || ""; } catch (e) {}
-    function isMe(node) { var u = String(node.uid || node.user_id || node.userId || ""); return !!(selfUid && u && u === selfUid); }
-    function applyBadge(node, depth) {
-      if (!node || typeof node !== "object" || depth > 8) return;
-      if (Array.isArray(node)) { for (var i = 0; i < node.length; i++) applyBadge(node[i], depth + 1); return; }
-      if ("username" in node) {
-        seen++;
-        if (!sampleKeys) { sampleKeys = Object.keys(node).slice(0, 14).join(","); if ("badge" in node) oldBadge = String(node.badge); }
-        var un = String(node.username || "").trim().toLowerCase();
-        if (isSelfReq && node.uid) { selfUid = String(node.uid); try { $persistentStore.write(selfUid, "gb_self_uid"); } catch (e) {} }
-        if (isSelfReq || isMe(node) || (un && GOLD_NICKS.has(un))) { node.badge = "locket_gold"; badged++; }
-      } else if (isSelfReq && ("uid" in node || "badge" in node)) {
-        node.badge = "locket_gold"; badged++;
-      } else if (("uid" in node || "user_id" in node) && isMe(node)) {
-        node.badge = "locket_gold"; badged++;
-      }
-      for (var k in node) { if (node[k] && typeof node[k] === "object") applyBadge(node[k], depth + 1); }
-    }
-    applyBadge(obj, 0);
-    if (DEBUG) {
-      try {
-        $notification.post("GoldBadge " + path, "node có username: " + seen + " | đã gắn: " + badged,
-          "self=" + isSelfReq + " | khoá: " + (sampleKeys || "(không có)") + (oldBadge ? " | badge cũ=" + oldBadge : "") + " | top: " + Object.keys(obj).slice(0, 6).join(","));
-      } catch (e) {}
-    }
-    $done({ body: JSON.stringify(obj) });
-  } catch (e) {
-    if (DEBUG) { try { $notification.post("GoldBadge lỗi", String(e), ""); } catch (x) {} }
-    $done({});
+const url = (typeof $request !== 'undefined' && $request && $request.url) ? $request.url : '';
+
+// 👑 Gán huy hiệu Locket Gold cho tài khoản
+function injectBadge(target) {
+  if (!target || typeof target !== 'object') return;
+  if (
+    'user' in target ||
+    'profile' in target ||
+    'data' in target ||
+    'first_name' in target ||
+    'phone_number' in target ||
+    'uid' in target ||
+    'id' in target
+  ) {
+    target.badge = 'locket_gold';
+    target.badge_tier = 'gold';
+    target.is_gold = true;
+    target.show_badge = true;
+    target.has_gold = true;
   }
+  for (let key in target) {
+    if (Object.prototype.hasOwnProperty.call(target, key) && typeof target[key] === 'object' && target[key] !== null) {
+      injectBadge(target[key]);
+    }
+  }
+}
+
+// 🔓 Bẻ khóa ảnh AI, ảnh Moment bị khóa và gỡ bỏ hoàn toàn Paywall
+function unlockMoments(target) {
+  if (!target || typeof target !== 'object') return;
+
+  // Nhận diện đối tượng là Moment / Ảnh hoặc có thuộc tính khóa
+  if (
+    'requires_gold' in target ||
+    'requires_subscription' in target ||
+    'is_locked' in target ||
+    'locked' in target ||
+    'is_gold_moment' in target ||
+    'is_ai_moment' in target ||
+    'show_paywall' in target ||
+    'can_view' in target ||
+    'blurred_url' in target ||
+    'blur_url' in target ||
+    'ai_filter' in target ||
+    'ai_style' in target ||
+    'filter_id' in target
+  ) {
+    target.requires_gold = false;
+    target.requires_subscription = false;
+    target.is_locked = false;
+    target.locked = false;
+    target.can_view = true;
+    target.unlocked = true;
+    target.show_paywall = false;
+    target.is_gold_moment = false;
+    target.is_blurred = false;
+    target.allow_view = true;
+    target.ai_locked = false;
+
+    // Trỏ thẳng ảnh mờ sang ảnh gốc HD
+    const clearUrl = target.original_url || target.image_url || target.full_url || target.hd_url || target.photo_url || target.media_url;
+    if (clearUrl) {
+      if ('blurred_url' in target) target.blurred_url = clearUrl;
+      if ('blur_url' in target) target.blur_url = clearUrl;
+      if ('preview_url' in target && typeof target.preview_url === 'string' && target.preview_url.includes('blur')) {
+        target.preview_url = clearUrl;
+      }
+      if ('thumbnail_url' in target && typeof target.thumbnail_url === 'string' && target.thumbnail_url.includes('blur')) {
+        target.thumbnail_url = clearUrl;
+      }
+    }
+  }
+
+  // Đệ quy sâu vào tất cả object và mảng con (ví dụ: data.moments, history, feed)
+  for (let key in target) {
+    if (Object.prototype.hasOwnProperty.call(target, key) && typeof target[key] === 'object' && target[key] !== null) {
+      unlockMoments(target[key]);
+    }
+  }
+}
+
+if (url.includes('changeProfileInfo')) {
+  $done({
+    response: {
+      status: 200,
+      headers: {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Access-Control-Allow-Origin': '*'
+      },
+      body: JSON.stringify({
+        data: {
+          badge: 'locket_gold',
+          badge_tier: 'gold',
+          is_gold: true,
+          has_gold: true,
+          success: true
+        },
+        result: {
+          badge: 'locket_gold',
+          badge_tier: 'gold',
+          is_gold: true,
+          has_gold: true,
+          success: true
+        }
+      })
+    }
+  });
+} else {
+  let body = (typeof $response !== 'undefined' && $response && $response.body) ? $response.body : null;
+  if (body) {
+    try {
+      let obj = JSON.parse(body);
+      injectBadge(obj);
+      unlockMoments(obj);
+      obj.badge = 'locket_gold';
+      obj.badge_tier = 'gold';
+      obj.is_gold = true;
+      obj.has_gold = true;
+      obj.is_subscriber = true;
+      obj.show_badge = true;
+      body = JSON.stringify(obj);
+    } catch (e) {}
+  }
+  $done({ body: body });
 }
