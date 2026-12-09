@@ -12,8 +12,6 @@ cap_own_req = type=http-request,pattern=^https:\/\/api\.locketcamera\.com\/gener
 cap_own_res = type=http-response,pattern=^https:\/\/api\.locketcamera\.com\/generateCaption,requires-body=1,max-size=0,script-path=https://hachlo.github.io/photobooth/Locket_Caption_Own.js
 cf_req = type=http-request,pattern=^https:\/\/api\.locketcamera\.com\/(createFilter|getFilters|(?i:[^?\/]*(delete|remove|update|rename|edit)[^?\/]*(filter|look|style)[^?\/]*)),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/hachlo/photobooth/refs/heads/main/Locket_CreateFilter.js
 cf_res = type=http-response,pattern=^https:\/\/api\.locketcamera\.com\/(createFilter|getFilters|(?i:[^?\/]*(delete|remove|update|rename|edit)[^?\/]*(filter|look|style)[^?\/]*)),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/hachlo/photobooth/refs/heads/main/Locket_CreateFilter.js
-pm_req = type=http-request,pattern=^https:\/\/api\.locketcamera\.com\/postMomentV2$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/hachlo/photobooth/refs/heads/main/Locket_LinkCaption.js
-pm_res = type=http-response,pattern=^https:\/\/api\.locketcamera\.com\/postMomentV2$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/hachlo/locket_gold_test/refs/heads/Module/Locket_Log.js
 
 [URL Rewrite]
 ^https:\/\/api\.locketcamera\.com\/assets\/(?:frames|filters)\/(my_[^?]*)(?:\?.*)?$ https://hachlo.github.io/photobooth/$1 302
