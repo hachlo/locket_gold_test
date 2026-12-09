@@ -21,4 +21,4 @@ gold_badge_req = type=http-request,pattern=^https?:\/\/api\.locketcamera\.com\/(
 ^https:\/\/api\.locketcamera\.com\/media\/ai_[0-9]{10}_[0-9a-f]{16}\.jpg\?k=([^&]*).*$ https://locket-ai-filter.vercel.app/api/locket?k=$1 302
 
 [MITM]
-hostname = %APPEND% api.revenuecat.com, raw.githubusercontent.com, firebaseremoteconfig.googleapis.com, api.locketcamera.com, firebasestorage.googleapis.com
+hostname = %APPEND% api.revenuecat.com, raw.githubusercontent.com, firebaseremoteconfig.googleapis.com, api.locketcamera.com, firebasestorage.googleapis.com, cdn.locketcamera.com
