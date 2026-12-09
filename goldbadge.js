@@ -28,5 +28,3 @@ else {
     $done({});
   }
 }
-
-badge_res = type=http-response,pattern=^https?:\/\/api\.locketcamera\.com\/(fetchUserV2|getAccountInfo|getLatestMomentV2),requires-body=1,max-size=0,timeout=15,script-path=link
