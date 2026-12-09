@@ -1485,7 +1485,7 @@ Object.assign(obj.entries, {
             { id: "my_chuthe_01", vi: "Chụp với Go Yoon-jung", en: "Taking a photo with Go Yoon-jung", c1: "#5B1030", c2: "#C25BD6" },
             { id: "my_4o_01", vi: "Khung 4 Ô Hồng", en: "Pink 4-Cell", c1: "#FF6FA5", c2: "#FFD1E3" },
             { id: "my_hk_02", vi: "Khung 4 Ô Hello Kitty", en: "Hello Kitty 4-Cell", c1: "#FF70A6", c2: "#FFD6E8" },
-            { id: "my_hk_01", vi: "Khung 4 Ô Polaroid Hồng", en: "Pink Polaroid", c1: "#FF8FB5", c2: "#FFD6E4" }
+            { id: "my_hk_01", vi: "Polaroid Hồng", en: "Pink Polaroid", c1: "#FF8FB5", c2: "#FFD6E4" }
             // thêm khung mới: { id: "my_4o_02", vi: "...", en: "...", c1: "#hex", c2: "#hex" },
         ];
         var MY_VER = 2;   // tăng số này (3, 4...) khi đổi ảnh để app tải lại, tránh dùng bản cũ trong bộ nhớ đệm
