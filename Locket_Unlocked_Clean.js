@@ -1459,10 +1459,35 @@ Object.assign(obj.entries, {
 Object.assign(obj.entries, {
     camera_styles_enabled: "true",
     history_friend_card_enabled: "true",
-    history_friend_card_ui_variant: "single_person",
+    history_friend_card_ui_variant: "grid",
+    rollcall_feed_suggestions_variant: "grid",
+    use_remote_invite_link_display_style: "true",
 
-    rollcall_feed_suggestions_variant:
-        obj.entries.rollcall_feed_suggestions_variant || "control",
+    friend_grid_config: JSON.stringify({
+        presentation_mode: "always",
+        add_friend_sheet_config: {
+            presentation_mode: "contacts_enabled",
+            suggestions: true,
+            subtitle_types: ["already_on_locket", "common_friends_count", "recently_joined"]
+        }
+    }),
+    history_friend_card_display_config: JSON.stringify({
+        id: "new_shuffled_friend_shuffled_new_default",
+        invite_link_display_style: 0,
+        options: ["use_remote_invite_link_display_style", "use_invite_button_text_for_invite_suggestions"],
+        weights: { new_users_shuffle_friends: 0.4, shuffle_friend_suggestions: 0.3, new_users: 0.3 }
+    }),
+    rollcall_friend_card_display_config: JSON.stringify({
+        weights: { new_users_shuffle_friends: 0.2, shuffle_friend_suggestions: 0.2, new_users: 0.1, smart_invite_suggestions: 0.5 }
+    }),
+    history_friend_card_slot_config: JSON.stringify({
+        uid: "friend_card",
+        show_first_probability: 1,
+        first_slot_position: 4,
+        appearance_probability: 1,
+        interval: 8
+    }),
+
 
     friend_suggestion_ranking_experiment:
         obj.entries.friend_suggestion_ranking_experiment ||
