@@ -848,7 +848,7 @@ memory_notifications_config: obj.entries.memory_notifications_config == null ? "
         overlays_send_enabled: "true",
         overlays_config: JSON.stringify({ legacy_captions_enabled: true, send_enabled: true, view_enabled: true }),
         overlay_dynamic_captions: JSON.stringify([
-            "standard", "link", "poll", "color_palette", "review", "music", "location",
+            "standard", "link", "poll", "color_palette", "review", "music", "music_recognition", "location",
             "weather", "time", "streak", "star_sign", "party_time", "locket_count",
             "good_morning", "goodnight", "ootd", "miss_you", "custom", "halloween_2026"
         ]),
@@ -862,6 +862,7 @@ memory_notifications_config: obj.entries.memory_notifications_config == null ? "
                     { overlay_id: "caption:review", source: "local", caption: { type: "review" } },
                     { overlay_id: "caption:poll", source: "local", caption: { type: "poll" } },
                     { overlay_id: "caption:music", source: "local", caption: { type: "music" } },
+                    { overlay_id: "caption:music_recognition", source: "local", caption: { type: "music_recognition" } },
                     { overlay_id: "caption:location", source: "local", caption: { type: "location" } },
                     { overlay_id: "caption:weather", source: "local", caption: { type: "weather" } },
                     { overlay_id: "caption:time", source: "local", caption: { type: "time" } },
