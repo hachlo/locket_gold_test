@@ -2016,7 +2016,6 @@ try {
     console.log("Locket Count error: " + e);
 }
 
-// ===== EXTRA CAPTIONS V7 =====
 try {
     var e7 = obj.entries;
 
@@ -2119,7 +2118,6 @@ try {
         });
     }
 
-    // Holiday Caption
     var holiday7 = JSON.parse(
         e7.overlay_holiday_captions || "[]"
     );
@@ -2229,32 +2227,19 @@ try {
 try {
     var shop = JSON.parse(obj.entries.shop_filter_config || "{}");
 
-    $notification.post(
-        "SHOP FILTER DEBUG",
-        "Enabled: " + shop.showShopButton,
-        "Sections: " + (shop.filters || []).length
-    );
 } catch(e) {
     $notification.post("SHOP ERROR", "", String(e));
 }
-
-// ===== SHOP BUTTON TEST =====
+      
 obj.entries.camera_viewfinder_shop_button_hidden = "false";
 obj.entries.camera_viewfinder_controls = "true";
 
 var s = JSON.parse(obj.entries.shop_filter_config);
 
-$notification.post(
-    "SHOP CHECK",
-    "Sections: " + s.filters.length,
-    "ID: " + s.filters[0].id
-);
     
-// ===== V12 SCRAPBOOK + WIDGET + REWIND =====
 try {
     var e12 = obj.entries;
 
-// ===== NATIVE SCRAPBOOK + RECIPIENT RANKING =====
 var scrapbook = {};
 
 try {
@@ -2275,7 +2260,6 @@ Object.assign(scrapbook, {
 e12.groups_enabled = "true";
 e12.group_scrapbook_config = JSON.stringify(scrapbook);
 
-// ===== RECIPIENT RANKING =====
 var ranking = {};
 
 try {
@@ -2299,18 +2283,10 @@ ranking = Object.assign({
 
 e12.recipient_ranking_config = JSON.stringify(ranking);
 
-// ===== DEBUG =====
 console.log("[Scrapbook] " + e12.group_scrapbook_config);
 console.log("[Ranking] " + e12.recipient_ranking_config);
 
-$notification.post(
-    "SCRAPBOOK + RANKING",
-    "Config injected",
-    "Scrapbook: " + scrapbook.enabled
-);
 
-
-    // Live Photo và Widget chuyển động
     var live = JSON.parse(e12.live_photos || "{}");
 
     Object.assign(live, {
@@ -2352,17 +2328,11 @@ $notification.post(
         }
     });
 
-    $notification.post(
-        "V12 SUCCESS",
-        "Scrapbook + Live Photo",
-        "2026 Rewind"
-    );
 
 } catch(e) {
     console.log("V12 ERROR: " + e);
 }
 
-// ===== FEATURE DISCOVERY V13 =====
 obj.entries.feature_discovery_popup_config = JSON.stringify({
     campaign: "photobooth_custom_v13",
     tag: "BETA",
@@ -2381,7 +2351,6 @@ obj.entries.feature_discovery_popup_config = JSON.stringify({
     layout_mode: "compact"
 });
 
-// ===== CUSTOM DAILY REMINDER V14 =====
 obj.entries.daily_reminder_config = JSON.stringify({
     items: [
         {
@@ -2408,7 +2377,6 @@ obj.entries.daily_reminder_config = JSON.stringify({
     is_time_sensitive: true
 });
 
-// ===== FILTER DISCARD V15 =====
 obj.entries.camera_filter_discard_config = JSON.stringify({
     confirmationPromptEnabled: true,
     feedbackPromptEnabled: true,
@@ -2422,7 +2390,6 @@ obj.entries.camera_filter_discard_config = JSON.stringify({
 });
 
 
-// ===== V17 EXTRA NATIVE FEATURES =====
 if (obj && obj.entries) {
     try {
         var e17 = obj.entries;
@@ -2440,7 +2407,6 @@ if (obj && obj.entries) {
             }
         }
 
-        // ===== VIDEO CONTEST - LOCAL DEMO =====
         var contest17 = {
             uid: "local_contest_demo",
             date: "December 2026",
@@ -2473,11 +2439,9 @@ if (obj && obj.entries) {
                 JSON.stringify(contest17);
         }
 
-        // ===== RECIPIENT PICKER =====
         e17.recipient_picker_add_friend_mode =
             "always_enabled";
 
-        // ===== ROLLCALL PICKER =====
         e17.rollcall_picker_config = JSON.stringify(
             Object.assign(
                 readConfigV17("rollcall_picker_config"),
@@ -2490,10 +2454,8 @@ if (obj && obj.entries) {
             )
         );
 
-        // ===== SMART FRIEND SUGGESTIONS =====
         e17.smart_friend_suggestions = "1";
 
-        // ===== GROUP INVITE LINK =====
         var groupInvite17 = Object.assign({
             variant: 1002,
             body: {
@@ -2518,7 +2480,6 @@ if (obj && obj.entries) {
         e17.group_invite_link_config =
             JSON.stringify(groupInvite17);
 
-        // ===== DEBUG =====
         console.log("[V17] Native features injected");
 
         [
@@ -2531,21 +2492,12 @@ if (obj && obj.entries) {
             console.log("[V17] " + key + ": " + e17[key]);
         });
 
-        if (typeof $notification !== "undefined") {
-            $notification.post(
-                "LOCKET V17",
-                "5 native configs injected",
-                "Contest | Picker | Rollcall | Friends | Invite"
-            );
-        }
-
     } catch (err) {
         console.log("[V17 Error] " + err.message);
     }
 }
 
 
-// ===== V18 ROLLCALL HISTORY + BANNER V2 =====
 if (obj && obj.entries) {
     try {
         var e18 = obj.entries;
@@ -2577,14 +2529,6 @@ if (obj && obj.entries) {
 
         console.log("[V18] Rollcall Banner: " +
             e18.rollcall_banner_v2_config);
-
-        if (typeof $notification !== "undefined") {
-            $notification.post(
-                "LOCKET V18",
-                "Rollcall Native Test",
-                "History Popup + Banner V2"
-            );
-        }
 
     } catch (err) {
         console.log("[V18 Error] " + err.message);
