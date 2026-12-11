@@ -2251,5 +2251,80 @@ $notification.post(
     "ID: " + s.filters[0].id
 );
     
+// ===== V12 SCRAPBOOK + WIDGET + REWIND =====
+try {
+    var e12 = obj.entries;
+
+    // Album nhóm Parallax
+    var scrapbook = JSON.parse(
+        e12.group_scrapbook_config || "{}"
+    );
+
+    Object.assign(scrapbook, {
+        enabled: true,
+        photos_button_enabled: true,
+        default_layout: {
+            show_member_joined: true,
+            parallax_percentage: 50,
+            is_device_tilt_enabled: true,
+            cutout_percentage: 100
+        }
+    });
+
+    e12.group_scrapbook_config =
+        JSON.stringify(scrapbook);
+
+    // Live Photo và Widget chuyển động
+    var live = JSON.parse(e12.live_photos || "{}");
+
+    Object.assign(live, {
+        capture: true,
+        viewing: true,
+        catch_up: true,
+        widget_playback: true,
+        widget_looping_mode: "unseen"
+    });
+
+    e12.live_photos = JSON.stringify(live);
+    e12.live_photos_capture_enabled = "true";
+    e12.live_photos_viewing_enabled = "true";
+
+    // Rewind 2026
+    e12.calendar_rewind_enabled = "true";
+    e12.time_travel_rewind_v2_enabled = "true";
+
+    e12.widget_rewind_event = JSON.stringify({
+        uid: "rewind_year_2026_test",
+        override_monthly_schedule: "2026-12",
+        start_at: "2026-12-12T00:00:00",
+        end_at: "2027-01-02T23:59:59",
+        prefetch_moments: false,
+        playback_config: {
+            title: "2026 Rewind",
+            sticker_text: "Tổng kết 2026",
+            absolute_start_date: "2025-12-31T17:00:00Z",
+            absolute_end_date: new Date().toISOString(),
+            moment_count: 120,
+            prompt_save: true,
+            prompt_share_options: true,
+            outro: true,
+            countdown: true,
+            campaign: "rewind_year_2026_test"
+        },
+        widget_config: {
+            title: "2026 Rewind"
+        }
+    });
+
+    $notification.post(
+        "V12 SUCCESS",
+        "Scrapbook + Live Photo",
+        "2026 Rewind"
+    );
+
+} catch(e) {
+    console.log("V12 ERROR: " + e);
+}
+    
 $done({ body: JSON.stringify(obj) });
 }
