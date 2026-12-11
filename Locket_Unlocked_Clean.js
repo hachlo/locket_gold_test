@@ -1984,47 +1984,37 @@ try {
     console.log("Countdown error: " + e);
 }
 
-// ===== LOCKET COUNT + ALT TEXT =====
 try {
+    obj.entries.locket_count_caption = "true";
+    obj.entries.locket_count_caption_enabled = "true";
+
     var sections = JSON.parse(obj.entries.overlay_items || "[]");
-    var types = ["locket_count", "alt_text"];
 
     sections.forEach(function(s) {
         s.items = (s.items || []).filter(function(i) {
-            return types.indexOf(i.caption && i.caption.type) === -1;
+            return i.overlay_id !== "caption:locket_count";
         });
     });
 
-    var general = sections.find(function(s) {
-        return /general/i.test(s.section || "");
+    var decorative = sections.find(function(s) {
+        return /decorative/i.test(s.section || "");
     });
 
-    if (!general) {
-        general = { section: "General", items: [] };
-        sections.unshift(general);
+    if (!decorative) {
+        decorative = { section: "Decorative", items: [] };
+        sections.push(decorative);
     }
 
-    general.items.unshift(
-        {
-            overlay_id: "caption:locket_count",
-            source: "local",
-            caption: { type: "locket_count" }
-        },
-        {
-            overlay_id: "caption:alt_text",
-            source: "local",
-            caption: { type: "alt_text" }
-        }
-    );
+    decorative.items.unshift({
+        overlay_id: "caption:locket_count",
+        source: "local",
+        caption: { type: "locket_count" },
+        sort_order: 11
+    });
 
     obj.entries.overlay_items = JSON.stringify(sections);
-
-    var dynamic = JSON.parse(obj.entries.overlay_dynamic_captions || "[]");
-    obj.entries.overlay_dynamic_captions =
-        JSON.stringify(Array.from(new Set(dynamic.concat(types))));
-
 } catch (e) {
-    console.log("General Caption error: " + e);
+    console.log("Locket Count error: " + e);
 }
 
     
