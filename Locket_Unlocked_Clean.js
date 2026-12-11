@@ -2252,6 +2252,18 @@ try {
 } catch(e) {
     console.log("SHOP ERROR: " + e);
 }
+
+try {
+    var shop = JSON.parse(obj.entries.shop_filter_config || "{}");
+
+    $notification.post(
+        "SHOP FILTER DEBUG",
+        "Enabled: " + shop.showShopButton,
+        "Sections: " + (shop.filters || []).length
+    );
+} catch(e) {
+    $notification.post("SHOP ERROR", "", String(e));
+}
     
 $done({ body: JSON.stringify(obj) });
 }
