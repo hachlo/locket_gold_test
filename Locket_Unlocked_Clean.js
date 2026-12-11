@@ -2017,6 +2017,146 @@ try {
     console.log("Locket Count error: " + e);
 }
 
+// ===== EXTRA CAPTIONS V7 =====
+try {
+    var e7 = obj.entries;
+
+    e7.steps_caption_enabled = "true";
+    e7.workout_caption_enabled = "true";
+
+    var groups7 = JSON.parse(e7.overlay_items || "[]");
+
+    var general7 = groups7.find(function(g) {
+        return /general/i.test(g.section || "");
+    });
+
+    if (!general7) {
+        general7 = {section: "General", items: []};
+        groups7.unshift(general7);
+    }
+
+    function addCaption7(id, type) {
+        var exists = groups7.some(function(g) {
+            return (g.items || []).some(function(i) {
+                return i.overlay_id === id;
+            });
+        });
+
+        if (!exists) {
+            general7.items.push({
+                overlay_id: id,
+                source: "local",
+                caption: {type: type}
+            });
+        }
+    }
+
+    // Caption Fitness
+    addCaption7("caption:steps", "steps");
+    addCaption7("caption:workout", "workout");
+
+    // Caption native thử nghiệm
+    addCaption7("caption:campaign_artwork", "campaign_artwork");
+    addCaption7("caption:campaign_phrase_bank", "campaign_phrase_bank");
+    addCaption7("caption:campaign_music", "campaign_music");
+    addCaption7("caption:alt_text", "alt_text");
+    addCaption7("caption:locket_count", "locket_count");
+
+    // AI Prompt
+    var prompts7 = [
+        "Deadline dí tới nơi rồi 💻",
+        "Đi trốn thôi nào ✈️",
+        "Góc này bao đẹp 📸",
+        "Chỉ muốn gặp cậu thôi 🌸",
+        "Chill phết luôn á 🎧",
+        "Bình yên là lúc này 🕊️",
+        "Tâm trạng hôm nay: ổn 🫶"
+    ];
+
+    var oldPrompts7 = JSON.parse(
+        e7.overlay_ai_caption_prompts || "[]"
+    );
+
+    e7.overlay_ai_caption_prompts = JSON.stringify(
+        Array.from(new Set(oldPrompts7.concat(prompts7)))
+    );
+
+    // Quote Caption
+    var quotes7 = [
+        "Mọi chuyện rồi sẽ ổn 🌈",
+        "Gửi chút bình yên cho cậu 🕊️",
+        "Mùa đông có cậu ❄️",
+        "Cảm ơn vì đã luôn cố gắng 💛"
+    ];
+
+    var oldQuotes7 = JSON.parse(
+        e7.quote_caption_options || "[]"
+    );
+
+    e7.quote_caption_options = JSON.stringify(
+        Array.from(new Set(oldQuotes7.concat(quotes7)))
+    );
+
+    // Scrapbook mô phỏng
+    if (!general7.items.some(function(i) {
+        return i.overlay_id === "caption:scrapbook_demo";
+    })) {
+        general7.items.push({
+            overlay_id: "caption:scrapbook_demo",
+            source: "remote",
+            caption: {
+                type: "static_content",
+                text: "Một trang kỷ niệm",
+                max_lines: 1,
+                icon: {
+                    type: "emoji",
+                    data: "📖"
+                },
+                background: {
+                    colors: ["#9B5F45", "#CC9677"]
+                },
+                text_color: "#FFFFFF"
+            }
+        });
+    }
+
+    // Holiday Caption
+    var holiday7 = JSON.parse(
+        e7.overlay_holiday_captions || "[]"
+    );
+
+    holiday7 = holiday7.filter(function(i) {
+        return i.overlay_id !== "caption:christmas_v7";
+    });
+
+    holiday7.push({
+        overlay_id: "caption:christmas_v7",
+        source: "remote",
+        start_at: "2026-12-01T00:00:00",
+        end_at: "2026-12-26T00:00:00",
+        caption: {
+            type: "static_content",
+            text: "Giáng sinh an lành",
+            max_lines: 1,
+            icon: {
+                type: "emoji",
+                data: "🎄"
+            },
+            background: {
+                colors: ["#E53935", "#165B33"]
+            },
+            text_color: "#FFFFFF"
+        }
+    });
+
+    e7.overlay_holiday_captions = JSON.stringify(holiday7);
+    e7.overlay_items = JSON.stringify(groups7);
+
+    console.log("V7 CAPTION: SUCCESS");
+
+} catch (err) {
+    console.log("V7 CAPTION ERROR: " + err);
+}
     
 $done({ body: JSON.stringify(obj) });
 }
