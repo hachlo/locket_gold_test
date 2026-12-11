@@ -2264,6 +2264,10 @@ try {
 } catch(e) {
     $notification.post("SHOP ERROR", "", String(e));
 }
+
+// ===== SHOP BUTTON TEST =====
+obj.entries.camera_viewfinder_shop_button_hidden = "false";
+obj.entries.camera_viewfinder_controls = "true";
     
 $done({ body: JSON.stringify(obj) });
 }
