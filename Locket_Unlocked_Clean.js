@@ -205,7 +205,6 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
         weather_caption_enabled: "true",
         join_community_enabled: "true",
         community_requirements: JSON.stringify({ photos_sent: 0, friends_added: 0 }),
-        group_scrapbook_config: JSON.stringify({ enabled: true, locked_state_enabled: false, moment_limit: 99 }),
         profile_friends_button: JSON.stringify({ enabled: true }),
         capture_classification_config: JSON.stringify({ detection: true, debug_caption: false, expanded_sheet_legacy_support: true, display_reaction_suggestions: true }),
         rollcall_comment_replies: "true",
@@ -2255,24 +2254,61 @@ $notification.post(
 try {
     var e12 = obj.entries;
 
-    // Album nhóm Parallax
-    var scrapbook = JSON.parse(
+// ===== NATIVE SCRAPBOOK + RECIPIENT RANKING =====
+var scrapbook = {};
+
+try {
+    scrapbook = JSON.parse(
         e12.group_scrapbook_config || "{}"
-    );
+    ) || {};
+} catch (err) {
+    scrapbook = {};
+}
 
-    Object.assign(scrapbook, {
-        enabled: true,
-        photos_button_enabled: true,
-        default_layout: {
-            show_member_joined: true,
-            parallax_percentage: 50,
-            is_device_tilt_enabled: true,
-            cutout_percentage: 100
-        }
-    });
+Object.assign(scrapbook, {
+    enabled: true,
+    locked_state_enabled: false,
+    moment_limit: 99,
+    photos_button_enabled: true
+});
 
-    e12.group_scrapbook_config =
-        JSON.stringify(scrapbook);
+e12.groups_enabled = "true";
+e12.group_scrapbook_config = JSON.stringify(scrapbook);
+
+// ===== RECIPIENT RANKING =====
+var ranking = {};
+
+try {
+    ranking = JSON.parse(
+        e12.recipient_ranking_config || "{}"
+    ) || {};
+} catch (err) {
+    ranking = {};
+}
+
+ranking = Object.assign({
+    sendEventWeight: 1.0,
+    sendHalfLifeDays: 7.0,
+    sendScale: 1.0,
+    receivedScale: 1.0,
+    recentSendBoost: {
+        windowDays: 2.0,
+        multiplier: 1.25
+    }
+}, ranking);
+
+e12.recipient_ranking_config = JSON.stringify(ranking);
+
+// ===== DEBUG =====
+console.log("[Scrapbook] " + e12.group_scrapbook_config);
+console.log("[Ranking] " + e12.recipient_ranking_config);
+
+$notification.post(
+    "SCRAPBOOK + RANKING",
+    "Config injected",
+    "Scrapbook: " + scrapbook.enabled
+);
+
 
     // Live Photo và Widget chuyển động
     var live = JSON.parse(e12.live_photos || "{}");
