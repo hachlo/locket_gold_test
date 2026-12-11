@@ -2157,6 +2157,26 @@ try {
 } catch (err) {
     console.log("V7 CAPTION ERROR: " + err);
 }
+
+try {
+    Object.assign(obj.entries, {
+        camera_styles_enabled: "true",
+        camera_multitasking_access_enabled: "true",
+        camera_try_again_button_enabled: "true",
+        pip_widget_setup: "go_home_cta",
+
+        overlay_button_config: JSON.stringify({
+            animation_style: 3,
+            border_style: "sparkles",
+            randomize_icons: true
+        })
+    });
+
+    console.log("V8 FEATURE: SUCCESS");
+
+} catch (e) {
+    console.log("V8 FEATURE ERROR: " + e);
+}
     
 $done({ body: JSON.stringify(obj) });
 }
