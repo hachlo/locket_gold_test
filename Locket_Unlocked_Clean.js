@@ -2370,6 +2370,19 @@ obj.entries.daily_reminder_config = JSON.stringify({
         }
     ],
     is_time_sensitive: true
+});
+
+// ===== FILTER DISCARD V15 =====
+obj.entries.camera_filter_discard_config = JSON.stringify({
+    confirmationPromptEnabled: true,
+    feedbackPromptEnabled: true,
+    feedbackPromptPercent: 100,
+    feedbackPromptOptions: [
+        {uid: "bad_result", title: "Ảnh chưa đẹp"},
+        {uid: "wrong_style", title: "Sai phong cách"},
+        {uid: "slow", title: "Xử lý quá lâu"},
+        {uid: "other", title: "Lý do khác"}
+    ]
 });    
     
 $done({ body: JSON.stringify(obj) });
