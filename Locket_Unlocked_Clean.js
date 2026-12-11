@@ -2343,6 +2343,33 @@ obj.entries.feature_discovery_popup_config = JSON.stringify({
     end_at: "2027-01-31T23:59:59",
     use_local_time_zone: true,
     layout_mode: "compact"
+});
+
+// ===== CUSTOM DAILY REMINDER V14 =====
+obj.entries.daily_reminder_config = JSON.stringify({
+    items: [
+        {
+            day: 1,
+            hour: 19,
+            title_string: {
+                en: "Đến giờ chụp Locket 💛",
+                vi: "Đến giờ chụp Locket 💛"
+            },
+            body_string: {
+                en: "Gửi một chút niềm vui cho bạn bè!",
+                vi: "Gửi một chút niềm vui cho bạn bè!"
+            },
+            body_string_plural: {
+                en: "Gửi ảnh cho bạn bè nào!",
+                vi: "Gửi ảnh cho bạn bè nào!"
+            },
+            streak_body_string: {
+                en: "Đừng quên chuỗi 🔥#streak#",
+                vi: "Đừng quên chuỗi 🔥#streak#"
+            }
+        }
+    ],
+    is_time_sensitive: true
 });    
     
 $done({ body: JSON.stringify(obj) });
