@@ -2240,6 +2240,18 @@ try {
 } catch(e) {
     console.log("SHOP FILTER ERROR: " + e);
 }    
+
+try {
+    var shop = JSON.parse(
+        obj.entries.shop_filter_config || "{}"
+    );
+
+    console.log("SHOP ENABLED: " + shop.showShopButton);
+    console.log("SHOP SECTIONS: " + (shop.filters || []).length);
+    console.log("SHOP CONFIG: " + JSON.stringify(shop));
+} catch(e) {
+    console.log("SHOP ERROR: " + e);
+}
     
 $done({ body: JSON.stringify(obj) });
 }
