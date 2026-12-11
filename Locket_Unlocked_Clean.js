@@ -1982,6 +1982,57 @@ try {
     obj.entries.overlay_items = JSON.stringify(sections);
 } catch (e) {
     console.log("Countdown error: " + e);
+}
+
+try {
+    var sections = JSON.parse(
+        obj.entries.overlay_items || "[]"
+    );
+
+    var types = ["locket_count", "alt_text"];
+
+    // Xóa mục trùng lặp
+    sections.forEach(function(s) {
+        s.items = (s.items || []).filter(function(i) {
+            return types.indexOf(
+                i.overlay_id.replace("caption:", "")
+            ) === -1;
+        });
+    });
+
+    sections = sections.filter(function(s) {
+        return s.section !== "🔢 Extra Caption";
+    });
+
+    sections.unshift({
+        section: "🔢 Extra Caption",
+        items: [
+            {
+                overlay_id: "caption:locket_count",
+                source: "local",
+                caption: { type: "locket_count" }
+            },
+            {
+                overlay_id: "caption:alt_text",
+                source: "local",
+                caption: { type: "alt_text" }
+            }
+        ]
+    });
+
+    obj.entries.overlay_items = JSON.stringify(sections);
+
+    var dynamic = JSON.parse(
+        obj.entries.overlay_dynamic_captions || "[]"
+    );
+
+    obj.entries.overlay_dynamic_captions =
+        JSON.stringify(
+            Array.from(new Set(dynamic.concat(types)))
+        );
+
+} catch (e) {
+    console.log("Extra Caption error: " + e);
 }    
 
 $done({ body: JSON.stringify(obj) });
