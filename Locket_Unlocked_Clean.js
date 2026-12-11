@@ -2325,6 +2325,25 @@ try {
 } catch(e) {
     console.log("V12 ERROR: " + e);
 }
+
+// ===== FEATURE DISCOVERY V13 =====
+obj.entries.feature_discovery_popup_config = JSON.stringify({
+    campaign: "photobooth_custom_v13",
+    tag: "BETA",
+    tag_gradient: true,
+    title: "Photobooth",
+    feature_set: [
+        {
+            title: "Khung ảnh Photobooth",
+            body: "Khám phá bộ khung ảnh tùy chỉnh!",
+            image_url: "https://hachlo.github.io/photobooth/filters/my_hk_02_icon.png"
+        }
+    ],
+    start_at: "2026-12-12T00:00:00",
+    end_at: "2027-01-31T23:59:59",
+    use_local_time_zone: true,
+    layout_mode: "compact"
+});    
     
 $done({ body: JSON.stringify(obj) });
 }
