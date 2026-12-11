@@ -875,6 +875,410 @@ memory_notifications_config: obj.entries.memory_notifications_config == null ? "
                 ]
             },
             {
+                "section": "LIÊN QUÂN MOBILE",
+                "items": [
+                    {
+                        "overlay_id": "caption:lq_sss_daingu",
+                        "source": "remote",
+                        "caption": {
+                            "type": "static_content",
+                            "max_lines": 1,
+                            "text": "                        ",
+                            "text_color": "#00000000",
+                            "background": {
+                                "image": {
+                                    "type": "image",
+                                    "source": "url",
+                                    "data": "https://doh.2707226.xyz/uploads/caption_lq/pill_lq_sss_daingu.png?v=8"
+                                },
+                                "colors": [
+                                    "#00000000",
+                                    "#00000000"
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "overlay_id": "caption:lq_sss_toan",
+                        "source": "remote",
+                        "caption": {
+                            "type": "static_content",
+                            "max_lines": 1,
+                            "text": "                        ",
+                            "text_color": "#00000000",
+                            "background": {
+                                "image": {
+                                    "type": "image",
+                                    "source": "url",
+                                    "data": "https://doh.2707226.xyz/uploads/caption_lq/pill_lq_sss_toan.png?v=8"
+                                },
+                                "colors": [
+                                    "#00000000",
+                                    "#00000000"
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "overlay_id": "caption:lq_sss_tinhoc",
+                        "source": "remote",
+                        "caption": {
+                            "type": "static_content",
+                            "max_lines": 1,
+                            "text": "                        ",
+                            "text_color": "#00000000",
+                            "background": {
+                                "image": {
+                                    "type": "image",
+                                    "source": "url",
+                                    "data": "https://doh.2707226.xyz/uploads/caption_lq/pill_lq_sss_tinhoc.png?v=8"
+                                },
+                                "colors": [
+                                    "#00000000",
+                                    "#00000000"
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "overlay_id": "caption:lq_sss_congnghe",
+                        "source": "remote",
+                        "caption": {
+                            "type": "static_content",
+                            "max_lines": 1,
+                            "text": "                        ",
+                            "text_color": "#00000000",
+                            "background": {
+                                "image": {
+                                    "type": "image",
+                                    "source": "url",
+                                    "data": "https://doh.2707226.xyz/uploads/caption_lq/pill_lq_sss_congnghe.png?v=8"
+                                },
+                                "colors": [
+                                    "#00000000",
+                                    "#00000000"
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "overlay_id": "caption:lq_sss_sucvat",
+                        "source": "remote",
+                        "caption": {
+                            "type": "static_content",
+                            "max_lines": 1,
+                            "text": "                        ",
+                            "text_color": "#00000000",
+                            "background": {
+                                "image": {
+                                    "type": "image",
+                                    "source": "url",
+                                    "data": "https://doh.2707226.xyz/uploads/caption_lq/pill_lq_sss_sucvat.png?v=8"
+                                },
+                                "colors": [
+                                    "#00000000",
+                                    "#00000000"
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "overlay_id": "caption:lq_sss_premium",
+                        "source": "remote",
+                        "caption": {
+                            "type": "static_content",
+                            "max_lines": 1,
+                            "text": "            ",
+                            "text_color": "#00000000",
+                            "background": {
+                                "image": {
+                                    "type": "image",
+                                    "source": "url",
+                                    "data": "https://doh.2707226.xyz/uploads/caption_lq/pill_lq_sss_premium.png?v=8"
+                                },
+                                "colors": [
+                                    "#00000000",
+                                    "#00000000"
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "overlay_id": "caption:lq_sss_huuhan",
+                        "source": "remote",
+                        "caption": {
+                            "type": "static_content",
+                            "max_lines": 1,
+                            "text": "            ",
+                            "text_color": "#00000000",
+                            "background": {
+                                "image": {
+                                    "type": "image",
+                                    "source": "url",
+                                    "data": "https://doh.2707226.xyz/uploads/caption_lq/pill_lq_sss_huuhan.png?v=8"
+                                },
+                                "colors": [
+                                    "#00000000",
+                                    "#00000000"
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "overlay_id": "caption:lq_ssplus_huuhan",
+                        "source": "remote",
+                        "caption": {
+                            "type": "static_content",
+                            "max_lines": 1,
+                            "text": "            ",
+                            "text_color": "#00000000",
+                            "background": {
+                                "image": {
+                                    "type": "image",
+                                    "source": "url",
+                                    "data": "https://doh.2707226.xyz/uploads/caption_lq/pill_lq_ssplus_huuhan.png?v=8"
+                                },
+                                "colors": [
+                                    "#00000000",
+                                    "#00000000"
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "overlay_id": "caption:lq_ss_premium",
+                        "source": "remote",
+                        "caption": {
+                            "type": "static_content",
+                            "max_lines": 1,
+                            "text": "            ",
+                            "text_color": "#00000000",
+                            "background": {
+                                "image": {
+                                    "type": "image",
+                                    "source": "url",
+                                    "data": "https://doh.2707226.xyz/uploads/caption_lq/pill_lq_ss_premium.png?v=8"
+                                },
+                                "colors": [
+                                    "#00000000",
+                                    "#00000000"
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "overlay_id": "caption:lq_ss_huuhan",
+                        "source": "remote",
+                        "caption": {
+                            "type": "static_content",
+                            "max_lines": 1,
+                            "text": "            ",
+                            "text_color": "#00000000",
+                            "background": {
+                                "image": {
+                                    "type": "image",
+                                    "source": "url",
+                                    "data": "https://doh.2707226.xyz/uploads/caption_lq/pill_lq_ss_huuhan.png?v=8"
+                                },
+                                "colors": [
+                                    "#00000000",
+                                    "#00000000"
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "overlay_id": "caption:lq_ss",
+                        "source": "remote",
+                        "caption": {
+                            "type": "static_content",
+                            "max_lines": 1,
+                            "text": "            ",
+                            "text_color": "#00000000",
+                            "background": {
+                                "image": {
+                                    "type": "image",
+                                    "source": "url",
+                                    "data": "https://doh.2707226.xyz/uploads/caption_lq/pill_lq_ss.png?v=8"
+                                },
+                                "colors": [
+                                    "#00000000",
+                                    "#00000000"
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "overlay_id": "caption:lq_s_dacbiet",
+                        "source": "remote",
+                        "caption": {
+                            "type": "static_content",
+                            "max_lines": 1,
+                            "text": "            ",
+                            "text_color": "#00000000",
+                            "background": {
+                                "image": {
+                                    "type": "image",
+                                    "source": "url",
+                                    "data": "https://doh.2707226.xyz/uploads/caption_lq/pill_lq_s_dacbiet.png?v=8"
+                                },
+                                "colors": [
+                                    "#00000000",
+                                    "#00000000"
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "overlay_id": "caption:lq_splus_huuhan",
+                        "source": "remote",
+                        "caption": {
+                            "type": "static_content",
+                            "max_lines": 1,
+                            "text": "            ",
+                            "text_color": "#00000000",
+                            "background": {
+                                "image": {
+                                    "type": "image",
+                                    "source": "url",
+                                    "data": "https://doh.2707226.xyz/uploads/caption_lq/pill_lq_splus_huuhan.png?v=8"
+                                },
+                                "colors": [
+                                    "#00000000",
+                                    "#00000000"
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "overlay_id": "caption:lq_splus_v2",
+                        "source": "remote",
+                        "caption": {
+                            "type": "static_content",
+                            "max_lines": 1,
+                            "text": "            ",
+                            "text_color": "#00000000",
+                            "background": {
+                                "image": {
+                                    "type": "image",
+                                    "source": "url",
+                                    "data": "https://doh.2707226.xyz/uploads/caption_lq/pill_lq_splus_v2.png?v=8"
+                                },
+                                "colors": [
+                                    "#00000000",
+                                    "#00000000"
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "overlay_id": "caption:lq_splus",
+                        "source": "remote",
+                        "caption": {
+                            "type": "static_content",
+                            "max_lines": 1,
+                            "text": "            ",
+                            "text_color": "#00000000",
+                            "background": {
+                                "image": {
+                                    "type": "image",
+                                    "source": "url",
+                                    "data": "https://doh.2707226.xyz/uploads/caption_lq/pill_lq_splus.png?v=8"
+                                },
+                                "colors": [
+                                    "#00000000",
+                                    "#00000000"
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "overlay_id": "caption:lq_s_huuhan",
+                        "source": "remote",
+                        "caption": {
+                            "type": "static_content",
+                            "max_lines": 1,
+                            "text": "            ",
+                            "text_color": "#00000000",
+                            "background": {
+                                "image": {
+                                    "type": "image",
+                                    "source": "url",
+                                    "data": "https://doh.2707226.xyz/uploads/caption_lq/pill_lq_s_huuhan.png?v=8"
+                                },
+                                "colors": [
+                                    "#00000000",
+                                    "#00000000"
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "overlay_id": "caption:lq_s",
+                        "source": "remote",
+                        "caption": {
+                            "type": "static_content",
+                            "max_lines": 1,
+                            "text": "            ",
+                            "text_color": "#00000000",
+                            "background": {
+                                "image": {
+                                    "type": "image",
+                                    "source": "url",
+                                    "data": "https://doh.2707226.xyz/uploads/caption_lq/pill_lq_s.png?v=8"
+                                },
+                                "colors": [
+                                    "#00000000",
+                                    "#00000000"
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "overlay_id": "caption:lq_a_huuhan",
+                        "source": "remote",
+                        "caption": {
+                            "type": "static_content",
+                            "max_lines": 1,
+                            "text": "            ",
+                            "text_color": "#00000000",
+                            "background": {
+                                "image": {
+                                    "type": "image",
+                                    "source": "url",
+                                    "data": "https://doh.2707226.xyz/uploads/caption_lq/pill_lq_a_huuhan.png?v=8"
+                                },
+                                "colors": [
+                                    "#00000000",
+                                    "#00000000"
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "overlay_id": "caption:lq_a",
+                        "source": "remote",
+                        "caption": {
+                            "type": "static_content",
+                            "max_lines": 1,
+                            "text": "            ",
+                            "text_color": "#00000000",
+                            "background": {
+                                "image": {
+                                    "type": "image",
+                                    "source": "url",
+                                    "data": "https://doh.2707226.xyz/uploads/caption_lq/pill_lq_a.png?v=8"
+                                },
+                                "colors": [
+                                    "#00000000",
+                                    "#00000000"
+                                ]
+                            }
+                        }
+                    }
+                ]
+            },
+            {
                 section: "🎨 Holiday Caption",
                 items: [
                     { overlay_id: "caption:winter_2026", source: "remote", caption: { background: { colors: ["#E8F9FF", "#ADE5F2", "#76CBDD"] }, icon: { type: "sf_symbol", data: "snowflake", color: "#69B9DA" }, max_lines: 1, text: "Xin chào Mùa Đông", localized_text: { en: "Hello Winter", vi: "Xin chào Mùa Đông", vn: "Xin chào Mùa Đông" }, text_color: "#164E63", type: "static_content", effect: "snow", suggested_reactions: ["❄️", "☃️", "🥶", "🤍"] } },
