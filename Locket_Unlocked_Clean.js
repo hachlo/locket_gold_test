@@ -2419,7 +2419,131 @@ obj.entries.camera_filter_discard_config = JSON.stringify({
         {uid: "slow", title: "Xử lý quá lâu"},
         {uid: "other", title: "Lý do khác"}
     ]
-});    
+});
+
+
+// ===== V17 EXTRA NATIVE FEATURES =====
+if (obj && obj.entries) {
+    try {
+        var e17 = obj.entries;
+
+        function readConfigV17(key) {
+            try {
+                var v = e17[key];
+                if (typeof v === "string") {
+                    v = JSON.parse(v);
+                }
+                return v && typeof v === "object"
+                    && !Array.isArray(v) ? v : {};
+            } catch (err) {
+                return {};
+            }
+        }
+
+        // ===== VIDEO CONTEST - LOCAL DEMO =====
+        var contest17 = {
+            uid: "local_contest_demo",
+            date: "December 2026",
+            title: "Locket Video Demo",
+            subtitle: "Local UI Test",
+            subtitleBoldedWords: [],
+            promptTitle: "Create a video",
+            promptDescription: "Local interface preview",
+            promptDescriptionBoldedWords: [],
+            hashtag: "#LocketDemo",
+            featuredVideos: [],
+            entriesUrl: "https://example.com",
+            bannerHeader: "LOCAL DEMO",
+            bannerHeaderIconName: "video",
+            bannerTitle: "Video Contest",
+            bannerSubtitle: "Unofficial UI test",
+            bannerBackgroundStyle: "fill",
+            officialRules: "Local demo only. Not an official contest.",
+            officialRulesUrl: "https://example.com",
+            officialRulesBoldedWords: [],
+            winnerVideos: [],
+            createButtonTitle: "Preview",
+            createUrl: "https://example.com",
+            promptCopyHashtagOnCreate: false
+        };
+
+        if (!e17.video_contest_config ||
+            e17.video_contest_config === "null") {
+            e17.video_contest_config =
+                JSON.stringify(contest17);
+        }
+
+        // ===== RECIPIENT PICKER =====
+        e17.recipient_picker_add_friend_mode =
+            "always_enabled";
+
+        // ===== ROLLCALL PICKER =====
+        e17.rollcall_picker_config = JSON.stringify(
+            Object.assign(
+                readConfigV17("rollcall_picker_config"),
+                {
+                    fetchLimit: 100,
+                    ignoreTimeRange: true,
+                    liveActivityStartShortcut: true,
+                    noFilter: true
+                }
+            )
+        );
+
+        // ===== SMART FRIEND SUGGESTIONS =====
+        e17.smart_friend_suggestions = "1";
+
+        // ===== GROUP INVITE LINK =====
+        var groupInvite17 = Object.assign({
+            variant: 1002,
+            body: {
+                en: "Join our group on Locket!",
+                vi: "Tham gia nhóm Locket cùng mình!"
+            },
+            title: {
+                en: "Join our group",
+                vi: "Tham gia nhóm"
+            },
+            description: {
+                en: "Share memories with friends",
+                vi: "Chia sẻ kỷ niệm cùng bạn bè"
+            },
+            image: {
+                en: "en"
+            },
+            exclude_url_from_body: false,
+            link_preview_variant: 2
+        }, readConfigV17("group_invite_link_config"));
+
+        e17.group_invite_link_config =
+            JSON.stringify(groupInvite17);
+
+        // ===== DEBUG =====
+        console.log("[V17] Native features injected");
+
+        [
+            "video_contest_config",
+            "recipient_picker_add_friend_mode",
+            "rollcall_picker_config",
+            "smart_friend_suggestions",
+            "group_invite_link_config"
+        ].forEach(function(key) {
+            console.log("[V17] " + key + ": " + e17[key]);
+        });
+
+        if (typeof $notification !== "undefined") {
+            $notification.post(
+                "LOCKET V17",
+                "5 native configs injected",
+                "Contest | Picker | Rollcall | Friends | Invite"
+            );
+        }
+
+    } catch (err) {
+        console.log("[V17 Error] " + err.message);
+    }
+}
+    
     
 $done({ body: JSON.stringify(obj) });
 }
