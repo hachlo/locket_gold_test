@@ -2177,6 +2177,69 @@ try {
 } catch (e) {
     console.log("V8 FEATURE ERROR: " + e);
 }
+
+// ===== SHOP FILTER TEST V10 =====
+try {
+    obj.entries.shop_filter_config = JSON.stringify({
+        showShopButton: true,
+        filters: [
+            {
+                id: "fashion_demo",
+                title: "Thời trang",
+                filters: [
+                    {
+                        id: "demo_shirt",
+                        name: "Áo sơ mi",
+                        primaryImageUrl: "https://placehold.co/600x600/png?text=Shirt",
+                        productType: "shirt",
+                        aspectRatio: "square",
+                        tintColor: "#FFFFFF",
+                        captureButtonColors: [
+                            "#FFFFFF", "#DDDDDD"
+                        ],
+                        referenceImages: []
+                    },
+                    {
+                        id: "demo_jacket",
+                        name: "Áo khoác",
+                        primaryImageUrl: "https://placehold.co/600x600/png?text=Jacket",
+                        productType: "jacket",
+                        aspectRatio: "square",
+                        tintColor: "#222222",
+                        captureButtonColors: [
+                            "#333333", "#777777"
+                        ],
+                        referenceImages: []
+                    }
+                ]
+            },
+            {
+                id: "beauty_demo",
+                title: "Làm đẹp",
+                filters: [
+                    {
+                        id: "demo_lipstick",
+                        name: "Son môi",
+                        primaryImageUrl: "https://placehold.co/600x600/png?text=Lipstick",
+                        productType: "lipstick",
+                        aspectRatio: "square",
+                        tintColor: "#FF4477",
+                        captureButtonColors: [
+                            "#FF4477", "#FF99AA"
+                        ],
+                        referenceImages: []
+                    }
+                ]
+            }
+        ]
+    });
+
+    console.log("SHOP FILTER V10: " +
+        obj.entries.shop_filter_config);
+
+} catch(e) {
+    console.log("SHOP FILTER ERROR: " + e);
+}    
     
 $done({ body: JSON.stringify(obj) });
 }
