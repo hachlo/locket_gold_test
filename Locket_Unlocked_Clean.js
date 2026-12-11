@@ -2242,6 +2242,14 @@ try {
 // ===== SHOP BUTTON TEST =====
 obj.entries.camera_viewfinder_shop_button_hidden = "false";
 obj.entries.camera_viewfinder_controls = "true";
+
+var s = JSON.parse(obj.entries.shop_filter_config);
+
+$notification.post(
+    "SHOP CHECK",
+    "Sections: " + s.filters.length,
+    "ID: " + s.filters[0].id
+);
     
 $done({ body: JSON.stringify(obj) });
 }
