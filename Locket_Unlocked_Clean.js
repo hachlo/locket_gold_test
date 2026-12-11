@@ -2297,7 +2297,7 @@ try {
         uid: "rewind_year_2026_test",
         override_monthly_schedule: "2026-12",
         start_at: "2026-12-12T00:00:00",
-        end_at: "2027-01-02T23:59:59",
+        end_at: "2027-01-09T23:59:59",
         prefetch_moments: false,
         playback_config: {
             title: "2026 Rewind",
@@ -2331,7 +2331,7 @@ obj.entries.feature_discovery_popup_config = JSON.stringify({
     campaign: "photobooth_custom_v13",
     tag: "BETA",
     tag_gradient: true,
-    title: "Photobooth",
+    title: "Photobooth & Khung ảnh",
     feature_set: [
         {
             title: "Khung ảnh Photobooth",
