@@ -2175,7 +2175,6 @@ try {
     console.log("V8 FEATURE ERROR: " + e);
 }
 
-// ===== SHOP FILTER V11 =====
 try {
     obj.entries.shop_filter_config = JSON.stringify({
         showShopButton: true,
@@ -2203,11 +2202,6 @@ try {
 
     obj.entries.camera_viewfinder_shop_button_hidden = "false";
 
-    $notification.post(
-        "SHOP V11",
-        "Config updated",
-        "1 section - 1 product"
-    );
 } catch(e) {
     console.log("SHOP V11 ERROR: " + e);
 }
@@ -2224,14 +2218,7 @@ try {
     console.log("SHOP ERROR: " + e);
 }
 
-try {
-    var shop = JSON.parse(obj.entries.shop_filter_config || "{}");
 
-} catch(e) {
-    $notification.post("SHOP ERROR", "", String(e));
-}
-      
-obj.entries.camera_viewfinder_shop_button_hidden = "false";
 obj.entries.camera_viewfinder_controls = "true";
 
 var s = JSON.parse(obj.entries.shop_filter_config);
