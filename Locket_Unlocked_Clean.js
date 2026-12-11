@@ -2543,6 +2543,53 @@ if (obj && obj.entries) {
         console.log("[V17 Error] " + err.message);
     }
 }
+
+
+// ===== V18 ROLLCALL HISTORY + BANNER V2 =====
+if (obj && obj.entries) {
+    try {
+        var e18 = obj.entries;
+
+        // Rollcall History Popup - Local Test
+        e18.rollcall_history_feature_popup_config =
+            JSON.stringify({
+                campaign: "rollcall_history_test_v18",
+                title: "Rollcall History",
+                description: "Xem lại những kỷ niệm cùng bạn bè!",
+                tag: "NEW FEATURE",
+                imageURL: null,
+                start_at: "2026-01-01T00:00:00",
+                end_at: "2099-12-31T23:59:59",
+                use_local_time_zone: true
+            });
+
+        // Rollcall Banner V2
+        e18.rollcall_banner_v2_config =
+            JSON.stringify({
+                activeTimeRange: null,
+                longPressEnabled: true,
+                addPostBadgeEnabled: true,
+                autoPresentBanner: true
+            });
+
+        console.log("[V18] Rollcall History: " +
+            e18.rollcall_history_feature_popup_config);
+
+        console.log("[V18] Rollcall Banner: " +
+            e18.rollcall_banner_v2_config);
+
+        if (typeof $notification !== "undefined") {
+            $notification.post(
+                "LOCKET V18",
+                "Rollcall Native Test",
+                "History Popup + Banner V2"
+            );
+        }
+
+    } catch (err) {
+        console.log("[V18 Error] " + err.message);
+    }
+}
     
     
 $done({ body: JSON.stringify(obj) });
