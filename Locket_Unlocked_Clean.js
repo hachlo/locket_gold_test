@@ -1950,6 +1950,39 @@ Object.assign(obj.entries, {
     } catch (e) {}
 }
 
+try {
+    var sections = JSON.parse(obj.entries.overlay_items || "[]");
+
+    sections = sections.filter(s => s.section !== "⏳ Countdown");
+
+    sections.unshift({
+        section: "⏳ Countdown",
+        items: [{
+            overlay_id: "caption:countdown_2027",
+            source: "remote",
+            caption: {
+                type: "campaign_countdown",
+                payload: {
+                    title: "Chào năm mới 2027",
+                    target_at: 1798736400,
+                    appearance: {
+                        font: "rounded",
+                        digit_color: "#FFFFFF",
+                        title_color: "#FFFFFF"
+                    }
+                },
+                background: {
+                    colors: ["#141E30", "#243B55"]
+                },
+                text_color: "#FFFFFF"
+            }
+        }]
+    });
+
+    obj.entries.overlay_items = JSON.stringify(sections);
+} catch (e) {
+    console.log("Countdown error: " + e);
+}    
 
 $done({ body: JSON.stringify(obj) });
 }
