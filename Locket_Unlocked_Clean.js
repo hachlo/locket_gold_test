@@ -2178,69 +2178,43 @@ try {
     console.log("V8 FEATURE ERROR: " + e);
 }
 
-// ===== SHOP FILTER TEST V10 =====
+// ===== SHOP FILTER V11 =====
 try {
     obj.entries.shop_filter_config = JSON.stringify({
         showShopButton: true,
         filters: [
             {
-                id: "fashion_demo",
-                title: "Thời trang",
+                id: "fashion_test",
+                title: "Fashion",
                 filters: [
                     {
-                        id: "demo_shirt",
-                        name: "Áo sơ mi",
-                        primaryImageUrl: "https://placehold.co/600x600/png?text=Shirt",
+                        id: "shirt_test",
+                        name: "White Shirt",
+                        primaryImageUrl: "https://placehold.co/600x600/png",
                         productType: "shirt",
                         aspectRatio: "square",
-                        tintColor: "#FFFFFF",
+                        tintColor: "FFFFFF",
                         captureButtonColors: [
-                            "#FFFFFF", "#DDDDDD"
-                        ],
-                        referenceImages: []
-                    },
-                    {
-                        id: "demo_jacket",
-                        name: "Áo khoác",
-                        primaryImageUrl: "https://placehold.co/600x600/png?text=Jacket",
-                        productType: "jacket",
-                        aspectRatio: "square",
-                        tintColor: "#222222",
-                        captureButtonColors: [
-                            "#333333", "#777777"
-                        ],
-                        referenceImages: []
-                    }
-                ]
-            },
-            {
-                id: "beauty_demo",
-                title: "Làm đẹp",
-                filters: [
-                    {
-                        id: "demo_lipstick",
-                        name: "Son môi",
-                        primaryImageUrl: "https://placehold.co/600x600/png?text=Lipstick",
-                        productType: "lipstick",
-                        aspectRatio: "square",
-                        tintColor: "#FF4477",
-                        captureButtonColors: [
-                            "#FF4477", "#FF99AA"
-                        ],
-                        referenceImages: []
+                            "FFFFFF",
+                            "DDDDDD"
+                        ]
                     }
                 ]
             }
         ]
     });
 
-    console.log("SHOP FILTER V10: " +
-        obj.entries.shop_filter_config);
+    obj.entries.camera_viewfinder_shop_button_hidden = "false";
 
+    $notification.post(
+        "SHOP V11",
+        "Config updated",
+        "1 section - 1 product"
+    );
 } catch(e) {
-    console.log("SHOP FILTER ERROR: " + e);
-}    
-
+    console.log("SHOP V11 ERROR: " + e);
+}
+    
 try {
     var shop = JSON.parse(
         obj.entries.shop_filter_config || "{}"
