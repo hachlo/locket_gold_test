@@ -2157,7 +2157,6 @@ try {
 
 try {
     Object.assign(obj.entries, {
-        camera_styles_enabled: "true",
         camera_multitasking_access_enabled: "true",
         camera_try_again_button_enabled: "true",
         pip_widget_setup: "go_home_cta",
@@ -2241,8 +2240,19 @@ Object.assign(scrapbook, {
     enabled: true,
     locked_state_enabled: false,
     moment_limit: 99,
-    photos_button_enabled: true
+    photos_button_enabled: true,
+    default_layout: scrapbook.default_layout || "grid",
+    isDeviceTiltEnabled: true,
+    is_device_tilt_enabled: true,
+    parallaxPercentage: scrapbook.parallaxPercentage || 0.5,
+    parallax_percentage: scrapbook.parallax_percentage || 0.5,
+    lockedStateEnabled: false,
+    momentLimit: 99,
+    photosButtonEnabled: true,
+    defaultLayout: scrapbook.default_layout || "grid"
 });
+
+e12.group_scrapbook_get_movie = "true";
 
 e12.groups_enabled = "true";
 e12.group_scrapbook_config = JSON.stringify(scrapbook);
@@ -2521,7 +2531,33 @@ if (obj && obj.entries) {
         console.log("[V18 Error] " + err.message);
     }
 }
-    
-    
+
+if (obj && obj.entries) {
+    try {
+        var e19 = obj.entries;
+
+        e19.onboarding_contact_discovery_enabled = "true";
+        e19.invite_suggestions_title = "Rủ hội bạn vào đây 👀";
+        e19.invite_link_types = JSON.stringify([
+            "Messenger", "InstagramDirectMessages", "InstagramStories", "Messages",
+            "SnapchatMessages", "WhatsApp", "Telegram", "Line", "KakaoTalk", "Link"
+        ]);
+        e19.invite_link_use_share_extension_types = JSON.stringify([
+            "InstagramDirectMessages", "SnapchatMessages", "Snapchat", "Messages",
+            "WhatsApp", "Line", "Link", "Messenger", "KakaoTalk", "Telegram"
+        ]);
+        if (!e19.friend_suggestion_notification_config ||
+            e19.friend_suggestion_notification_config === "null") {
+            e19.friend_suggestion_notification_config = JSON.stringify({
+                enabled: true
+            });
+        }
+
+        console.log("[V19] invite/friend flags injected");
+    } catch (err) {
+        console.log("[V19 Error] " + err.message);
+    }
+}
+
 $done({ body: JSON.stringify(obj) });
 }
