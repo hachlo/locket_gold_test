@@ -2298,69 +2298,37 @@ console.log("[Ranking] " + e12.recipient_ranking_config);
     e12.live_photos_capture_enabled = "true";
     e12.live_photos_viewing_enabled = "true";
 
-    Object.assign(rw, {
-        begin_time_travel_rewind_v2: "true",
-        calendarRewindEnabled: "true",
-        calendar_rewind_enabled: "true",
-        widget_rewind_event_enabled: "true",
-        android_widget_rewind_event_enabled: "true",
-        time_travel_rewind_v2_enabled: "true",
-        time_travel_sampled_history_enabled: "true",
-        time_travel_tab_bar: "true",
-        locket_yearbook_story_sharing_encouraged: "true"
-    });
+    // Rewind 2026
+    e12.calendar_rewind_enabled = "true";
+    e12.time_travel_rewind_v2_enabled = "true";
 
-    rw.time_travel_rewind_v2_share_templates =
-        JSON.stringify({
-            templates: [
-                "rounded_square",
-                "grid_collage",
-                "cutout_collage",
-                "rounded_square_bold",
-                "wall_calendar",
-                "rewind_2026_collage_1",
-                "rewind_2026_collage_2",
-                "rewind_2026_collage_3",
-                "rewind_2026_collage_4",
-                "rewind_2026_collage_5",
-                "rewind_2026_collage_6"
-            ],
-            random_order: false
-        });
-
-    rw.widget_rewind_event = JSON.stringify({
-        uid: "rewind_2026_v2",
+    e12.widget_rewind_event = JSON.stringify({
+        uid: "rewind_year_2026_test",
         override_monthly_schedule: "2026-12",
-        start_at: "2026-12-01T00:00:00",
-        end_at: "2027-01-31T23:59:59",
-        banner_end_at: "2027-01-31T23:59:59",
-        duration_after_playback: 604800,
+        start_at: "2026-12-12T00:00:00",
+        end_at: "2027-01-09T23:59:59",
         prefetch_moments: false,
-        fetch_mode: "monthly_sample_2026",
-
         playback_config: {
-            title: "Locket Rewind 2026",
-            sticker_text: "Rewind 2026",
-            style: "rewind_2026",
-            rank_moments: true,
-            tiktok_watermark: false,
-            absolute_start_date: "2026-01-01T00:00:00Z",
-            absolute_end_date: "2026-12-31T23:59:59Z",
+            title: "2026 Rewind",
+            sticker_text: "Tổng kết 2026",
+            absolute_start_date: "2025-12-31T17:00:00Z",
+            absolute_end_date: new Date().toISOString(),
+            moment_count: 120,
             prompt_save: true,
             prompt_share_options: true,
             outro: true,
             countdown: true,
-            campaign: "rewind_2026",
-            campaign_id: "rewind_2026",
-            campaignId: "rewind_2026"
+            campaign: "rewind_year_2026_test"
         },
-
         widget_config: {
-            title: "Rewind 2026"
+            title: "2026 Rewind"
         }
     });
-}
 
+
+} catch(e) {
+    console.log("V12 ERROR: " + e);
+}
 
 obj.entries.feature_discovery_popup_config = JSON.stringify({
     campaign: "photobooth_custom_v13",
@@ -2591,22 +2559,79 @@ if (obj && obj.entries) {
     }
 }
 
+
 if (obj && obj.entries) {
-    Object.assign(obj.entries, {
+    try {
+        var e20 = obj.entries;
 
-        // Friend Suggestions
-        chat_friend_suggestions_variant: "treatment",
-        first_share_friend_suggestions_variant: "carousel",
-        friends_sheet_suggestions_grid: "true",
-        onboarding_friend_suggestions_v2: "true",
+        function readCfg20(key) {
+            try { return JSON.parse(e20[key] || "{}") || {}; } catch (x) { return {}; }
+        }
 
-        // Caption Carousel
-        overlay_carousel_scroll_loop_enabled: "true",
+        // ===== Rewind 2026 =====
+        var tpl20 = readCfg20("time_travel_rewind_v2_share_templates");
+        var tplList = Array.isArray(tpl20.templates) ? tpl20.templates : [];
+        ["rewind_2026_collage_1", "rewind_2026_collage_2", "rewind_2026_collage_3",
+         "rewind_2026_collage_4", "rewind_2026_collage_5", "rewind_2026_collage_6"
+        ].forEach(function (t) { if (tplList.indexOf(t) < 0) tplList.push(t); });
+        tpl20.templates = tplList;
+        tpl20.random_order = false;
+        e20.time_travel_rewind_v2_share_templates = JSON.stringify(tpl20);
 
-        // Rollcall Picker Zoom
-        rollcall_picker_pinch_zoom_enabled: "true"
+        var rw20 = readCfg20("widget_rewind_event");
+        rw20.banner_end_at = rw20.banner_end_at || rw20.end_at || "2027-01-31T23:59:59";
+        rw20.duration_after_playback = 604800;
+        rw20.playback_config = Object.assign(rw20.playback_config || {}, {
+            rank_moments: true,
+            tiktok_watermark: false,
+            prompt_save: true,
+            prompt_share_options: true,
+            outro: true,
+            countdown: true
+        });
+        e20.widget_rewind_event = JSON.stringify(rw20);
+        e20.widget_rewind_event_enabled = "true";
+        e20.calendarRewindEnabled = "true";
 
-    });
+        // ===== Rollcall mới =====
+        e20.rollcall_banner_v2_config = JSON.stringify({
+            activeTimeRange: {
+                startDay: "sunday", startTime: { hour: 0, minute: 0 },
+                endDay: "saturday", endTime: { hour: 23, minute: 59 },
+                timeZone: "Asia/Ho_Chi_Minh"
+            },
+            longPressEnabled: true,
+            addPostBadgeEnabled: true,
+            autoPresentBanner: true
+        });
+        e20.rollcall_picker_pinch_zoom_enabled = "true";
+        e20.rollcall_tag_friend_mode = "imessage";
+        e20.rollcall_tag_reengagement = "true";
+        e20.rollcall_feed_suggestions_variant = "grid";
+        e20.rollcall_video_max_duration_seconds = "60";
+        e20.rollcall_tag_friend_sheet_config = JSON.stringify({
+            enabled: true, suggestion_mode: "smart"
+        });
+        e20.rollcall_live_activity_config = JSON.stringify(Object.assign(
+            readCfg20("rollcall_live_activity_config"),
+            { empty_previews_by_default: false, unposted_dynamic_island_enabled: true }
+        ));
+        e20.rollcall_profile_memories_config = JSON.stringify(Object.assign(
+            readCfg20("rollcall_profile_memories_config"),
+            { reactions: true, sharePreviews: true, share_previews: true,
+              historyRefreshTTLSeconds: 30 }
+        ));
+        e20.rollcall_badge_refresh_config = JSON.stringify({
+            ttl: { sunday: 300, monday: 300, tuesday: 300, wednesday: 300,
+                   thursday: 300, friday: 300, saturday: 300 },
+            disabled_days: [],
+            use_badge_fetch_mode: true
+        });
+
+        console.log("[V20] Rewind 2026 + Rollcall injected");
+    } catch (err) {
+        console.log("[V20 Error] " + err.message);
+    }
 }
 
 $done({ body: JSON.stringify(obj) });
