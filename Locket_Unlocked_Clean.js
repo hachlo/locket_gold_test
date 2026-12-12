@@ -2690,15 +2690,26 @@ if (obj && obj.entries) {
         e20.invite_suggestions_count = "10";
         e20.friend_suggestion_impressions_enabled = "true";
 
+        // ===== Gửi riêng cho người nổi tiếng (celebrity) =====
+        // Điền UID Locket của người nổi tiếng muốn gửi riêng vào mảng bên dưới
+        var CELEB_UIDS = [
+            "uhUEbupVZeh3aVdaBJO5wTDk28L2"
+            // , "UID_nguoi_noi_tieng_khac"
+        ];
+        var fan20 = [];
+        try { fan20 = JSON.parse(e20.fan_send_to_celebrities || "[]") || []; } catch (x) { fan20 = []; }
+        CELEB_UIDS.forEach(function (u) { if (fan20.indexOf(u) < 0) fan20.push(u); });
+        e20.fan_send_to_celebrities = JSON.stringify(fan20);
+        e20.fan_send_to_celebrity = "true";
+        e20.celebrity_inbox_enabled = "true";
+        e20.celebrity_inbox_messages_enabled = "true";
+        e20.celebrity_inbox_fetch_users = "true";
+        e20.celebrity_presave_button = "true";
+
         console.log("[V20] Rewind 2026 + Rollcall injected");
     } catch (err) {
         console.log("[V20 Error] " + err.message);
     }
-}
-
-if (obj && obj.entries) {
-    obj.entries.shazam_apple_music = "true";
-    obj.entries.apple_music_logo = "true";
 }
 
 $done({ body: JSON.stringify(obj) });
