@@ -2696,5 +2696,10 @@ if (obj && obj.entries) {
     }
 }
 
+if (obj && obj.entries) {
+    obj.entries.shazam_apple_music = "true";
+    obj.entries.apple_music_logo = "true";
+}
+
 $done({ body: JSON.stringify(obj) });
 }
