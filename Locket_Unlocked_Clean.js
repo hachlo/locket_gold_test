@@ -2632,7 +2632,6 @@ if (obj && obj.entries) {
         e20.rollcall_picker_pinch_zoom_enabled = "true";
         e20.rollcall_tag_friend_mode = "imessage";
         e20.rollcall_tag_reengagement = "true";
-        e20.rollcall_feed_suggestions_variant = "grid";
         e20.rollcall_video_max_duration_seconds = "60";
         e20.rollcall_tag_friend_sheet_config = JSON.stringify({
             enabled: true, suggestion_mode: "smart"
@@ -2661,6 +2660,12 @@ if (obj && obj.entries) {
         e20.onboarding_friend_suggestions_v2 = "true";
         e20.unsendMessageEnabled = "true";
         e20.unsend_message_enabled = "true";
+
+        // ===== Danh sách bạn bè: carousel (thay cho grid) =====
+        e20.history_friend_card_ui_variant = "carousel";
+        e20.rollcall_feed_suggestions_variant = "carousel";
+        e20.friends_sheet_suggestions_grid = "false";
+        delete e20.friend_grid_config;
 
         console.log("[V20] Rewind 2026 + Rollcall injected");
     } catch (err) {
