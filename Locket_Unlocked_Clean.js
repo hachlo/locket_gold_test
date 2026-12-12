@@ -2597,6 +2597,13 @@ if (obj && obj.entries) {
             };
         }
         rw20.playback_config.campaign = "rewind_year_2026_v2";
+        rw20.fetch_mode = "monthly_sample_2026";
+        rw20.playback_config.style = "rewind_2026";
+        rw20.playback_config.campaign_id = "rewind_year_2026_v2";
+        rw20.playback_config.campaignId = "rewind_year_2026_v2";
+        rw20.playback_config.title = "Locket Rewind 2026";
+        rw20.playback_config.sticker_text = "Rewind 2026";
+        rw20.widget_config = { title: "Rewind 2026" };
         rw20.banner_end_at = rw20.banner_end_at || rw20.end_at || "2027-01-31T23:59:59";
         rw20.duration_after_playback = 604800;
         rw20.playback_config = Object.assign(rw20.playback_config || {}, {
