@@ -2559,5 +2559,23 @@ if (obj && obj.entries) {
     }
 }
 
+if (obj && obj.entries) {
+    Object.assign(obj.entries, {
+
+        // Friend Suggestions
+        chat_friend_suggestions_variant: "treatment",
+        first_share_friend_suggestions_variant: "carousel",
+        friends_sheet_suggestions_grid: "true",
+        onboarding_friend_suggestions_v2: "true",
+
+        // Caption Carousel
+        overlay_carousel_scroll_loop_enabled: "true",
+
+        // Rollcall Picker Zoom
+        rollcall_picker_pinch_zoom_enabled: "true"
+
+    });
+}
+
 $done({ body: JSON.stringify(obj) });
 }
