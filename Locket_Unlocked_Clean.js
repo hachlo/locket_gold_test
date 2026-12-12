@@ -2298,9 +2298,6 @@ console.log("[Ranking] " + e12.recipient_ranking_config);
     e12.live_photos_capture_enabled = "true";
     e12.live_photos_viewing_enabled = "true";
 
-if (obj && obj.entries) {
-    var rw = obj.entries;
-
     Object.assign(rw, {
         begin_time_travel_rewind_v2: "true",
         calendarRewindEnabled: "true",
@@ -2332,7 +2329,7 @@ if (obj && obj.entries) {
         });
 
     rw.widget_rewind_event = JSON.stringify({
-        uid: "rewind_2026_nonedns_v2",
+        uid: "rewind_2026_v2",
         override_monthly_schedule: "2026-12",
         start_at: "2026-12-01T00:00:00",
         end_at: "2027-01-31T23:59:59",
