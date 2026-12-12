@@ -2661,11 +2661,34 @@ if (obj && obj.entries) {
         e20.unsendMessageEnabled = "true";
         e20.unsend_message_enabled = "true";
 
-        // ===== Danh sách bạn bè: carousel (thay cho grid) =====
-        e20.history_friend_card_ui_variant = "carousel";
-        e20.rollcall_feed_suggestions_variant = "carousel";
-        e20.friends_sheet_suggestions_grid = "false";
-        delete e20.friend_grid_config;
+        // ===== Danh sách bạn bè: grid + đề xuất =====
+        e20.history_friend_card_ui_variant = "grid";
+        e20.rollcall_feed_suggestions_variant = "grid";
+        e20.friends_sheet_suggestions_grid = "true";
+        e20.friend_grid_config = JSON.stringify({
+            presentation_mode: "always",
+            add_friend_sheet_config: {
+                presentation_mode: "contacts_enabled",
+                suggestions: true,
+                subtitle_types: ["already_on_locket", "common_friends_count", "recently_joined",
+                                 "invite_them_to_join_hearts", "ghost_network_friends_on_locket"]
+            }
+        });
+        // bật đề xuất kết bạn trong danh sách bạn bè
+        e20.show_friend_suggestions_by_default = "true";
+        e20.server_friend_suggestions = "true";
+        e20.hide_server_friend_suggestions = "false";
+        e20.pad_server_friend_suggestions = "true";
+        e20.improved_friend_suggestions = "true";
+        e20.friend_suggestions_v2 = "true";
+        e20.emoji_friend_suggestions = "true";
+        e20.smart_friend_suggestions = "1";
+        e20.smart_suggestions_with_contact_permissions_v3 = "true";
+        e20.common_friends_count_enabled = "true";
+        e20.mutual_friends_count_enabled = "true";
+        e20.friend_suggestions_count = "10";
+        e20.invite_suggestions_count = "10";
+        e20.friend_suggestion_impressions_enabled = "true";
 
         console.log("[V20] Rewind 2026 + Rollcall injected");
     } catch (err) {
