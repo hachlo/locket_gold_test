@@ -2653,6 +2653,15 @@ if (obj && obj.entries) {
             use_badge_fetch_mode: true
         });
 
+        // ===== 2.77.0: caption cuộn lặp, gợi ý kết bạn gọn, thu hồi =====
+        e20.overlay_carousel_scroll_loop_enabled = "true";
+        e20.friends_sheet_suggestions_grid = "true";
+        e20.chat_friend_suggestions_variant = "treatment";
+        e20.first_share_friend_suggestions_variant = "carousel";
+        e20.onboarding_friend_suggestions_v2 = "true";
+        e20.unsendMessageEnabled = "true";
+        e20.unsend_message_enabled = "true";
+
         console.log("[V20] Rewind 2026 + Rollcall injected");
     } catch (err) {
         console.log("[V20 Error] " + err.message);
