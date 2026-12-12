@@ -2298,9 +2298,21 @@ console.log("[Ranking] " + e12.recipient_ranking_config);
     e12.live_photos_capture_enabled = "true";
     e12.live_photos_viewing_enabled = "true";
 
-    // Rewind 2026
-    e12.calendar_rewind_enabled = "true";
-    e12.time_travel_rewind_v2_enabled = "true";
+    
+// Rewind 2026
+e12.calendar_rewind_enabled = "true";
+e12.time_travel_rewind_v2_enabled = "true";
+
+var officialRewind20 = null;
+try {
+    officialRewind20 = JSON.parse(
+        e12.widget_rewind_event || "null"
+    );
+} catch (err) {}
+
+if (!officialRewind20 ||
+    !officialRewind20.playback_config ||
+    officialRewind20.playback_config.style !== "rewind_2026") {
 
     e12.widget_rewind_event = JSON.stringify({
         uid: "rewind_year_2026_test",
@@ -2308,26 +2320,25 @@ console.log("[Ranking] " + e12.recipient_ranking_config);
         start_at: "2026-12-12T00:00:00",
         end_at: "2027-01-09T23:59:59",
         prefetch_moments: false,
+        fetch_mode: "monthly_sample_2026",
+
         playback_config: {
+            style: "rewind_2026",
             title: "2026 Rewind",
             sticker_text: "Tổng kết 2026",
             absolute_start_date: "2025-12-31T17:00:00Z",
             absolute_end_date: new Date().toISOString(),
-            moment_count: 120,
             prompt_save: true,
             prompt_share_options: true,
-            outro: true,
             countdown: true,
+            rank_moments: true,
             campaign: "rewind_year_2026_test"
         },
+
         widget_config: {
             title: "2026 Rewind"
         }
     });
-
-
-} catch(e) {
-    console.log("V12 ERROR: " + e);
 }
 
 obj.entries.feature_discovery_popup_config = JSON.stringify({
