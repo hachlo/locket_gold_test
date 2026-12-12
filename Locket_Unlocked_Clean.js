@@ -1593,7 +1593,6 @@ memory_notifications_config: obj.entries.memory_notifications_config == null ? "
         calendar_friend_birthdays: "{\"fetching\":true,\"calendar_display\":true,\"feature_popup\":true,\"settings_visibility_toggle_enabled\":true,\"fetch_ttl_seconds\":86400}",
         time_travel_rewind_v2_enabled: "true",
         time_travel_rewind_v2_share_templates: "{\"templates\":[\"rounded_square\",\"grid_collage\",\"cutout_collage\",\"rounded_square_bold\",\"wall_calendar\"],\"random_order\":false}",
-        widget_rewind_event: "{\"uid\":\"rewind_monthly_september_2026\",\"override_monthly_schedule\":\"2026-09\",\"start_at\":\"2026-09-30T08:00:00\",\"end_at\":\"2026-10-01T12:00:00\",\"prefetch_moments\":false,\"playback_config\":{\"title\":\"September Rewind\",\"sticker_text\":\"Locket Rewind\",\"absolute_start_date\":\"2026-09-01T00:00:00Z\",\"absolute_end_date\":\"2026-09-29T23:00:00Z\",\"prompt_save\":true,\"prompt_share_options\":false,\"outro\":false,\"countdown\":true,\"campaign\":\"rewind_monthly_september_2026\"},\"widget_config\":{\"title\":\"September Rewind\"}}",
         rollcall_profile_memories_config: "{\"share_previews\":true,\"reactions\":true,\"current_week_placeholder\":true}",
         memory_notification_display_config: "{\"calendar_presentation_mode\":\"full\",\"badge_expiration_seconds\":172800,\"pending_memory_badge\":true}",
         rollcall_enabled: "true",
@@ -2303,7 +2302,7 @@ console.log("[Ranking] " + e12.recipient_ranking_config);
     e12.time_travel_rewind_v2_enabled = "true";
 
     e12.widget_rewind_event = JSON.stringify({
-        uid: "rewind_year_2026_test",
+        uid: "rewind_year_2026_v2",
         override_monthly_schedule: "2026-12",
         start_at: "2026-12-12T00:00:00",
         end_at: "2027-01-09T23:59:59",
@@ -2318,7 +2317,7 @@ console.log("[Ranking] " + e12.recipient_ranking_config);
             prompt_share_options: true,
             outro: true,
             countdown: true,
-            campaign: "rewind_year_2026_test"
+            campaign: "rewind_year_2026_v2"
         },
         widget_config: {
             title: "2026 Rewind"
@@ -2579,6 +2578,25 @@ if (obj && obj.entries) {
         e20.time_travel_rewind_v2_share_templates = JSON.stringify(tpl20);
 
         var rw20 = readCfg20("widget_rewind_event");
+        if (rw20.uid !== "rewind_year_2026_v2") {
+            rw20 = {
+                uid: "rewind_year_2026_v2",
+                override_monthly_schedule: "2026-12",
+                start_at: "2026-12-12T00:00:00",
+                end_at: "2027-01-09T23:59:59",
+                prefetch_moments: false,
+                playback_config: {
+                    title: "2026 Rewind",
+                    sticker_text: "Tổng kết 2026",
+                    absolute_start_date: "2025-12-31T17:00:00Z",
+                    absolute_end_date: new Date().toISOString(),
+                    moment_count: 120,
+                    campaign: "rewind_year_2026_v2"
+                },
+                widget_config: { title: "2026 Rewind" }
+            };
+        }
+        rw20.playback_config.campaign = "rewind_year_2026_v2";
         rw20.banner_end_at = rw20.banner_end_at || rw20.end_at || "2027-01-31T23:59:59";
         rw20.duration_after_playback = 604800;
         rw20.playback_config = Object.assign(rw20.playback_config || {}, {
