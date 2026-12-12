@@ -2298,64 +2298,72 @@ console.log("[Ranking] " + e12.recipient_ranking_config);
     e12.live_photos_capture_enabled = "true";
     e12.live_photos_viewing_enabled = "true";
 
+if (obj && obj.entries) {
+    var rw = obj.entries;
 
-// ===== REWIND 2026 =====
-e12.calendar_rewind_enabled = "true";
-e12.time_travel_rewind_v2_enabled = "true";
-e12.time_travel_sampled_history_enabled = "true";
+    Object.assign(rw, {
+        begin_time_travel_rewind_v2: "true",
+        calendarRewindEnabled: "true",
+        calendar_rewind_enabled: "true",
+        widget_rewind_event_enabled: "true",
+        android_widget_rewind_event_enabled: "true",
+        time_travel_rewind_v2_enabled: "true",
+        time_travel_sampled_history_enabled: "true",
+        time_travel_tab_bar: "true",
+        locket_yearbook_story_sharing_encouraged: "true"
+    });
 
-var rw21 = null;
+    rw.time_travel_rewind_v2_share_templates =
+        JSON.stringify({
+            templates: [
+                "rounded_square",
+                "grid_collage",
+                "cutout_collage",
+                "rounded_square_bold",
+                "wall_calendar",
+                "rewind_2026_collage_1",
+                "rewind_2026_collage_2",
+                "rewind_2026_collage_3",
+                "rewind_2026_collage_4",
+                "rewind_2026_collage_5",
+                "rewind_2026_collage_6"
+            ],
+            random_order: false
+        });
 
-try {
-    rw21 = JSON.parse(
-        e12.widget_rewind_event || "null"
-    );
-} catch (err) {}
-
-if (rw21 && rw21.playback_config &&
-    rw21.playback_config.style === "rewind_2026") {
-
-    console.log("[Rewind] Official annual config present");
-
-} else {
-
-    e12.widget_rewind_event = JSON.stringify({
-        uid: "rewind_2026_local_test",
-
-        image_name: "rewind_2026_banner",
-
-        start_at: "2026-12-12T00:00:00",
-        banner_end_at: "2027-01-09T23:59:59",
-        end_at: "2027-01-09T23:59:59",
-
+    rw.widget_rewind_event = JSON.stringify({
+        uid: "rewind_2026_nonedns_v2",
+        override_monthly_schedule: "2026-12",
+        start_at: "2026-12-01T00:00:00",
+        end_at: "2027-01-31T23:59:59",
+        banner_end_at: "2027-01-31T23:59:59",
+        duration_after_playback: 604800,
         prefetch_moments: false,
         fetch_mode: "monthly_sample_2026",
 
         playback_config: {
+            title: "Locket Rewind 2026",
+            sticker_text: "Rewind 2026",
             style: "rewind_2026",
-            title: "2026 Rewind",
-
-            absolute_start_date:
-                "2025-12-31T17:00:00Z",
-
-            absolute_end_date:
-                new Date().toISOString(),
-
-            limit_to_current_user: true,
             rank_moments: true,
+            tiktok_watermark: false,
+            absolute_start_date: "2026-01-01T00:00:00Z",
+            absolute_end_date: "2026-12-31T23:59:59Z",
             prompt_save: true,
             prompt_share_options: true,
+            outro: true,
             countdown: true,
-            campaign: "rewind_2026_local_test"
+            campaign: "rewind_2026",
+            campaign_id: "rewind_2026",
+            campaignId: "rewind_2026"
         },
 
         widget_config: {
-            title: "2026 Rewind"
+            title: "Rewind 2026"
         }
     });
-
-    console.log("[Rewind] Local annual config injected");
 }
+
 
 obj.entries.feature_discovery_popup_config = JSON.stringify({
     campaign: "photobooth_custom_v13",
