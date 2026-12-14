@@ -657,7 +657,11 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
 
     // ===== Liquid Glass (giao diện iOS 26) =====
     Object.assign(obj.entries, {
-        liquid_glass_navigation_enabled: "true"
+        liquid_glass_navigation_enabled: "false",
+        liquid_glass_navigation_minimum_ios_major_version: "99",
+        profile_menu_liquid_glass_enabled: "false",
+        liquidGlassNavigationEnabled: "false",
+        profileMenuLiquidGlassEnabled: "false"
     });
 
     // ===== Bổ sung khoá theo remote_config của bot server (rollcall, bộ lọc, Gold) =====
@@ -874,412 +878,14 @@ memory_notifications_config: obj.entries.memory_notifications_config == null ? "
                 ]
             },
             {
-                "section": "LIÊN QUÂN MOBILE",
-                "items": [
-                    {
-                        "overlay_id": "caption:lq_sss_daingu",
-                        "source": "remote",
-                        "caption": {
-                            "type": "static_content",
-                            "max_lines": 1,
-                            "text": "                        ",
-                            "text_color": "#00000000",
-                            "background": {
-                                "image": {
-                                    "type": "image",
-                                    "source": "url",
-                                    "data": "https://doh.2707226.xyz/uploads/caption_lq/pill_lq_sss_daingu.png?v=8"
-                                },
-                                "colors": [
-                                    "#00000000",
-                                    "#00000000"
-                                ]
-                            }
-                        }
-                    },
-                    {
-                        "overlay_id": "caption:lq_sss_toan",
-                        "source": "remote",
-                        "caption": {
-                            "type": "static_content",
-                            "max_lines": 1,
-                            "text": "                        ",
-                            "text_color": "#00000000",
-                            "background": {
-                                "image": {
-                                    "type": "image",
-                                    "source": "url",
-                                    "data": "https://doh.2707226.xyz/uploads/caption_lq/pill_lq_sss_toan.png?v=8"
-                                },
-                                "colors": [
-                                    "#00000000",
-                                    "#00000000"
-                                ]
-                            }
-                        }
-                    },
-                    {
-                        "overlay_id": "caption:lq_sss_tinhoc",
-                        "source": "remote",
-                        "caption": {
-                            "type": "static_content",
-                            "max_lines": 1,
-                            "text": "                        ",
-                            "text_color": "#00000000",
-                            "background": {
-                                "image": {
-                                    "type": "image",
-                                    "source": "url",
-                                    "data": "https://doh.2707226.xyz/uploads/caption_lq/pill_lq_sss_tinhoc.png?v=8"
-                                },
-                                "colors": [
-                                    "#00000000",
-                                    "#00000000"
-                                ]
-                            }
-                        }
-                    },
-                    {
-                        "overlay_id": "caption:lq_sss_congnghe",
-                        "source": "remote",
-                        "caption": {
-                            "type": "static_content",
-                            "max_lines": 1,
-                            "text": "                        ",
-                            "text_color": "#00000000",
-                            "background": {
-                                "image": {
-                                    "type": "image",
-                                    "source": "url",
-                                    "data": "https://doh.2707226.xyz/uploads/caption_lq/pill_lq_sss_congnghe.png?v=8"
-                                },
-                                "colors": [
-                                    "#00000000",
-                                    "#00000000"
-                                ]
-                            }
-                        }
-                    },
-                    {
-                        "overlay_id": "caption:lq_sss_sucvat",
-                        "source": "remote",
-                        "caption": {
-                            "type": "static_content",
-                            "max_lines": 1,
-                            "text": "                        ",
-                            "text_color": "#00000000",
-                            "background": {
-                                "image": {
-                                    "type": "image",
-                                    "source": "url",
-                                    "data": "https://doh.2707226.xyz/uploads/caption_lq/pill_lq_sss_sucvat.png?v=8"
-                                },
-                                "colors": [
-                                    "#00000000",
-                                    "#00000000"
-                                ]
-                            }
-                        }
-                    },
-                    {
-                        "overlay_id": "caption:lq_sss_premium",
-                        "source": "remote",
-                        "caption": {
-                            "type": "static_content",
-                            "max_lines": 1,
-                            "text": "            ",
-                            "text_color": "#00000000",
-                            "background": {
-                                "image": {
-                                    "type": "image",
-                                    "source": "url",
-                                    "data": "https://doh.2707226.xyz/uploads/caption_lq/pill_lq_sss_premium.png?v=8"
-                                },
-                                "colors": [
-                                    "#00000000",
-                                    "#00000000"
-                                ]
-                            }
-                        }
-                    },
-                    {
-                        "overlay_id": "caption:lq_sss_huuhan",
-                        "source": "remote",
-                        "caption": {
-                            "type": "static_content",
-                            "max_lines": 1,
-                            "text": "            ",
-                            "text_color": "#00000000",
-                            "background": {
-                                "image": {
-                                    "type": "image",
-                                    "source": "url",
-                                    "data": "https://doh.2707226.xyz/uploads/caption_lq/pill_lq_sss_huuhan.png?v=8"
-                                },
-                                "colors": [
-                                    "#00000000",
-                                    "#00000000"
-                                ]
-                            }
-                        }
-                    },
-                    {
-                        "overlay_id": "caption:lq_ssplus_huuhan",
-                        "source": "remote",
-                        "caption": {
-                            "type": "static_content",
-                            "max_lines": 1,
-                            "text": "            ",
-                            "text_color": "#00000000",
-                            "background": {
-                                "image": {
-                                    "type": "image",
-                                    "source": "url",
-                                    "data": "https://doh.2707226.xyz/uploads/caption_lq/pill_lq_ssplus_huuhan.png?v=8"
-                                },
-                                "colors": [
-                                    "#00000000",
-                                    "#00000000"
-                                ]
-                            }
-                        }
-                    },
-                    {
-                        "overlay_id": "caption:lq_ss_premium",
-                        "source": "remote",
-                        "caption": {
-                            "type": "static_content",
-                            "max_lines": 1,
-                            "text": "            ",
-                            "text_color": "#00000000",
-                            "background": {
-                                "image": {
-                                    "type": "image",
-                                    "source": "url",
-                                    "data": "https://doh.2707226.xyz/uploads/caption_lq/pill_lq_ss_premium.png?v=8"
-                                },
-                                "colors": [
-                                    "#00000000",
-                                    "#00000000"
-                                ]
-                            }
-                        }
-                    },
-                    {
-                        "overlay_id": "caption:lq_ss_huuhan",
-                        "source": "remote",
-                        "caption": {
-                            "type": "static_content",
-                            "max_lines": 1,
-                            "text": "            ",
-                            "text_color": "#00000000",
-                            "background": {
-                                "image": {
-                                    "type": "image",
-                                    "source": "url",
-                                    "data": "https://doh.2707226.xyz/uploads/caption_lq/pill_lq_ss_huuhan.png?v=8"
-                                },
-                                "colors": [
-                                    "#00000000",
-                                    "#00000000"
-                                ]
-                            }
-                        }
-                    },
-                    {
-                        "overlay_id": "caption:lq_ss",
-                        "source": "remote",
-                        "caption": {
-                            "type": "static_content",
-                            "max_lines": 1,
-                            "text": "            ",
-                            "text_color": "#00000000",
-                            "background": {
-                                "image": {
-                                    "type": "image",
-                                    "source": "url",
-                                    "data": "https://doh.2707226.xyz/uploads/caption_lq/pill_lq_ss.png?v=8"
-                                },
-                                "colors": [
-                                    "#00000000",
-                                    "#00000000"
-                                ]
-                            }
-                        }
-                    },
-                    {
-                        "overlay_id": "caption:lq_s_dacbiet",
-                        "source": "remote",
-                        "caption": {
-                            "type": "static_content",
-                            "max_lines": 1,
-                            "text": "            ",
-                            "text_color": "#00000000",
-                            "background": {
-                                "image": {
-                                    "type": "image",
-                                    "source": "url",
-                                    "data": "https://doh.2707226.xyz/uploads/caption_lq/pill_lq_s_dacbiet.png?v=8"
-                                },
-                                "colors": [
-                                    "#00000000",
-                                    "#00000000"
-                                ]
-                            }
-                        }
-                    },
-                    {
-                        "overlay_id": "caption:lq_splus_huuhan",
-                        "source": "remote",
-                        "caption": {
-                            "type": "static_content",
-                            "max_lines": 1,
-                            "text": "            ",
-                            "text_color": "#00000000",
-                            "background": {
-                                "image": {
-                                    "type": "image",
-                                    "source": "url",
-                                    "data": "https://doh.2707226.xyz/uploads/caption_lq/pill_lq_splus_huuhan.png?v=8"
-                                },
-                                "colors": [
-                                    "#00000000",
-                                    "#00000000"
-                                ]
-                            }
-                        }
-                    },
-                    {
-                        "overlay_id": "caption:lq_splus_v2",
-                        "source": "remote",
-                        "caption": {
-                            "type": "static_content",
-                            "max_lines": 1,
-                            "text": "            ",
-                            "text_color": "#00000000",
-                            "background": {
-                                "image": {
-                                    "type": "image",
-                                    "source": "url",
-                                    "data": "https://doh.2707226.xyz/uploads/caption_lq/pill_lq_splus_v2.png?v=8"
-                                },
-                                "colors": [
-                                    "#00000000",
-                                    "#00000000"
-                                ]
-                            }
-                        }
-                    },
-                    {
-                        "overlay_id": "caption:lq_splus",
-                        "source": "remote",
-                        "caption": {
-                            "type": "static_content",
-                            "max_lines": 1,
-                            "text": "            ",
-                            "text_color": "#00000000",
-                            "background": {
-                                "image": {
-                                    "type": "image",
-                                    "source": "url",
-                                    "data": "https://doh.2707226.xyz/uploads/caption_lq/pill_lq_splus.png?v=8"
-                                },
-                                "colors": [
-                                    "#00000000",
-                                    "#00000000"
-                                ]
-                            }
-                        }
-                    },
-                    {
-                        "overlay_id": "caption:lq_s_huuhan",
-                        "source": "remote",
-                        "caption": {
-                            "type": "static_content",
-                            "max_lines": 1,
-                            "text": "            ",
-                            "text_color": "#00000000",
-                            "background": {
-                                "image": {
-                                    "type": "image",
-                                    "source": "url",
-                                    "data": "https://doh.2707226.xyz/uploads/caption_lq/pill_lq_s_huuhan.png?v=8"
-                                },
-                                "colors": [
-                                    "#00000000",
-                                    "#00000000"
-                                ]
-                            }
-                        }
-                    },
-                    {
-                        "overlay_id": "caption:lq_s",
-                        "source": "remote",
-                        "caption": {
-                            "type": "static_content",
-                            "max_lines": 1,
-                            "text": "            ",
-                            "text_color": "#00000000",
-                            "background": {
-                                "image": {
-                                    "type": "image",
-                                    "source": "url",
-                                    "data": "https://doh.2707226.xyz/uploads/caption_lq/pill_lq_s.png?v=8"
-                                },
-                                "colors": [
-                                    "#00000000",
-                                    "#00000000"
-                                ]
-                            }
-                        }
-                    },
-                    {
-                        "overlay_id": "caption:lq_a_huuhan",
-                        "source": "remote",
-                        "caption": {
-                            "type": "static_content",
-                            "max_lines": 1,
-                            "text": "            ",
-                            "text_color": "#00000000",
-                            "background": {
-                                "image": {
-                                    "type": "image",
-                                    "source": "url",
-                                    "data": "https://doh.2707226.xyz/uploads/caption_lq/pill_lq_a_huuhan.png?v=8"
-                                },
-                                "colors": [
-                                    "#00000000",
-                                    "#00000000"
-                                ]
-                            }
-                        }
-                    },
-                    {
-                        "overlay_id": "caption:lq_a",
-                        "source": "remote",
-                        "caption": {
-                            "type": "static_content",
-                            "max_lines": 1,
-                            "text": "            ",
-                            "text_color": "#00000000",
-                            "background": {
-                                "image": {
-                                    "type": "image",
-                                    "source": "url",
-                                    "data": "https://doh.2707226.xyz/uploads/caption_lq/pill_lq_a.png?v=8"
-                                },
-                                "colors": [
-                                    "#00000000",
-                                    "#00000000"
-                                ]
-                            }
-                        }
-                    }
-                ]
-            },
-            {
-                section: "🎨 Holiday Caption",
+                section: "Decorative",
                 items: [
+                    { overlay_id: "caption:toi_nho_em", source: "remote", caption: { background: { colors: ["#FFFFFF", "#6D9EEB"] }, max_lines: 1, text: "보고 싶어 🥺", text_color: "#000000E6", type: "static_content" } },
+                    { overlay_id: "caption:party_time", source: "remote", caption: { background: { colors: ["#5EFFF5", "#FCFF57"] }, icon: { data: "🪩", type: "emoji" }, max_lines: 1, text: "Party Time!", text_color: "#000000E6", type: "static_content" } },
+                    { overlay_id: "caption:good_morning", source: "remote", daily_start_hour: 5, daily_end_hour: 10, caption: { background: { colors: ["#EF7402", "#EABF0F"] }, icon: { data: "☀️", type: "emoji" }, max_lines: 1, text: "Good morning", text_color: "#FFFFFFE5", type: "static_content" } },
+                    { overlay_id: "caption:goodnight", source: "remote", daily_start_hour: 19.5, daily_end_hour: 24, caption: { background: { colors: ["#370C6F", "#575CD4"] }, icon: { data: "🌙", type: "emoji" }, max_lines: 1, text: "Goodnight", text_color: "#FFFFFFE6", type: "static_content" } },
+                    { overlay_id: "caption:miss_you", source: "remote", caption: { background: { colors: ["#EC0C00", "#FF493F"] }, icon: { data: "🥰", type: "emoji" }, max_lines: 1, text: "Miss you", text_color: "#FFFFFFDB", type: "static_content" } },
+                    { overlay_id: "caption:ootd", source: "remote", caption: { background: { colors: ["#FFFFFF", "#DBDBDB"] }, icon: { data: "🕶", type: "emoji" }, max_lines: 1, text: "OOTD", text_color: "#101010E6", type: "static_content" } },
                     { overlay_id: "caption:winter_2026", source: "remote", caption: { background: { colors: ["#E8F9FF", "#ADE5F2", "#76CBDD"] }, icon: { type: "sf_symbol", data: "snowflake", color: "#69B9DA" }, max_lines: 1, text: "Xin chào Mùa Đông", localized_text: { en: "Hello Winter", vi: "Xin chào Mùa Đông", vn: "Xin chào Mùa Đông" }, text_color: "#164E63", type: "static_content", effect: "snow", suggested_reactions: ["❄️", "☃️", "🥶", "🤍"] } },
                     { overlay_id: "caption:halloween_2026", source: "remote", caption: { background: { colors: ["#150804", "#C8540D"] }, icon: { type: "image", data: "https://storage.googleapis.com/locket-public/journal_calendar_assets/holiday_indicators/halloween_indicator%403x.png", source: "url" }, max_lines: 1, text: "Halloween", localized_text: { en: "Halloween", vn: "Halloween" }, text_color: "#FFB182", type: "static_content" } },
                     { overlay_id: "caption:autumn_2026", source: "remote", caption: { background: { colors: ["#FFE0A0", "#F6A53A"] }, icon: { data: "🍂", type: "emoji" }, max_lines: 1, text: "Xin chào Mùa Thu", localized_text: { en: "Xin chào Mùa Thu", vn: "Xin chào Mùa Thu" }, text_color: "#FFFFFF", type: "static_content" } },
@@ -1289,17 +895,6 @@ memory_notifications_config: obj.entries.memory_notifications_config == null ? "
                     { overlay_id: "caption:new_years_day_2027", source: "remote", caption: { background: { colors: ["#3B00EC", "#823FFF"] }, icon: { data: "💫", type: "emoji" }, max_lines: 1, text: "Xin chào 2027!", localized_text: { en: "Xin chào 2027!", vn: "Xin chào 2027!" }, text_color: "#FFFFFF", type: "static_content" } },
                     { overlay_id: "caption:new_years_day_2027_alternate", source: "remote", caption: { background: { colors: ["#FF0062", "#FF783F"] }, max_lines: 1, text: "2027", text_color: "#FFFFFF", type: "static_content" } },
                     { overlay_id: "caption:no_memory", source: "remote", caption: { background: { image: { type: "image", data: "https://public.locketcamera.com/locket-public/overlays/forgotten_island/forgotten_island_bg.png", source: "url" }, colors: ["#1A1A2E", "#16213E"] }, max_lines: 1, text: "NO MEMORY LEFT BEHIND", text_color: "#FFFFFFE6", type: "static_content" } },
-                ]
-            },
-            {
-                section: "Decorative",
-                items: [
-                    { overlay_id: "caption:toi_nho_em", source: "remote", caption: { background: { colors: ["#FFFFFF", "#6D9EEB"] }, max_lines: 1, text: "보고 싶어 🥺", text_color: "#000000E6", type: "static_content" } },
-                    { overlay_id: "caption:party_time", source: "remote", caption: { background: { colors: ["#5EFFF5", "#FCFF57"] }, icon: { data: "🪩", type: "emoji" }, max_lines: 1, text: "Party Time!", text_color: "#000000E6", type: "static_content" } },
-                    { overlay_id: "caption:good_morning", source: "remote", daily_start_hour: 5, daily_end_hour: 10, caption: { background: { colors: ["#EF7402", "#EABF0F"] }, icon: { data: "☀️", type: "emoji" }, max_lines: 1, text: "Good morning", text_color: "#FFFFFFE5", type: "static_content" } },
-                    { overlay_id: "caption:goodnight", source: "remote", daily_start_hour: 19.5, daily_end_hour: 24, caption: { background: { colors: ["#370C6F", "#575CD4"] }, icon: { data: "🌙", type: "emoji" }, max_lines: 1, text: "Goodnight", text_color: "#FFFFFFE6", type: "static_content" } },
-                    { overlay_id: "caption:miss_you", source: "remote", caption: { background: { colors: ["#EC0C00", "#FF493F"] }, icon: { data: "🥰", type: "emoji" }, max_lines: 1, text: "Miss you", text_color: "#FFFFFFDB", type: "static_content" } },
-                    { overlay_id: "caption:ootd", source: "remote", caption: { background: { colors: ["#FFFFFF", "#DBDBDB"] }, icon: { data: "🕶", type: "emoji" }, max_lines: 1, text: "OOTD", text_color: "#101010E6", type: "static_content" } },
                 ]
             },
             {
@@ -1317,25 +912,6 @@ memory_notifications_config: obj.entries.memory_notifications_config == null ? "
                     {"overlay_id": "caption:x0b2c3da", "source": "remote", "caption": {"type": "static_content", "text": "Slay cháy phố vcl luôn á", "text_color": "#FFFFFF", "max_lines": 1, "effect": "snow", "suggested_reactions": ["🔥", "💯", "⚡", "😍"], "background": {"colors": ["#F97316", "#DC2626"]}, "icon": {"type": "emoji", "data": "🔥"}}, "sort_order": 22},
                     {"overlay_id": "caption:x1c3d4eb", "source": "remote", "caption": {"type": "static_content", "text": "Chạy deadline sml cứu tao", "text_color": "#E6FFFF", "max_lines": 1, "effect": "snow", "suggested_reactions": ["🫠", "💀", "😭", "☕"], "background": {"colors": ["#0EA5E9", "#1E293B"]}, "icon": {"type": "emoji", "data": "🫠"}}, "sort_order": 23},
                     {"overlay_id": "caption:x2d4e5fc", "source": "remote", "caption": {"type": "static_content", "text": "Flex nhẹ cái nết hệ Gold", "text_color": "#FFF7D1", "max_lines": 1, "effect": "snow", "suggested_reactions": ["👑", "💛", "💎", "🔥"], "background": {"colors": ["#D97706", "#451A03"]}, "icon": {"type": "emoji", "data": "👑"}}, "sort_order": 24},
-                ]
-            },
-            {
-                section: "✨ Neon & VIP",
-                items: [
-                    {"overlay_id": "caption:b6e7a8b9", "source": "remote", "caption": {"type": "static_content", "text": "Lạnh lùng boy nhưng lụy vãi", "text_color": "#EAF8FF", "max_lines": 1, "effect": "snow", "suggested_reactions": ["✨", "❄️", "🥶", "😭"], "background": {"colors": ["#0284C7", "#0F172A"]}, "icon": {"type": "sf_symbol", "data": "snowflake", "sfSymbol": "snowflake", "color": "#BAE6FD"}}, "sort_order": 30},
-                ]
-            },
-            {
-                section: "🧊 Kính Mờ & Cute",
-                items: [
-                    {"overlay_id": "caption:g1a4e8c2", "source": "remote", "caption": {"type": "static_content", "text": "Bao trà sữa đi rồi thương", "text_color": "#FFFFFF", "max_lines": 1, "suggested_reactions": ["🧋", "🥺", "💗", "🫶"], "background": {"colors": ["#FF6B9D55", "#FF2D6E40"], "material_blur": "ultra_thin"}, "icon": {"type": "emoji", "data": "🧋"}}, "sort_order": 33},
-                    {"overlay_id": "caption:g2b5f9d3", "source": "remote", "caption": {"type": "static_content", "text": "Hết cứu rồi mấy má ơi", "text_color": "#FFFFFF", "max_lines": 1, "suggested_reactions": ["💀", "😂", "😭", "🤡"], "background": {"colors": ["#FF6A0055", "#EE097940"], "material_blur": "thin"}, "icon": {"type": "emoji", "data": "💀"}}, "sort_order": 34},
-                    {"overlay_id": "caption:g3c6a1e4", "source": "remote", "caption": {"type": "static_content", "text": "Kiếp nạn thứ 82 trong ngày", "text_color": "#FFFFFF", "max_lines": 1, "effect": "snow", "suggested_reactions": ["🐻", "❄️", "😭", "🫶"], "background": {"colors": ["#38BDF848", "#1E3A8A55"], "material_blur": "regular"}, "icon": {"type": "emoji", "data": "🐻"}}, "sort_order": 35},
-                    {"overlay_id": "caption:g4d7b2f5", "source": "remote", "caption": {"type": "static_content", "text": "Cơm chó ít thôi mấy đứa ơi", "text_color": "#FFFFFF", "max_lines": 1, "suggested_reactions": ["😈", "🐶", "💔", "😂"], "background": {"colors": ["#A855F750", "#3B82F648"], "material_blur": "thick"}, "icon": {"type": "emoji", "data": "😈"}}, "sort_order": 36},
-                    {"overlay_id": "caption:g5e8c3a6", "source": "remote", "caption": {"type": "static_content", "text": "Thỏ trắng vô tội đéo biết gì đâu", "text_color": "#FFFFFF", "max_lines": 1, "suggested_reactions": ["🐇", "🥰", "🤍", "🌸"], "background": {"colors": ["#F472B650", "#FBCFE838"], "material_blur": "ultra_thin"}, "icon": {"type": "emoji", "data": "🐇"}}, "sort_order": 37},
-                    {"overlay_id": "caption:g6f9d4b7", "source": "remote", "caption": {"type": "static_content", "text": "Chưa hết tháng đã cháy túi vcl", "text_color": "#FFF7CC", "max_lines": 1, "suggested_reactions": ["💸", "😭", "💀", "🙏"], "background": {"colors": ["#10B98150", "#065F4658"], "material_blur": "regular"}, "icon": {"type": "emoji", "data": "💸"}}, "sort_order": 38},
-                    {"overlay_id": "caption:g7a0e5c8", "source": "remote", "caption": {"type": "static_content", "text": "Sáng mở mắt là muốn ngủ lại", "text_color": "#FFFFFF", "max_lines": 1, "suggested_reactions": ["🐥", "😴", "🥱", "💛"], "background": {"colors": ["#FBBF2450", "#F59E0B40"], "material_blur": "thin"}, "icon": {"type": "emoji", "data": "🐥"}}, "sort_order": 39},
-                    {"overlay_id": "caption:g8b1f6d9", "source": "remote", "caption": {"type": "static_content", "text": "Nhìn cái mặt uy tín vãi chưởng", "text_color": "#FFF7CC", "max_lines": 1, "suggested_reactions": ["🐸", "😏", "😂", "💯"], "background": {"colors": ["#F59E0B52", "#78350F5E"], "material_blur": "ultra_thick"}, "icon": {"type": "emoji", "data": "🐸"}}, "sort_order": 40},
                 ]
             },
             {
@@ -1432,7 +1008,6 @@ memory_notifications_config: obj.entries.memory_notifications_config == null ? "
                     { overlay_id: "caption:len_chua_khong_biet_lay_ai", source: "remote", caption: { background: { colors: ["#D7CCC8", "#EFEBE9", "#F5F5F0"] }, icon: { data: "🙏🥺", type: "emoji" }, max_lines: 1, text: "lên chùa không biết lạy ai", text_color: "#5D4037", type: "static_content" } },
                     { overlay_id: "caption:dam_nhau_khong", source: "remote", caption: { background: { colors: ["#E53935", "#FF7043"] }, icon: { data: "🥊", type: "emoji" }, max_lines: 1, text: "đấm nhau không", text_color: "#FFFFFFE6", type: "static_content" } },
                     { overlay_id: "caption:hao_han", source: "remote", caption: { background: { colors: ["#292E49", "#8E3B46", "#E09F3E"] }, icon: { data: "🗡️", type: "emoji" }, max_lines: 1, text: "Hảo hán", text_color: "#FFFFFF", type: "static_content" } },
-                    { overlay_id: "caption:mong_ton_hoa_sen", source: "remote", caption: { background: { colors: ["#D8B4E2", "#F8BBD0"] }, icon: { data: "🪷", type: "emoji" }, max_lines: 1, text: "Mong tôn hoa sen thấy cảnh này", text_color: "#FFFFFFE6", type: "static_content" } },
                     { overlay_id: "caption:con_cai_nit", source: "remote", caption: { background: { colors: ["#D7CCC8", "#8D6E63"] }, icon: { data: "🧶", type: "emoji" }, max_lines: 1, text: "còn cái nịt", text_color: "#FFFFFFE6", type: "static_content" } },
                     { overlay_id: "caption:minh_la_lop", source: "remote", caption: { background: { colors: ["#263238", "#455A64"] }, icon: { data: "🛞", type: "emoji" }, max_lines: 1, text: "Mình là lốp", text_color: "#FFFFFFE6", type: "static_content" } },
                     { overlay_id: "caption:hay_ra_de_qua_a", source: "remote", caption: { background: { colors: ["#FFF59D", "#80DEEA"] }, icon: { data: "🥺", type: "emoji" }, max_lines: 1, text: "Hay ra dẻ quá à!", text_color: "#000000E6", type: "static_content" } },
@@ -1442,8 +1017,6 @@ memory_notifications_config: obj.entries.memory_notifications_config == null ? "
                     { overlay_id: "caption:co_ra_dai_khong", source: "remote", caption: { background: { colors: ["#FF4D6D", "#FF8E72", "#FFD6A5"] }, icon: { data: "😭", type: "emoji" }, max_lines: 1, text: "có ra dại không", text_color: "#6B1833", type: "static_content" } },
                     { overlay_id: "caption:he_dieu_hanh_la", source: "remote", caption: { background: { colors: ["#287271", "#57A99A", "#B5E5D5"] }, icon: { data: "🤨", type: "emoji" }, max_lines: 1, text: "bạn mình nhưng hệ điều hành lạ", text_color: "#153F3D", type: "static_content" } },
                     { overlay_id: "caption:ai_cung_khac", source: "remote", caption: { background: { colors: ["#343A40", "#59636E", "#AAB4BE"] }, icon: { data: "🤡", type: "emoji" }, max_lines: 1, text: "ai rồi cũng khác, riêng bạn thì lạ", text_color: "#FFFFFF", type: "static_content" } },
-                    { overlay_id: "caption:tuong_tuong", source: "remote", caption: { background: { colors: ["#3977D5", "#78A9F5", "#D0E4FF"] }, icon: { data: "🤡", type: "emoji" }, max_lines: 1, text: "tưởng gì, hóa ra tưởng tượng", text_color: "#173767", type: "static_content" } },
-                    { overlay_id: "caption:be_hong_sai", source: "remote", caption: { background: { colors: ["#F4A7C3", "#FFD1DC", "#FFF0F3"] }, icon: { data: "😌", type: "emoji" }, max_lines: 1, text: "bé hông có sai, tại đời sai", text_color: "#802D50", type: "static_content" } },
                     { overlay_id: "caption:khong_vua_long", source: "remote", caption: { background: { colors: ["#D5A64B", "#E8C979", "#FFF0BF"] }, icon: { data: "😌", type: "emoji" }, max_lines: 1, text: "sống sao cho vừa lòng thiên hạ? thôi khỏi", text_color: "#594015", type: "static_content" } },
                     { overlay_id: "caption:boc_trung_sit_rit", source: "remote", caption: { background: { colors: ["#9C27B0", "#7B1FA2"] }, icon: { data: "🎁", type: "emoji" }, max_lines: 1, text: "Bóc trúng sít rịt", text_color: "#FFFFFFE6", type: "static_content" } },
                     { overlay_id: "caption:hen_lam_moi_xui_duoc_vay_a", source: "remote", caption: { background: { colors: ["#00BCD4", "#0097A7"] }, icon: { data: "😅", type: "emoji" }, max_lines: 1, text: "Hên lắm mới xui được vậy á", text_color: "#FFFFFFE6", type: "static_content" } },
@@ -1517,24 +1090,6 @@ memory_notifications_config: obj.entries.memory_notifications_config == null ? "
                 ]
             },
             {
-                section: "🎨 Deadline & Tiền bạc 💸",
-                items: [
-                    { overlay_id: "caption:deadline_ruot", source: "remote", caption: { background: { colors: ["#ED213A", "#93291E"] }, icon: { data: "🔥", type: "emoji" }, max_lines: 1, text: "Deadline dí tụt quần", text_color: "#FFFFFFE6", type: "static_content" } },
-                    { overlay_id: "caption:doi_tru_deadline", source: "remote", caption: { background: { colors: ["#F0D1A4", "#F5E2BD", "#D5D9EF"] }, icon: { data: "📚", type: "emoji" }, max_lines: 1, text: "đời cho gì nhận nấy, trừ deadline", text_color: "#5B4A35", type: "static_content" } },
-                    { overlay_id: "caption:di_lam_vi_dam_me", source: "remote", caption: { background: { colors: ["#FDC830", "#F37335"] }, icon: { data: "🤡", type: "emoji" }, max_lines: 1, text: "Đi làm vì đam mê", text_color: "#FFFFFF", type: "static_content" } },
-                    { overlay_id: "caption:ca_o_ran_doc", source: "remote", caption: { background: { colors: ["#0F2027", "#1B5E20", "#66BB6A"] }, icon: { data: "🐍", type: "emoji" }, max_lines: 1, text: "Cả ổ rắn độc", text_color: "#FFFFFFE6", type: "static_content" } },
-                    { overlay_id: "caption:nghien_cuu_khoa_hoc", source: "remote", caption: { background: { colors: ["#0F2027", "#2C5364"] }, icon: { data: "☕", type: "emoji" }, max_lines: 1, text: "Cần nạp cafein gấp", text_color: "#FFFFFFE6", type: "static_content" } },
-                    { overlay_id: "caption:tien_dau_ma_tieu", source: "remote", caption: { background: { colors: ["#11998E", "#38EF7D"] }, icon: { data: "💸", type: "emoji" }, max_lines: 1, text: "Tiền đâu mà tiêu", text_color: "#FFFFFFE6", type: "static_content" } },
-                    { overlay_id: "caption:luc_nao_co_tien_thi_moi_di_a", source: "remote", caption: { background: { colors: ["#0F2027", "#203A43", "#2C5364"] }, icon: { data: "💸", type: "emoji" }, max_lines: 1, text: "Lúc nào có tiền thì mới đi á", text_color: "#FFFFFFE6", type: "static_content" } },
-                    { overlay_id: "caption:doc_so_tai_khoan", source: "remote", caption: { background: { colors: ["#1E90FF", "#00D4FF"] }, icon: { data: "💳", type: "emoji" }, max_lines: 1, text: "đọc số tài khoản", text_color: "#FFFFFFE6", type: "static_content" } },
-                    { overlay_id: "caption:co_tien_lam_phien_thien_ha", source: "remote", caption: { background: { colors: ["#BFA06A", "#E8D5AD", "#F6EBDD"] }, icon: { data: "💰", type: "emoji" }, max_lines: 1, text: "Có tiền làm phiền thiên hạ", text_color: "#493824", type: "static_content" } },
-                    { overlay_id: "caption:co_tien_noi_tiep", source: "remote", caption: { background: { colors: ["#075E54", "#16A085", "#B7E4C7"] }, icon: { data: "💸", type: "emoji" }, max_lines: 1, text: "có tiền thì nói chuyện tiếp", text_color: "#FFFFFF", type: "static_content" } },
-                    { overlay_id: "caption:doc_lap_tai_chinh", source: "remote", caption: { background: { colors: ["#B8C8B3", "#D9DFC5", "#EAD9B7"] }, icon: { data: "💰", type: "emoji" }, max_lines: 1, text: "độc lập tài chính, độc thân tình cảm", text_color: "#405340", type: "static_content" } },
-                    { overlay_id: "caption:cu_tu_tu_khoai_se_nhu", source: "remote", caption: { background: { colors: ["#56AB2F", "#A8E063"] }, icon: { data: "🥔", type: "emoji" }, max_lines: 1, text: "Cứ từ từ khoai sẽ nhừ", text_color: "#000000E6", type: "static_content" } },
-                    { overlay_id: "caption:kiem_tra_nhan_pham", source: "remote", caption: { background: { colors: ["#654EA3", "#EAAFC8"] }, icon: { data: "🎲", type: "emoji" }, max_lines: 1, text: "Kiểm tra nhân phẩm", text_color: "#FFFFFFE6", type: "static_content" } }
-                ]
-            },
-            {
                 section: "🎨 Daily & Đời sống ☕",
                 items: [
                     { overlay_id: "caption:ngay_moi_vui_ve", source: "remote", caption: { background: { colors: ["#FFB703", "#FFD166", "#FFF0A8"] }, icon: { data: "☀️", type: "emoji" }, max_lines: 1, text: "Ngày mới vui vẻ", text_color: "#69420A", type: "static_content" } },
@@ -1554,7 +1109,6 @@ memory_notifications_config: obj.entries.memory_notifications_config == null ? "
                     { overlay_id: "caption:chilling_time", source: "remote", caption: { background: { colors: ["#E1BEE7", "#F8BBD0"] }, icon: { data: "🌴", type: "emoji" }, max_lines: 1, text: "Chilling Time!", localized_text: { en: "Chilling Time!", vn: "Giờ thư giãn!" }, text_color: "#FFFFFFE6", type: "static_content" } },
                     { overlay_id: "caption:graduation_day", source: "remote", caption: { background: { colors: ["#1A237E", "#283593"] }, icon: { data: "🎓", type: "emoji" }, max_lines: 1, text: "Happy Graduation Day!", localized_text: { en: "Happy Graduation Day!", vn: "Chúc mừng tốt nghiệp!" }, text_color: "#FFFFFFE6", type: "static_content" } },
                     { overlay_id: "caption:bien_oiiii", source: "remote", caption: { background: { colors: ["#56CFE1", "#72EFDD", "#B8F3FF"] }, icon: { data: "🌊", type: "emoji" }, max_lines: 1, text: "Biển ơiiii", text_color: "#124559", type: "static_content" } },
-                    { overlay_id: "caption:hoi_chieu_troi_mua", source: "remote", caption: { background: { image: { type: "image", data: "cloud_cover", source: "local" }, colors: ["#546E7A", "#263238"] }, icon: { data: "🌧️", type: "emoji" }, max_lines: 1, text: "Hồi chiều trời mưa...", text_color: "#FFFFFFE6", type: "static_content" } },                    
                     { overlay_id: "caption:rainy_day", source: "remote", caption: { background: { image: { type: "image", data: "cloud_cover", source: "local" }, colors: ["#6D4C41", "#8D6E63", "#BCAAA4"] }, icon: { data: "☕", type: "emoji" }, max_lines: 1, text: "Rainy Day ☕🌧️", text_color: "#FFFFFFE6", type: "static_content" } },
                     { overlay_id: "caption:cam_lanh", source: "remote", caption: { background: { colors: ["#2193B0", "#6DD5ED"] }, icon: { data: "🤧", type: "emoji" }, max_lines: 1, text: "Cảm lạnh", text_color: "#FFFFFF", type: "static_content" } },
                     { overlay_id: "caption:bau_troi_da_ly_huong", source: "remote", caption: { background: { colors: ["#B8A1D9", "#D8C6E8", "#A9B8E8"] }, icon: { type: "sf_symbol", data: "cloud.moon.fill", color: "#FFFFFF" }, max_lines: 1, text: "nhìn bầu trời màu dạ lý hương", text_color: "#FFFFFF", type: "static_content" } },
@@ -1570,19 +1124,6 @@ memory_notifications_config: obj.entries.memory_notifications_config == null ? "
                     { overlay_id: "caption:nhiem_vu_hom_nay_nam_im", source: "remote", caption: { background: { colors: ["#168AAD", "#52B69A", "#D9ED92"] }, icon: { data: "🛌", type: "emoji" }, max_lines: 1, text: "nhiệm vụ hôm nay: nằm im", text_color: "#17483F", type: "static_content" } },
                     { overlay_id: "caption:mai_tinh_nay_ngu", source: "remote", caption: { background: { colors: ["#343A40", "#6C757D", "#ADB5BD"] }, icon: { data: "💀", type: "emoji" }, max_lines: 1, text: "mai tính, nay ngủ", text_color: "#FFFFFF", type: "static_content" } },
                     { overlay_id: "caption:offline_de_hoi_sinh", source: "remote", caption: { background: { colors: ["#006D77", "#83C5BE", "#EDF6F9"] }, icon: { data: "💤", type: "emoji" }, max_lines: 1, text: "offline để hồi sinh", text_color: "#164E52", type: "static_content" } },
-                ]
-            },
-            {
-                section: "🎨 Chứng nhận của Locket",
-                items: [
-                    { overlay_id: "caption:locket_cuti", source: "remote", caption: { background: { colors: ["#35B5E8", "#19A1D8"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "Locket xác nhận bạn cutii", text_color: "#FFFFFF", type: "static_content" } },
-                    { overlay_id: "caption:locket_xinh", source: "remote", caption: { background: { colors: ["#FFD45C", "#F5B91E"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "Locket xác nhận bạn xjnh gái", text_color: "#FFFFFF", type: "static_content" } },
-                    { overlay_id: "caption:locket_dep", source: "remote", caption: { background: { colors: ["#258DEB", "#1672D4"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "Locket xác nhận bạn đẹp chai", text_color: "#FFFFFF", type: "static_content" } },
-                    { overlay_id: "caption:locket_dangiu", source: "remote", caption: { background: { colors: ["#FF638B", "#F44772"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "Locket xác nhận bạn dangiu", text_color: "#FFFFFF", type: "static_content" } },
-                    { overlay_id: "caption:gai_dep", source: "remote", caption: { background: { colors: ["#FF91AE", "#F8759B"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "Đã xác minh bạn là gái đẹp", text_color: "#FFFFFF", type: "static_content" } },
-                    { overlay_id: "caption:trai_dep", source: "remote", caption: { background: { colors: ["#4A9FEF", "#267DD7"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "Đã xác minh bạn là trai đẹp", text_color: "#FFFFFF", type: "static_content" } },
-                    { overlay_id: "caption:be_ngoan", source: "remote", caption: { background: { colors: ["#E9B9C5", "#D9A4B3"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "Đã xác nhận bạn là bé ngoan", text_color: "#FFFFFF", type: "static_content" } },
-                    { overlay_id: "caption:tuyen_duong", source: "remote", caption: { background: { colors: ["#D94A77", "#B82D59"] }, icon: { data: "checkmark.seal.fill", type: "sf_symbol" }, max_lines: 1, text: "Locket tuyên dương bạn cute", text_color: "#FFFFFF", type: "static_content" } },
                 ]
             },
         ])
@@ -2101,6 +1642,8 @@ try {
         general7.items.push({
             overlay_id: "caption:scrapbook_demo",
             source: "remote",
+            start_at: "2026-12-01T00:00:00",
+            end_at: "2026-12-10T00:00:00",
             caption: {
                 type: "static_content",
                 text: "Một trang kỷ niệm",
@@ -2129,7 +1672,7 @@ try {
         overlay_id: "caption:christmas_v7",
         source: "remote",
         start_at: "2026-12-01T00:00:00",
-        end_at: "2026-12-26T00:00:00",
+        end_at: "2026-12-10T00:00:00",
         caption: {
             type: "static_content",
             text: "Giáng sinh an lành",
@@ -2689,28 +2232,6 @@ if (obj && obj.entries) {
         e20.friend_suggestions_count = "10";
         e20.invite_suggestions_count = "10";
         e20.friend_suggestion_impressions_enabled = "true";
-
-        // ===== Gửi riêng cho người nổi tiếng (celebrity) =====
-        // Điền UID Locket của người nổi tiếng muốn gửi riêng vào mảng bên dưới
-        var CELEB_UIDS = [
-            "uhUEbupVZeh3aVdaBJO5wTDk28L2"
-            // , "UID_nguoi_noi_tieng_khac"
-        ];
-        var fan20 = [];
-        try { fan20 = JSON.parse(e20.fan_send_to_celebrities || "[]") || []; } catch (x) { fan20 = []; }
-        CELEB_UIDS.forEach(function (u) { if (fan20.indexOf(u) < 0) fan20.push(u); });
-        e20.fan_send_to_celebrities = JSON.stringify(fan20);
-        e20.fan_send_to_celebrity = "true";
-        e20.celebrity_inbox_enabled = "true";
-        e20.celebrity_inbox_messages_enabled = "true";
-        e20.celebrity_inbox_fetch_users = "true";
-        e20.celebrity_presave_button = "true";
-
-        console.log("[V20] Rewind 2026 + Rollcall injected");
-    } catch (err) {
-        console.log("[V20 Error] " + err.message);
-    }
-}
 
 $done({ body: JSON.stringify(obj) });
 }
