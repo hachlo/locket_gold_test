@@ -2171,5 +2171,11 @@ if (obj && obj.entries) {
         e20.invite_suggestions_count = "10";
         e20.friend_suggestion_impressions_enabled = "true";
 
+
+    } catch (err) {
+        console.log("[V20 Error] " + err.message);
+    }
+}
+
 $done({ body: JSON.stringify(obj) });
 }
