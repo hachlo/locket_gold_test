@@ -657,7 +657,7 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
 
     // ===== Liquid Glass (giao diện iOS 26) =====
     Object.assign(obj.entries, {
-        liquid_glass_navigation_enabled: "true"
+        liquid_glass_navigation_enabled: "false"
     });
 
     // ===== Bổ sung khoá theo remote_config của bot server (rollcall, bộ lọc, Gold) =====
@@ -990,7 +990,6 @@ memory_notifications_config: obj.entries.memory_notifications_config == null ? "
             {
                 section: "🎨 Meme & Hài hước 🤡",
                 items: [
-                    { overlay_id: "caption:cuoi_vcl_m_oi", source: "remote", caption: { background: { colors: ["#F7971E", "#FFD200", "#FFEE58"] }, icon: { data: "😂", type: "emoji" }, max_lines: 1, text: "Cười vcl m oi", text_color: "#000000E6", type: "static_content" } },
                     { overlay_id: "caption:cuoi_xiu", source: "remote", caption: { background: { colors: ["#FFEB3B", "#FF9800"] }, icon: { data: "😎", type: "emoji" }, max_lines: 1, text: "Cười xỉu", text_color: "#000000E6", type: "static_content" } },
                     { overlay_id: "caption:luon_vui_tuoi", source: "remote", caption: { background: { colors: ["#00F2FE", "#4FACFE"] }, icon: { data: "🤡", type: "emoji" }, max_lines: 1, text: "Luôn vui tươi", text_color: "#FFFFFFE6", type: "static_content" } },
                     { overlay_id: "caption:nau_xoi", source: "remote", caption: { background: { colors: ["#B8E04A", "#D9F477", "#F5FFB8"] }, icon: { data: "🙀", type: "emoji" }, max_lines: 1, text: "Nấu xói", text_color: "#394713", type: "static_content" } },
@@ -1013,7 +1012,6 @@ memory_notifications_config: obj.entries.memory_notifications_config == null ? "
                     { overlay_id: "caption:con_cai_nit", source: "remote", caption: { background: { colors: ["#D7CCC8", "#8D6E63"] }, icon: { data: "🧶", type: "emoji" }, max_lines: 1, text: "còn cái nịt", text_color: "#FFFFFFE6", type: "static_content" } },
                     { overlay_id: "caption:minh_la_lop", source: "remote", caption: { background: { colors: ["#263238", "#455A64"] }, icon: { data: "🛞", type: "emoji" }, max_lines: 1, text: "Mình là lốp", text_color: "#FFFFFFE6", type: "static_content" } },
                     { overlay_id: "caption:hay_ra_de_qua_a", source: "remote", caption: { background: { colors: ["#FFF59D", "#80DEEA"] }, icon: { data: "🥺", type: "emoji" }, max_lines: 1, text: "Hay ra dẻ quá à!", text_color: "#000000E6", type: "static_content" } },
-                    { overlay_id: "caption:mac_co_qua_hai_oi", source: "remote", caption: { background: { colors: ["#FFB74D", "#F8BBD0"] }, icon: { data: "😭", type: "emoji" }, max_lines: 1, text: "Mắc cỡ quá hai ơi", text_color: "#FFFFFFE6", type: "static_content" } },
                     { overlay_id: "caption:than_chua_ma_don", source: "remote", caption: { background: { colors: ["#607D8B", "#37474F"] }, icon: { data: "😔", type: "emoji" }, max_lines: 1, text: "Thân chưa mà dỡn", text_color: "#FFFFFFE6", type: "static_content" } },
                     { overlay_id: "caption:ai_muon", source: "remote", caption: { background: { colors: ["#FF6B35", "#FF9F1C", "#FFE0A3"] }, icon: { data: "🤨", type: "emoji" }, max_lines: 1, text: "ủa rồi ai mượn?", text_color: "#6B2814", type: "static_content" } },
                     { overlay_id: "caption:co_ra_dai_khong", source: "remote", caption: { background: { colors: ["#FF4D6D", "#FF8E72", "#FFD6A5"] }, icon: { data: "😭", type: "emoji" }, max_lines: 1, text: "có ra dại không", text_color: "#6B1833", type: "static_content" } },
@@ -1540,29 +1538,6 @@ try {
         Array.from(new Set(oldQuotes7.concat(quotes7)))
     );
 
-    // Scrapbook mô phỏng
-    if (!general7.items.some(function(i) {
-        return i.overlay_id === "caption:scrapbook_demo";
-    })) {
-        general7.items.push({
-            overlay_id: "caption:scrapbook_demo",
-            source: "remote",
-            caption: {
-                type: "static_content",
-                text: "Một trang kỷ niệm",
-                max_lines: 1,
-                icon: {
-                    type: "emoji",
-                    data: "📖"
-                },
-                background: {
-                    colors: ["#9B5F45", "#CC9677"]
-                },
-                text_color: "#FFFFFF"
-            }
-        });
-    }
-
     var holiday7 = JSON.parse(
         e7.overlay_holiday_captions || "[]"
     );
@@ -1570,35 +1545,6 @@ try {
     holiday7 = holiday7.filter(function(i) {
         return i.overlay_id !== "caption:christmas_v7";
     });
-
-    holiday7.push({
-        overlay_id: "caption:christmas_v7",
-        source: "remote",
-        start_at: "2026-12-01T00:00:00",
-        end_at: "2026-12-26T00:00:00",
-        caption: {
-            type: "static_content",
-            text: "Giáng sinh an lành",
-            max_lines: 1,
-            icon: {
-                type: "emoji",
-                data: "🎄"
-            },
-            background: {
-                colors: ["#E53935", "#165B33"]
-            },
-            text_color: "#FFFFFF"
-        }
-    });
-
-    e7.overlay_holiday_captions = JSON.stringify(holiday7);
-    e7.overlay_items = JSON.stringify(groups7);
-
-    console.log("V7 CAPTION: SUCCESS");
-
-} catch (err) {
-    console.log("V7 CAPTION ERROR: " + err);
-}
 
 try {
     Object.assign(obj.entries, {
