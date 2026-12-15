@@ -219,7 +219,6 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
         rollcall_badge_refresh_config: JSON.stringify({ ttl: { sunday: 0, monday: 7200, tuesday: 7200, wednesday: 7200, thursday: 7200, friday: 7200, saturday: 7200 }, disabled_days: [] }),
     });
 
-    // ===== Cắt video / video thư viện (sao theo RemoteConfig.sqlite3 trên máy bạn, đã ra mục cắt video) =====
     Object.assign(obj.entries, {
         "allow_30s_video_upload": "true",
         "allow_longer_video_upload": "true",
