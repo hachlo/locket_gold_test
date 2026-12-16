@@ -1475,28 +1475,53 @@ try {
     console.log("Countdown error: " + e);
 }
 
-// ===== Dune: Part Three (caption tự dựng, ảnh logo gốc không có) =====
+// ===== Dune: Part Three (dữ liệu lấy từ bài đăng thật qua postMomentV2) =====
 try {
+    var DUNE_BASE = "https://public.locketcamera.com/locket-public/overlays/dune/";
+    var duneTrailer = {
+        id: "dune-part-three",
+        movie_title: "Dune: Part Three",
+        poster: { url: DUNE_BASE + "sheet_poster_v1.jpg", width: 720, height: 1080 },
+        thumbnail: { url: DUNE_BASE + "poster_thumbnail_v1.png", width: 96, height: 144 },
+        video: { url: DUNE_BASE + "trailer_v2.mp4" },
+        preview_crop: { top: 0.09375, bottom: 0.09375 },
+        action: { label: "Get Tickets", url: "https://www.dunemovie.com" },
+        theme: { font: "dot_matrix", button_color: "#F4E384", button_text_color: "#000000" },
+        countdown: {
+            title: "Dune Release",
+            target_at: 1797552000, // 18/12/2026 07:00 giờ VN
+            appearance: { title_color: "#FFFFFF", digit_color: "#F4E384", glow: true, font: "dot_matrix", title_glow_color: "#FFEC9F" }
+        }
+    };
     var secDune = JSON.parse(obj.entries.overlay_items || "[]");
     secDune = secDune.filter(function (x) { return x.section !== "Dune: Part Three"; });
     secDune.unshift({
         section: "Dune: Part Three",
         items: [
-            {
+            {   // countdown: cấu trúc payload dựng theo logo (chưa xác nhận từ bài đăng thật)
                 overlay_id: "caption:dune_release",
                 source: "remote",
                 caption: {
                     type: "campaign_countdown",
-                    payload: {
-                        title: "Dune Release",
-                        target_at: 1797552000, // 18/12/2026 07:00 giờ VN
-                        appearance: { font: "monospace", digit_color: "#E8B04A", title_color: "#FFFFFF" }
-                    },
-                    background: { colors: ["#1A1208", "#3A2A10"] },
+                    payload: { title: "Dune Release", target_at: 1797552000, appearance: duneTrailer.countdown.appearance, trailer: duneTrailer },
+                    background: { colors: ["#000000"] },
                     text_color: "#FFFFFF"
                 }
             },
-            {
+            {   // logo: lấy nguyên từ bài đăng thật
+                overlay_id: "caption:dune_logo",
+                source: "remote",
+                alt_text: "Dune: Part Three",
+                caption: {
+                    type: "campaign_artwork",
+                    background: { colors: ["#000000"] },
+                    payload: { trailer: duneTrailer, asset: { url: DUNE_BASE + "logo_v1.png", width: 474, height: 123 } },
+                    text_color: "#FFFFFF",
+                    max_lines: 1,
+                    text: "Dune: Part Three"
+                }
+            },
+            {   // Your Prophecy: bản dựng tạm (chưa có dữ liệu thật)
                 overlay_id: "caption:dune_prophecy",
                 source: "remote",
                 caption: {
