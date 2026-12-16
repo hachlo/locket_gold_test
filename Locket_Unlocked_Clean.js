@@ -1422,6 +1422,21 @@ Object.assign(obj.entries, {
             ids.push(m.id);
         });
         cfgM.sheet_filters.unshift({ title: { en: SEC_EN, vi: SEC_VI }, filter_ids: ids, filterIds: ids });
+
+        // ===== Dune: Arrakis Glow (lấy từ celebrity_camera_filter_config) =====
+        cfgM.remote_filters = cfgM.remote_filters.filter(function (f) { return f.uid !== "dune"; });
+        cfgM.remote_filters.push({
+            uid: "dune", name: "Arrakis Glow", prompt: "backend", style: "cutout",
+            colors: ["#662F00"],
+            icon: { url: "https://storage.googleapis.com/locket-public/camera_filters/icons/Arrakis_Glow_Look_icon.png" },
+            overlay: true,
+            overlay_image_url: "https://storage.googleapis.com/locket-public/camera_filters/icons/post_capture_dune_look_icon.png"
+        });
+        if (cfgM.picker_filters.indexOf("dune") < 0) cfgM.picker_filters.unshift("dune");
+        cfgM.sheet_filters = cfgM.sheet_filters.filter(function (g) { return !(g.filter_ids && g.filter_ids.length === 1 && g.filter_ids[0] === "dune"); });
+        cfgM.sheet_filters.unshift({ title: { en: "Dune", vi: "Dune" }, filter_ids: ["dune"] });
+        cfgM.promo = { uid: "dune", title: { en: "Try Arrakis Glow", vi: "Thử Arrakis Glow" } };
+
         obj.entries.camera_filter_config = JSON.stringify(cfgM);
     } catch (e) {}
 }
@@ -1458,6 +1473,45 @@ try {
     obj.entries.overlay_items = JSON.stringify(sections);
 } catch (e) {
     console.log("Countdown error: " + e);
+}
+
+// ===== Dune: Part Three (caption tự dựng, ảnh logo gốc không có) =====
+try {
+    var secDune = JSON.parse(obj.entries.overlay_items || "[]");
+    secDune = secDune.filter(function (x) { return x.section !== "Dune: Part Three"; });
+    secDune.unshift({
+        section: "Dune: Part Three",
+        items: [
+            {
+                overlay_id: "caption:dune_release",
+                source: "remote",
+                caption: {
+                    type: "campaign_countdown",
+                    payload: {
+                        title: "Dune Release",
+                        target_at: 1797552000, // 18/12/2026 07:00 giờ VN
+                        appearance: { font: "monospace", digit_color: "#E8B04A", title_color: "#FFFFFF" }
+                    },
+                    background: { colors: ["#1A1208", "#3A2A10"] },
+                    text_color: "#FFFFFF"
+                }
+            },
+            {
+                overlay_id: "caption:dune_prophecy",
+                source: "remote",
+                caption: {
+                    background: { colors: ["#E8A317", "#2F2A12"] },
+                    icon: { data: "🔮", type: "emoji" },
+                    max_lines: 1,
+                    text: "Your Prophecy",
+                    text_color: "#FFFFFF"
+                }
+            }
+        ]
+    });
+    obj.entries.overlay_items = JSON.stringify(secDune);
+} catch (e) {
+    console.log("Dune caption error: " + e);
 }
 
 try {
