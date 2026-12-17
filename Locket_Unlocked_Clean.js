@@ -1493,6 +1493,8 @@ try {
             appearance: { title_color: "#FFFFFF", digit_color: "#F4E384", glow: true, font: "dot_matrix", title_glow_color: "#FFEC9F" }
         }
     };
+    var PROPHECY = ["pov: the chosen one", "sandworm on main", "Arrakis", "my close personal friend paul atreidis", "as written...",
+        "sent with the voice", "lowkey lisan al gaib", "Muad\u2019dib Mood", "bene gesserit APPROVED", "DUNE not disturb", "fremen aura"];
     var secDune = JSON.parse(obj.entries.overlay_items || "[]");
     secDune = secDune.filter(function (x) { return x.section !== "Dune: Part Three"; });
     secDune.unshift({
@@ -1535,31 +1537,20 @@ try {
                     text: "Dune: Part Three"
                 }
             },
-            {   // Your Prophecy: lấy nguyên từ bài đăng thật (campaign_phrase_bank)
+            {   // Your Prophecy: phrase bank (nhãn "Your Prophecy", chạm ra câu ngẫu nhiên trong payload.choices)
                 overlay_id: "caption:dune_prophecy",
                 source: "remote",
-                alt_text: "pov: the chosen one",
+                alt_text: "Your Prophecy",
                 caption: {
                     type: "campaign_phrase_bank",
-                    background: { image: { type: "image", data: DUNE_BASE + "prophecy_background_v1.png", source: "url" }, colors: ["#000000"] },
-                    payload: { trailer: duneTrailer },
+                    text: "Your Prophecy",
                     text_color: "#FFFFFF",
                     max_lines: 1,
-                    text: "pov: the chosen one"
+                    background: { image: { type: "image", data: DUNE_BASE + "prophecy_background_v1.png", source: "url" }, colors: ["#000000"] },
+                    payload: { choices: PROPHECY.map(function (t) { return { en: t, vi: t, vn: t }; }), trailer: duneTrailer }
                 }
             }
         ]
-    });
-    // Các câu khác của "Your Prophecy" (phrase bank) — mỗi câu thành 1 caption riêng
-    var duneItems = secDune[0].items;
-    ["sandworm on main", "Arrakis", "my close personal friend paul atreidis", "as written...",
-     "sent with the voice", "lowkey lisan al gaib", "Muad\u2019dib Mood", "bene gesserit APPROVED", "DUNE not disturb", "fremen aura"].forEach(function (t, i) {
-        var base = duneItems.filter(function (x) { return x.overlay_id === "caption:dune_prophecy"; })[0];
-        var it = JSON.parse(JSON.stringify(base));
-        it.overlay_id = "caption:dune_prophecy_" + (i + 2);
-        it.alt_text = t;
-        it.caption.text = t;
-        duneItems.push(it);
     });
     obj.entries.overlay_items = JSON.stringify(secDune);
 } catch (e) {
