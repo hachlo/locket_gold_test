@@ -1504,7 +1504,7 @@ try {
                 alt_text: "Dune Release \u00b7 December 18, 2026 00:00 UTC",
                 caption: {
                     type: "campaign_countdown",
-                    payload: { title: "Dune Release", target_at: 1797552000, appearance: duneTrailer.countdown.appearance, trailer: duneTrailer },
+                    payload: { countdown: duneTrailer.countdown, trailer: duneTrailer },
                     background: { image: { type: "image", data: DUNE_BASE + "countdown_background_v1.png", source: "url" }, colors: ["#000000"] },
                     icon: { type: "image", data: DUNE_BASE + "poster_thumbnail_v1.png", source: "url" },
                     text_color: "#FFFFFF",
@@ -1517,7 +1517,7 @@ try {
                 source: "remote",
                 caption: {
                     type: "campaign_countdown",
-                    payload: { title: "Dune Release", target_at: 1797552000, appearance: duneTrailer.countdown.appearance, trailer: duneTrailer },
+                    payload: { countdown: duneTrailer.countdown, trailer: duneTrailer },
                     background: { colors: ["#000000"] },
                     text_color: "#FFFFFF"
                 }
