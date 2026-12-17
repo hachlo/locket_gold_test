@@ -1535,18 +1535,31 @@ try {
                     text: "Dune: Part Three"
                 }
             },
-            {   // Your Prophecy: bản dựng tạm (chưa có dữ liệu thật)
+            {   // Your Prophecy: lấy nguyên từ bài đăng thật (campaign_phrase_bank)
                 overlay_id: "caption:dune_prophecy",
                 source: "remote",
+                alt_text: "pov: the chosen one",
                 caption: {
-                    background: { colors: ["#E8A317", "#2F2A12"] },
-                    icon: { data: "🔮", type: "emoji" },
+                    type: "campaign_phrase_bank",
+                    background: { image: { type: "image", data: DUNE_BASE + "prophecy_background_v1.png", source: "url" }, colors: ["#000000"] },
+                    payload: { trailer: duneTrailer },
+                    text_color: "#FFFFFF",
                     max_lines: 1,
-                    text: "Your Prophecy",
-                    text_color: "#FFFFFF"
+                    text: "pov: the chosen one"
                 }
             }
         ]
+    });
+    // Các câu khác của "Your Prophecy" (phrase bank) — mỗi câu thành 1 caption riêng
+    var duneItems = secDune[0].items;
+    ["sandworm on main", "Arrakis", "my close personal friend paul atreidis", "as written...",
+     "sent with the voice", "lowkey lisan al gaib", "Muad\u2019dib Mood", "bene gesserit APPROVED"].forEach(function (t, i) {
+        var base = duneItems.filter(function (x) { return x.overlay_id === "caption:dune_prophecy"; })[0];
+        var it = JSON.parse(JSON.stringify(base));
+        it.overlay_id = "caption:dune_prophecy_" + (i + 2);
+        it.alt_text = t;
+        it.caption.text = t;
+        duneItems.push(it);
     });
     obj.entries.overlay_items = JSON.stringify(secDune);
 } catch (e) {
