@@ -1553,7 +1553,7 @@ try {
     // Các câu khác của "Your Prophecy" (phrase bank) — mỗi câu thành 1 caption riêng
     var duneItems = secDune[0].items;
     ["sandworm on main", "Arrakis", "my close personal friend paul atreidis", "as written...",
-     "sent with the voice", "lowkey lisan al gaib", "Muad\u2019dib Mood", "bene gesserit APPROVED"].forEach(function (t, i) {
+     "sent with the voice", "lowkey lisan al gaib", "Muad\u2019dib Mood", "bene gesserit APPROVED", "DUNE not disturb", "fremen aura"].forEach(function (t, i) {
         var base = duneItems.filter(function (x) { return x.overlay_id === "caption:dune_prophecy"; })[0];
         var it = JSON.parse(JSON.stringify(base));
         it.overlay_id = "caption:dune_prophecy_" + (i + 2);
