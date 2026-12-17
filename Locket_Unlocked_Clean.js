@@ -1570,15 +1570,15 @@ try {
     });
 
     var decorative = sections.find(function(s) {
-        return /decorative/i.test(s.section || "");
+        return /general/i.test(s.section || "");
     });
 
     if (!decorative) {
-        decorative = { section: "Decorative", items: [] };
-        sections.push(decorative);
+        decorative = { section: "General", items: [] };
+        sections.unshift(decorative);
     }
 
-    decorative.items.unshift({
+    decorative.items.push({
         overlay_id: "caption:locket_count",
         source: "local",
         caption: { type: "locket_count" },
