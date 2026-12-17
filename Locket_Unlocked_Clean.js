@@ -1498,7 +1498,21 @@ try {
     secDune.unshift({
         section: "Dune: Part Three",
         items: [
-            {   // countdown: cấu trúc payload dựng theo logo (chưa xác nhận từ bài đăng thật)
+            {   // countdown: lấy nguyên từ bài đăng thật
+                overlay_id: "caption:dune_premiere",
+                source: "remote",
+                alt_text: "Dune Release \u00b7 December 18, 2026 00:00 UTC",
+                caption: {
+                    type: "campaign_countdown",
+                    payload: { title: "Dune Release", target_at: 1797552000, appearance: duneTrailer.countdown.appearance, trailer: duneTrailer },
+                    background: { image: { type: "image", data: DUNE_BASE + "countdown_background_v1.png", source: "url" }, colors: ["#000000"] },
+                    icon: { type: "image", data: DUNE_BASE + "poster_thumbnail_v1.png", source: "url" },
+                    text_color: "#FFFFFF",
+                    max_lines: 1,
+                    text: "Dune Release \u00b7 December 18, 2026 00:00 UTC"
+                }
+            },
+            {   // countdown bản cũ (dựng theo logo, giữ lại)
                 overlay_id: "caption:dune_release",
                 source: "remote",
                 caption: {
