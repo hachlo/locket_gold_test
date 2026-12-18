@@ -1558,50 +1558,6 @@ try {
 }
 
 try {
-    obj.entries.locket_count_caption = "true";
-    obj.entries.locket_count_caption_enabled = "true";
-
-    var sections = JSON.parse(obj.entries.overlay_items || "[]");
-
-    sections.forEach(function(s) {
-        s.items = (s.items || []).filter(function(i) {
-            return i.overlay_id !== "caption:locket_count";
-        });
-    });
-
-    var decorative = sections.find(function(s) {
-        return /decorative/i.test(s.section || "");
-    });
-
-    if (!decorative) {
-        decorative = { section: "Decorative", items: [] };
-        sections.push(decorative);
-    }
-
-    // Dữ liệu thật của caption (lấy từ bài đăng): nền vàng, icon suit.heart.fill, chữ là số khoảnh khắc.
-    // LOCKET_COUNT_TEXT: để "" thì app tự tính số thật; điền số (vd "9999") để hiện số tuỳ ý.
-    var LOCKET_COUNT_TEXT = "";
-    var lcCaption = {
-        type: "locket_count",
-        background: { colors: ["#FFD25F", "#EAA900"] },
-        icon: { type: "sf_symbol", data: "suit.heart.fill", color: "#00000099" },
-        text_color: "#00000099",
-        max_lines: 1
-    };
-    if (LOCKET_COUNT_TEXT) lcCaption.text = String(LOCKET_COUNT_TEXT);
-    decorative.items.unshift({
-        overlay_id: "caption:locket_count",
-        source: "local",
-        caption: lcCaption,
-        sort_order: 11
-    });
-
-    obj.entries.overlay_items = JSON.stringify(sections);
-} catch (e) {
-    console.log("Locket Count error: " + e);
-}
-
-try {
     var e7 = obj.entries;
 
     e7.steps_caption_enabled = "true";
@@ -1643,7 +1599,6 @@ try {
     addCaption7("caption:campaign_phrase_bank", "campaign_phrase_bank");
     addCaption7("caption:campaign_music", "campaign_music");
     addCaption7("caption:alt_text", "alt_text");
-    addCaption7("caption:locket_count", "locket_count");
 
     // AI Prompt
     var prompts7 = [
