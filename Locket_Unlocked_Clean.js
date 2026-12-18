@@ -2218,6 +2218,7 @@ if (obj && obj.entries) {
             autoPresentBanner: true
         });
         e20.rollcall_picker_pinch_zoom_enabled = "true";
+        e20.rollcall_picker_v2_enabled = "true";
         e20.rollcall_tag_friend_mode = "imessage";
         e20.rollcall_tag_reengagement = "true";
         e20.rollcall_video_max_duration_seconds = "60";
