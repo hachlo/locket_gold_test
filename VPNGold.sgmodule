@@ -13,6 +13,7 @@ cap_own_res = type=http-response,pattern=^https:\/\/api\.locketcamera\.com\/gene
 cf_req = type=http-request,pattern=^https:\/\/api\.locketcamera\.com\/(createFilter|getFilters|(?i:[^?\/]*(delete|remove|update|rename|edit)[^?\/]*(filter|look|style)[^?\/]*)),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/hachlo/photobooth/refs/heads/main/Locket_CreateFilter.js
 cf_res = type=http-response,pattern=^https:\/\/api\.locketcamera\.com\/(createFilter|getFilters|(?i:[^?\/]*(delete|remove|update|rename|edit)[^?\/]*(filter|look|style)[^?\/]*)),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/hachlo/photobooth/refs/heads/main/Locket_CreateFilter.js
 ov_log = type=http-response,pattern=^https:\/\/api\.locketcamera\.com\/getMomentOverlayData$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/hachlo/photobooth/refs/heads/main/Locket_OverlayLog.js
+rc_force = type=http-request,pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/.*:fetch,requires-body=0,max-size=0,script-path=https://raw.githubusercontent.com/hachlo/photobooth/refs/heads/main/Locket_RC_Force.js
 
 [URL Rewrite]
 ^https:\/\/api\.locketcamera\.com\/assets\/(?:frames|filters)\/(my_[^?]*)(?:\?.*)?$ https://hachlo.github.io/photobooth/$1 302
