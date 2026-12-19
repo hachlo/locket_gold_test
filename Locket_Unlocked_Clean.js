@@ -1385,6 +1385,7 @@ Object.assign(obj.entries, {
         var MY_FRAMES = [
             { id: "my_uneti_70", vi: "Khung kỉ niệm 70 năm UNETI", en: "UNETI 70th Anniversary Frame", c1: "#005BC5", c2: "#FFD700" },
             { id: "my_campha_02", vi: "Cẩm Phả - Quảng Ninh", en: "Cam Pha - Quang Ninh", c1: "#063779", c2: "#16B5F5" },
+            { id: "my_apple_01", vi: "Khung 2 Apple Twins", en: "Apple Twins 2-Cell", c1: "#E53935", c2: "#7CB342" },
             { id: "my_molang_01", vi: "Molang Vỏ Sò", en: "Molang Seashell", c1: "#F7A6AE", c2: "#FFE3E6" },
             { id: "my_dog_bakery", vi: "Tiệm Bánh Cún Con", en: "Dog Bakery", c1: "#F5D982", c2: "#FFF1C4" },
             { id: "my_sontung_01", vi: "Chụp với Sơn Tùng M-TP", en: "Taking a photo with Son Tung M-TP", c1: "#8AA0B8", c2: "#6B7A92" },   
