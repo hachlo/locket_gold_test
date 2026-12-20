@@ -1424,7 +1424,7 @@ Object.assign(obj.entries, {
         ];
         var MY_VER = 2;   // tăng số này (3, 4...) khi đổi ảnh để app tải lại, tránh dùng bản cũ trong bộ nhớ đệm
         // Tách 2 mục: Photobooth (khung từ 2 ô trở lên, ptb: 1) và Khung ảnh (chụp 1 bức). Khung nhiều ô mới: thêm ptb: 1 (và khai báo MULTI trong Locket_PB_Own.js).
-        var SEC_PTB_VI = "Photobooth (chụp nhiều ô)", SEC_PTB_EN = "Photobooth";
+        var SEC_PTB_VI = "Photobooth", SEC_PTB_EN = "Photobooth";
         var SEC_VI = "Khung ảnh (beta)", SEC_EN = "Photo frames (beta)";
 
         var cfgM = JSON.parse(obj.entries.camera_filter_config || "{}");
