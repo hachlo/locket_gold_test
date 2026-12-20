@@ -1384,58 +1384,60 @@ Object.assign(obj.entries, {
         var MY_BASE = "https://api.locketcamera.com/assets";
         var MY_FRAMES = [
             { id: "my_uneti_70", vi: "Khung kỉ niệm 70 năm UNETI", en: "UNETI 70th Anniversary Frame", c1: "#005BC5", c2: "#FFD700" },
-            { id: "my_campha_02", vi: "Cẩm Phả - Quảng Ninh", en: "Cam Pha - Quang Ninh", c1: "#063779", c2: "#16B5F5" },
-            { id: "my_apple_01", vi: "Khung 2 Apple Twins", en: "Apple Twins 2-Cell", c1: "#E53935", c2: "#7CB342" },
-            { id: "my_molang_01", vi: "Molang Vỏ Sò", en: "Molang Seashell", c1: "#F7A6AE", c2: "#FFE3E6" },
-            { id: "my_yichae_01", vi: "Yichae Neon", en: "Yichae Neon", c1: "#16C4FA", c2: "#12161D" },
+            { id: "my_campha_02", ptb: 1, vi: "Cẩm Phả - Quảng Ninh", en: "Cam Pha - Quang Ninh", c1: "#063779", c2: "#16B5F5" },
+            { id: "my_apple_01", ptb: 1, vi: "Khung 2 Apple Twins", en: "Apple Twins 2-Cell", c1: "#E53935", c2: "#7CB342" },
+            { id: "my_molang_01", ptb: 1, vi: "Molang Vỏ Sò", en: "Molang Seashell", c1: "#F7A6AE", c2: "#FFE3E6" },
+            { id: "my_yichae_01", ptb: 1, vi: "Yichae Neon", en: "Yichae Neon", c1: "#16C4FA", c2: "#12161D" },
             { id: "my_hedgehog_01", vi: "Nhím Dâu Tây", en: "Strawberry Hedgehog", c1: "#F49093", c2: "#FFEACD" },
-            { id: "my_sena_01", vi: "Our Little Sena", en: "Our Little Sena", c1: "#FFA5C5", c2: "#87CBFF" },
+            { id: "my_sena_01", ptb: 1, vi: "Our Little Sena", en: "Our Little Sena", c1: "#FFA5C5", c2: "#87CBFF" },
             { id: "my_purin_01", vi: "Thỏ Pudding", en: "Pudding Bunnies", c1: "#F19BC0", c2: "#FFE594" },
             { id: "my_angel_devil_01", vi: "Thiên Thần & Ác Quỷ", en: "Angel & Devil", c1: "#FD9BCA", c2: "#A59BD8" },
             { id: "my_cute_star_01", vi: "Thỏ Sao Xanh", en: "Mint Star Bunny", c1: "#A7DC95", c2: "#FF90BA" },
             { id: "my_mochi_01", vi: "Mochi Hồng", en: "Pink Mochi", c1: "#FFB6CC", c2: "#FFE1B3" },
-            { id: "my_momoland_01", vi: "Momoland", en: "Momoland", c1: "#66C4FD", c2: "#FA4251" },
-            { id: "my_renjun_01", vi: "Renjun • Hoàng Tử Sao", en: "Renjun • The Star Prince", c1: "#142E72", c2: "#FCD867" },
-            { id: "my_asahi_01", vi: "Happy Asahi Day", en: "Happy Asahi Day", c1: "#F4B1CD", c2: "#292535" },
-            { id: "my_tolo_01", vi: "TOLO Pastel", en: "TOLO Pastel", c1: "#F8BEDA", c2: "#B8E2DC" },
-            { id: "my_bap_13", vi: "B.A.P • 13 năm", en: "B.A.P • 13 Years", c1: "#F7A9B9", c2: "#9BD293" },
-            { id: "my_hwiyoung_01", vi: "Hwi Young", en: "Hwi Young", c1: "#EC78AD", c2: "#232026" },
-            { id: "my_haoday_01", vi: "Hao Day", en: "Hao Day", c1: "#FFE894", c2: "#FA88A0" },
-            { id: "my_harufilm_02", vi: "Haru Film Xanh", en: "Haru Film Blue", c1: "#ACC6EE", c2: "#FFDE74" },
-            { id: "my_shinchan_01", vi: "Shin – Cậu bé bút chì", en: "Shinchan Diary", c1: "#FFCE56", c2: "#EF5453" },
-            { id: "my_haesun_02", vi: "Haesun Day", en: "Haesun Day", c1: "#B7F577", c2: "#52C44C" },
-            { id: "my_bunbun_01", vi: "Bunbun Mây", en: "Bunbun Clouds", c1: "#424147", c2: "#CADDDC" },
-            { id: "my_lidi_01", vi: "Lidi Chấm Bi", en: "Lidi Dots", c1: "#4B2823", c2: "#EED8BC" },
-            { id: "my_218boys_01", vi: "218 Boys", en: "218 Boys", c1: "#8FB3DA", c2: "#FFE076" },
-            { id: "my_berry_01", vi: "Thỏ Berry", en: "Berry Bunny", c1: "#F6AEC9", c2: "#FDE3EC" },
-            { id: "my_dog_bakery", vi: "Tiệm Bánh Cún Con", en: "Dog Bakery", c1: "#F5D982", c2: "#FFF1C4" },
-            { id: "my_molang_pool_01", vi: "Molang Hồ Bơi", en: "Molang Pool", c1: "#00B7EA", c2: "#FF98AB" },
-            { id: "my_harufilm_01", vi: "Haru Film", en: "Haru Film", c1: "#171217", c2: "#B4D3F3" },
-            { id: "my_molang_summer_01", vi: "Hello Summer", en: "Hello Summer", c1: "#FFD44E", c2: "#659D3A" },
-            { id: "my_oermore_01", vi: "Oermore × Photoism", en: "Oermore × Photoism", c1: "#BD784A", c2: "#FFD061" },
-            { id: "my_pinkstars_01", vi: "Sao Hồng", en: "Pink Stars", c1: "#FA9AB2", c2: "#FFF0BF" },
-            { id: "my_quack_01", vi: "Vịt Quack", en: "Quack", c1: "#1489EE", c2: "#B0CD21" },
+            { id: "my_momoland_01", ptb: 1, vi: "Momoland", en: "Momoland", c1: "#66C4FD", c2: "#FA4251" },
+            { id: "my_renjun_01", ptb: 1, vi: "Renjun • Hoàng Tử Sao", en: "Renjun • The Star Prince", c1: "#142E72", c2: "#FCD867" },
+            { id: "my_asahi_01", ptb: 1, vi: "Happy Asahi Day", en: "Happy Asahi Day", c1: "#F4B1CD", c2: "#292535" },
+            { id: "my_tolo_01", ptb: 1, vi: "TOLO Pastel", en: "TOLO Pastel", c1: "#F8BEDA", c2: "#B8E2DC" },
+            { id: "my_bap_13", ptb: 1, vi: "B.A.P • 13 năm", en: "B.A.P • 13 Years", c1: "#F7A9B9", c2: "#9BD293" },
+            { id: "my_hwiyoung_01", ptb: 1, vi: "Hwi Young", en: "Hwi Young", c1: "#EC78AD", c2: "#232026" },
+            { id: "my_haoday_01", ptb: 1, vi: "Hao Day", en: "Hao Day", c1: "#FFE894", c2: "#FA88A0" },
+            { id: "my_harufilm_02", ptb: 1, vi: "Haru Film Xanh", en: "Haru Film Blue", c1: "#ACC6EE", c2: "#FFDE74" },
+            { id: "my_shinchan_01", ptb: 1, vi: "Shin – Cậu bé bút chì", en: "Shinchan Diary", c1: "#FFCE56", c2: "#EF5453" },
+            { id: "my_haesun_02", ptb: 1, vi: "Haesun Day", en: "Haesun Day", c1: "#B7F577", c2: "#52C44C" },
+            { id: "my_bunbun_01", ptb: 1, vi: "Bunbun Mây", en: "Bunbun Clouds", c1: "#424147", c2: "#CADDDC" },
+            { id: "my_lidi_01", ptb: 1, vi: "Lidi Chấm Bi", en: "Lidi Dots", c1: "#4B2823", c2: "#EED8BC" },
+            { id: "my_218boys_01", ptb: 1, vi: "218 Boys", en: "218 Boys", c1: "#8FB3DA", c2: "#FFE076" },
+            { id: "my_berry_01", ptb: 1, vi: "Thỏ Berry", en: "Berry Bunny", c1: "#F6AEC9", c2: "#FDE3EC" },
+            { id: "my_dog_bakery", ptb: 1, vi: "Tiệm Bánh Cún Con", en: "Dog Bakery", c1: "#F5D982", c2: "#FFF1C4" },
+            { id: "my_molang_pool_01", ptb: 1, vi: "Molang Hồ Bơi", en: "Molang Pool", c1: "#00B7EA", c2: "#FF98AB" },
+            { id: "my_harufilm_01", ptb: 1, vi: "Haru Film", en: "Haru Film", c1: "#171217", c2: "#B4D3F3" },
+            { id: "my_molang_summer_01", ptb: 1, vi: "Hello Summer", en: "Hello Summer", c1: "#FFD44E", c2: "#659D3A" },
+            { id: "my_oermore_01", ptb: 1, vi: "Oermore × Photoism", en: "Oermore × Photoism", c1: "#BD784A", c2: "#FFD061" },
+            { id: "my_pinkstars_01", ptb: 1, vi: "Sao Hồng", en: "Pink Stars", c1: "#FA9AB2", c2: "#FFF0BF" },
+            { id: "my_quack_01", ptb: 1, vi: "Vịt Quack", en: "Quack", c1: "#1489EE", c2: "#B0CD21" },
             { id: "my_sontung_01", vi: "Chụp với Sơn Tùng M-TP", en: "Taking a photo with Son Tung M-TP", c1: "#8AA0B8", c2: "#6B7A92" },   
             { id: "my_chuthe_01", vi: "Chụp với Go Yoon-jung", en: "Taking a photo with Go Yoon-jung", c1: "#5B1030", c2: "#C25BD6" },
-            { id: "my_4o_01", vi: "Khung 4 Ô Hồng", en: "Pink 4-Cell", c1: "#FF6FA5", c2: "#FFD1E3" },
-            { id: "my_hk_02", vi: "Khung 4 Ô Hello Kitty", en: "Hello Kitty 4-Cell", c1: "#FF70A6", c2: "#FFD6E8" },
+            { id: "my_4o_01", ptb: 1, vi: "Khung 4 Ô Hồng", en: "Pink 4-Cell", c1: "#FF6FA5", c2: "#FFD1E3" },
+            { id: "my_hk_02", ptb: 1, vi: "Khung 4 Ô Hello Kitty", en: "Hello Kitty 4-Cell", c1: "#FF70A6", c2: "#FFD6E8" },
             { id: "my_hk_01", vi: "Polaroid Hồng", en: "Pink Polaroid", c1: "#FF8FB5", c2: "#FFD6E4" }
             // thêm khung mới: { id: "my_4o_02", vi: "...", en: "...", c1: "#hex", c2: "#hex" },
         ];
         var MY_VER = 2;   // tăng số này (3, 4...) khi đổi ảnh để app tải lại, tránh dùng bản cũ trong bộ nhớ đệm
-        var SEC_VI = "Photobooth & Khung ảnh (beta)", SEC_EN = "Photobooth & Frame (beta)";
+        // Tách 2 mục: Photobooth (khung từ 2 ô trở lên, ptb: 1) và Khung ảnh (chụp 1 bức). Khung nhiều ô mới: thêm ptb: 1 (và khai báo MULTI trong Locket_PB_Own.js).
+        var SEC_PTB_VI = "Photobooth (chụp nhiều ô)", SEC_PTB_EN = "Photobooth";
+        var SEC_VI = "Khung ảnh (beta)", SEC_EN = "Photo frames (beta)";
 
         var cfgM = JSON.parse(obj.entries.camera_filter_config || "{}");
         cfgM.remote_filters = cfgM.remote_filters || [];
         cfgM.picker_filters = cfgM.picker_filters || [];
         cfgM.sheet_filters = cfgM.sheet_filters || [];
-        var ids = [];
+        var ids = [], idsPtb = [];
         MY_FRAMES.forEach(function (m) {
             var img = MY_BASE + "/frames/" + m.id + ".png?v=" + MY_VER;
             var ico = MY_BASE + "/filters/" + m.id + "_icon.png?v=" + MY_VER;
             var entry = {
                 uid: m.id, id: m.id, name: m.vi, title: { en: m.en, vi: m.vi },
-                category: SEC_VI, prompt: m.en, style: "cutout", overlay: true,
+                category: m.ptb ? SEC_PTB_VI : SEC_VI, prompt: m.en, style: "cutout", overlay: true,
                 imageUrl: img, iconUrl: ico, overlayImageUrl: img, overlayImageURL: img,
                 tintColor: m.c2, colors: [m.c1, m.c2], captureButtonColors: [m.c1, m.c2],
                 icon: { url: ico, iconUrl: ico, remoteImage: ico, sfSymbol: "heart.fill", symbol: "heart.fill", emoji: "" },
@@ -1447,9 +1449,11 @@ Object.assign(obj.entries, {
             cfgM.remote_filters = cfgM.remote_filters.filter(function (f) { return f.uid !== m.id; });
             cfgM.remote_filters.push(entry);
             if (cfgM.picker_filters.indexOf(m.id) < 0) cfgM.picker_filters.push(m.id);
-            ids.push(m.id);
+            (m.ptb ? idsPtb : ids).push(m.id);
         });
-        cfgM.sheet_filters.unshift({ title: { en: SEC_EN, vi: SEC_VI }, filter_ids: ids, filterIds: ids });
+        // thứ tự hiện: Photobooth trước, rồi Khung ảnh
+        if (ids.length) cfgM.sheet_filters.unshift({ title: { en: SEC_EN, vi: SEC_VI }, filter_ids: ids, filterIds: ids });
+        if (idsPtb.length) cfgM.sheet_filters.unshift({ title: { en: SEC_PTB_EN, vi: SEC_PTB_VI }, filter_ids: idsPtb, filterIds: idsPtb });
 
         // ===== Dune: Arrakis Glow (lấy từ celebrity_camera_filter_config) =====
         cfgM.remote_filters = cfgM.remote_filters.filter(function (f) { return f.uid !== "dune"; });
