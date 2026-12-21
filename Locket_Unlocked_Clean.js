@@ -6,6 +6,15 @@ if (obj === null || typeof obj !== "object") { $done({}); } else {
 if (/locket/i.test(ua) || obj.entries || obj.state) {
     obj.Attention = "Chúc mừng bạn! Vui lòng không sử dụng chúng dưới mục đích thương mại!";
     obj.entries = obj.entries || {};
+
+    function patchJ(key, fn) {
+        try { var o = JSON.parse(obj.entries[key] || "{}"); fn(o); obj.entries[key] = JSON.stringify(o); } catch (e) {}
+    }
+    function enableGates(list, withOverride) {
+        ["feature_gates"].concat(withOverride ? ["feature_gates_override"] : []).forEach(function (key) {
+            patchJ(key, function (o) { list.forEach(function (k) { o[k] = "enabled"; }); });
+        });
+    }
     // Firebase bỏ qua entries nếu state là NO_CHANGE/EMPTY_CONFIG -> ép thành UPDATE
     if (obj.state !== "UPDATE") { obj.state = "UPDATE"; }
 
@@ -81,7 +90,7 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
             quality_mbps: 0.6,
             qualityMbps: 0.6
         }),
-        camera_roll: "{\"flashButton\":true,\"flash_button\":true,\"lanczos\":true,\"high_quality\":true,\"highQuality\":true,\"goldMaxDuration\":10,\"gold_max_duration\":10,\"maxDuration\":10,\"max_duration\":10,\"videoMaxDuration\":10,\"video_max_duration\":10,\"trimMaxDuration\":10,\"trim_max_duration\":10,\"maxFileSize\":104857600,\"max_file_size\":104857600,\"maxFileSizeBytes\":104857600,\"max_file_size_bytes\":104857600,\"maxSizeMB\":100,\"max_size_mb\":100,\"videoMaxSizeMB\":100,\"video_max_size_mb\":100,\"videoEnabled\":true,\"video_enabled\":true,\"videoUploadEnabled\":true,\"video_upload_enabled\":true,\"trim\":true,\"allowTrim\":true,\"allow_trim\":true,\"allowVideoTrim\":true,\"allow_video_trim\":true,\"trimEnabled\":true,\"trim_enabled\":true,\"trimVideo\":true,\"trim_video\":true,\"trimVideoEnabled\":true,\"trim_video_enabled\":true,\"trimmingEnabled\":true,\"trimming_enabled\":true,\"videoTrim\":true,\"video_trim\":true,\"videoTrimEnabled\":true,\"video_trim_enabled\":true,\"videoTrimming\":true,\"video_trimming\":true,\"videoTrimmingEnabled\":true,\"video_trimming_enabled\":true,\"videoTrimmer\":true,\"video_trimmer\":true,\"videoTrimmerEnabled\":true,\"video_trimmer_enabled\":true,\"qualityMbps\":0.7,\"quality_mbps\":0.7}",
+        camera_roll: "{\"flashButton\":true,\"flash_button\":true,\"lanczos\":true,\"high_quality\":true,\"highQuality\":true,\"goldMaxDuration\":10,\"gold_max_duration\":10,\"maxDuration\":30,\"max_duration\":30,\"videoMaxDuration\":30,\"video_max_duration\":30,\"trimMaxDuration\":30,\"trim_max_duration\":30,\"maxFileSize\":104857600,\"max_file_size\":104857600,\"maxFileSizeBytes\":104857600,\"max_file_size_bytes\":104857600,\"maxSizeMB\":100,\"max_size_mb\":100,\"videoMaxSizeMB\":100,\"video_max_size_mb\":100,\"videoEnabled\":true,\"video_enabled\":true,\"videoUploadEnabled\":true,\"video_upload_enabled\":true,\"trim\":true,\"allowTrim\":true,\"allow_trim\":true,\"allowVideoTrim\":true,\"allow_video_trim\":true,\"trimEnabled\":true,\"trim_enabled\":true,\"trimVideo\":true,\"trim_video\":true,\"trimVideoEnabled\":true,\"trim_video_enabled\":true,\"trimmingEnabled\":true,\"trimming_enabled\":true,\"videoTrim\":true,\"video_trim\":true,\"videoTrimEnabled\":true,\"video_trim_enabled\":true,\"videoTrimming\":true,\"video_trimming\":true,\"videoTrimmingEnabled\":true,\"video_trimming_enabled\":true,\"videoTrimmer\":true,\"video_trimmer\":true,\"videoTrimmerEnabled\":true,\"video_trimmer_enabled\":true,\"qualityMbps\":0.7,\"quality_mbps\":0.7}",
         live_photos: JSON.stringify({
             capture: true,
             video: true,
@@ -271,8 +280,8 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
         "camera_roll_compress_video": "true",
         "camera_roll_compress_video_before_upload": "true",
         "camera_roll_compression": "true",
-        "camera_roll_config": "{\"enabled\":true,\"video_enabled\":true,\"max_duration\":30,\"maxDuration\":30,\"gold_max_duration\":30,\"goldMaxDuration\":30,\"video_duration\":30,\"videoDuration\":30,\"max_video_duration\":30,\"maxVideoDuration\":30,\"upload_max_duration\":30,\"video_trimmer_max_duration\":30,\"trim_max_duration\":30,\"video_bitrate\":1400000,\"compress\":true,\"compress_video\":true,\"compress_video_before_upload\":true,\"transcode\":true,\"transcode_video\":true,\"max_size_mb\":6,\"max_video_size_mb\":6,\"max_video_bytes\":6291456,\"max_upload_size_bytes\":6291456,\"max_upload_size_mb\":6,\"longer_video_duration_seconds\":30,\"longer_video_max_duration\":30,\"longer_video_max_duration_seconds\":30}",
-        "camera_roll_duration": "10.0",
+        "camera_roll_config": "{\"enabled\":true,\"video_enabled\":true,\"max_duration\":30,\"maxDuration\":30,\"gold_max_duration\":30,\"goldMaxDuration\":30,\"video_duration\":30,\"videoDuration\":30,\"max_video_duration\":30,\"maxVideoDuration\":30,\"upload_max_duration\":30,\"video_trimmer_max_duration\":30,\"trim_max_duration\":30,\"video_bitrate\":1400000,\"compress\":true,\"compress_video\":true,\"compress_video_before_upload\":true,\"transcode\":true,\"transcode_video\":true,\"max_size_mb\":100,\"max_video_size_mb\":100,\"max_video_bytes\":104857600,\"max_upload_size_bytes\":104857600,\"max_upload_size_mb\":100,\"longer_video_duration_seconds\":30,\"longer_video_max_duration\":30,\"longer_video_max_duration_seconds\":30}",
+        "camera_roll_duration": "30",
         "camera_roll_duration_sec": "30",
         "camera_roll_duration_seconds": "30",
         "camera_roll_enabled": "true",
@@ -281,7 +290,7 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
         "camera_roll_limit_seconds": "30",
         "camera_roll_longer_video_enabled": "true",
         "camera_roll_longer_video_trim_enabled": "true",
-        "camera_roll_max_duration": "10.0",
+        "camera_roll_max_duration": "30",
         "camera_roll_max_duration_sec": "30",
         "camera_roll_max_duration_seconds": "30",
         "camera_roll_max_seconds": "30",
@@ -299,7 +308,7 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
         "camera_roll_trim_duration": "30",
         "camera_roll_trim_duration_seconds": "30",
         "camera_roll_trim_enabled": "true",
-        "camera_roll_trim_max_duration": "10.0",
+        "camera_roll_trim_max_duration": "30",
         "camera_roll_trim_max_duration_seconds": "30",
         "camera_roll_trim_max_seconds": "30",
         "camera_roll_trimming_enabled": "true",
@@ -314,7 +323,7 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
         "camera_roll_video_30s_enabled": "true",
         "camera_roll_video_bitrate": "1400000",
         "camera_roll_video_compression": "true",
-        "camera_roll_video_config": "{\"enabled\":true,\"video_enabled\":true,\"max_duration\":30,\"maxDuration\":30,\"gold_max_duration\":30,\"goldMaxDuration\":30,\"video_duration\":30,\"videoDuration\":30,\"max_video_duration\":30,\"maxVideoDuration\":30,\"upload_max_duration\":30,\"video_trimmer_max_duration\":30,\"trim_max_duration\":30,\"video_bitrate\":1400000,\"compress\":true,\"compress_video\":true,\"compress_video_before_upload\":true,\"transcode\":true,\"transcode_video\":true,\"max_size_mb\":6,\"max_video_size_mb\":6,\"max_video_bytes\":6291456,\"max_upload_size_bytes\":6291456,\"max_upload_size_mb\":6,\"longer_video_duration_seconds\":30,\"longer_video_max_duration\":30,\"longer_video_max_duration_seconds\":30}",
+        "camera_roll_video_config": "{\"enabled\":true,\"video_enabled\":true,\"max_duration\":30,\"maxDuration\":30,\"gold_max_duration\":30,\"goldMaxDuration\":30,\"video_duration\":30,\"videoDuration\":30,\"max_video_duration\":30,\"maxVideoDuration\":30,\"upload_max_duration\":30,\"video_trimmer_max_duration\":30,\"trim_max_duration\":30,\"video_bitrate\":1400000,\"compress\":true,\"compress_video\":true,\"compress_video_before_upload\":true,\"transcode\":true,\"transcode_video\":true,\"max_size_mb\":100,\"max_video_size_mb\":100,\"max_video_bytes\":104857600,\"max_upload_size_bytes\":104857600,\"max_upload_size_mb\":100,\"longer_video_duration_seconds\":30,\"longer_video_max_duration\":30,\"longer_video_max_duration_seconds\":30}",
         "camera_roll_video_duration": "30",
         "camera_roll_video_duration_sec": "30",
         "camera_roll_video_duration_seconds": "30",
@@ -323,7 +332,7 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
         "camera_roll_video_length_seconds": "30",
         "camera_roll_video_limit": "30",
         "camera_roll_video_limit_seconds": "30",
-        "camera_roll_video_max_duration": "10.0",
+        "camera_roll_video_max_duration": "30",
         "camera_roll_video_max_duration_sec": "30",
         "camera_roll_video_max_duration_seconds": "30",
         "camera_roll_video_max_length": "30",
@@ -334,7 +343,7 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
         "camera_roll_video_trim_duration": "30",
         "camera_roll_video_trim_duration_seconds": "30",
         "camera_roll_video_trim_enabled": "true",
-        "camera_roll_video_trim_max_duration": "10.0",
+        "camera_roll_video_trim_max_duration": "30",
         "camera_roll_video_trim_max_duration_seconds": "30",
         "camera_roll_video_trim_max_seconds": "30",
         "camera_roll_video_trimmer_enabled": "true",
@@ -437,9 +446,9 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
         "maxTrimDurationSeconds": "30",
         "maxTrimSeconds": "30",
         "maxVideoBitrate": "1500000",
-        "maxVideoBytes": "6291456",
-        "maxVideoFileSize": "6291456",
-        "maxVideoSizeMb": "6",
+        "maxVideoBytes": "104857600",
+        "maxVideoFileSize": "104857600",
+        "maxVideoSizeMb": "100",
         "maxVideoUploadDuration": "30",
         "maxVideoUploadDurationSeconds": "30",
         "maxVideoUploadLength": "30",
@@ -507,7 +516,7 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
         "trimMaxSeconds": "30",
         "trim_duration": "30",
         "trim_duration_seconds": "30",
-        "trim_max_duration": "10.0",
+        "trim_max_duration": "30",
         "trim_max_duration_sec": "30",
         "trim_max_duration_seconds": "30",
         "trim_max_seconds": "30",
@@ -594,9 +603,9 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
         "video_length_seconds": "60",
         "video_max_duration": "60",
         "video_max_duration_sec": "60",
-        "video_max_file_size": "6291456",
+        "video_max_file_size": "104857600",
         "video_max_resolution": "720p",
-        "video_max_size_mb": "6",
+        "video_max_size_mb": "100",
         "video_picker_duration": "30",
         "video_picker_duration_seconds": "30",
         "video_picker_max_duration": "30",
@@ -615,7 +624,7 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
         "video_trim_duration": "30",
         "video_trim_duration_seconds": "30",
         "video_trim_enabled": "true",
-        "video_trim_max_duration": "10.0",
+        "video_trim_max_duration": "30",
         "video_trim_max_duration_seconds": "30",
         "video_trim_max_seconds": "30",
         "video_trimmer_duration": "30",
@@ -631,7 +640,7 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
         "video_upload_30s_enabled": "true",
         "video_upload_compress_video": "true",
         "video_upload_compress_video_before_upload": "true",
-        "video_upload_config": "{\"enabled\":true,\"video_enabled\":true,\"max_duration\":30,\"maxDuration\":30,\"gold_max_duration\":30,\"goldMaxDuration\":30,\"video_duration\":30,\"videoDuration\":30,\"max_video_duration\":30,\"maxVideoDuration\":30,\"upload_max_duration\":30,\"video_trimmer_max_duration\":30,\"trim_max_duration\":30,\"video_bitrate\":1400000,\"compress\":true,\"compress_video\":true,\"compress_video_before_upload\":true,\"transcode\":true,\"transcode_video\":true,\"max_size_mb\":6,\"max_video_size_mb\":6,\"max_video_bytes\":6291456,\"max_upload_size_bytes\":6291456,\"max_upload_size_mb\":6,\"longer_video_duration_seconds\":30,\"longer_video_max_duration\":30,\"longer_video_max_duration_seconds\":30}",
+        "video_upload_config": "{\"enabled\":true,\"video_enabled\":true,\"max_duration\":30,\"maxDuration\":30,\"gold_max_duration\":30,\"goldMaxDuration\":30,\"video_duration\":30,\"videoDuration\":30,\"max_video_duration\":30,\"maxVideoDuration\":30,\"upload_max_duration\":30,\"video_trimmer_max_duration\":30,\"trim_max_duration\":30,\"video_bitrate\":1400000,\"compress\":true,\"compress_video\":true,\"compress_video_before_upload\":true,\"transcode\":true,\"transcode_video\":true,\"max_size_mb\":6,\"max_video_size_mb\":6,\"max_video_bytes\":104857600,\"max_upload_size_bytes\":104857600,\"max_upload_size_mb\":6,\"longer_video_duration_seconds\":30,\"longer_video_max_duration\":30,\"longer_video_max_duration_seconds\":30}",
         "video_upload_duration": "30",
         "video_upload_duration_sec": "30",
         "video_upload_duration_seconds": "30",
@@ -640,15 +649,15 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
         "video_upload_length_seconds": "30",
         "video_upload_limit": "30",
         "video_upload_limit_seconds": "30",
-        "video_upload_max_bytes": "6291456",
+        "video_upload_max_bytes": "104857600",
         "video_upload_max_duration": "30",
         "video_upload_max_duration_sec": "30",
         "video_upload_max_duration_seconds": "30",
         "video_upload_max_length": "30",
         "video_upload_max_length_seconds": "30",
         "video_upload_max_seconds": "30",
-        "video_upload_max_size_bytes": "6291456",
-        "video_upload_max_size_mb": "6",
+        "video_upload_max_size_bytes": "104857600",
+        "video_upload_max_size_mb": "100",
         "video_upload_seconds": "30",
         "video_upload_transcode": "true",
         "video_width": "720"
@@ -1124,33 +1133,19 @@ memory_notifications_config: obj.entries.memory_notifications_config == null ? "
     });
 
     // Cổng video dài / cắt video / bộ lọc theo bot server (đặt enabled)
-    try {
-        var gv = JSON.parse(obj.entries.feature_gates || "{}");
-        var gvo = JSON.parse(obj.entries.feature_gates_override || "{}");
-        ["camera_roll_video", "camera_roll_video_30s", "camera_roll_video_upload", "longer_video_30s",
+    enableGates(["camera_roll_video", "camera_roll_video_30s", "camera_roll_video_upload", "longer_video_30s",
          "photo_library_video", "can_upload_30s_video", "can_record_30s_video", "profileBadge", "video_30s",
          "video_60s", "streaks", "groups", "filter", "filters", "photo_filters", "ai_filters", "holiday_effects",
          "holiday_filters", "ar_filters", "camera_filter_button", "custom_filters", "create_filter",
-         "extended_video_30s"].forEach(function (k) { gv[k] = "enabled"; gvo[k] = "enabled"; });
-        obj.entries.feature_gates = JSON.stringify(gv);
-        obj.entries.feature_gates_override = JSON.stringify(gvo);
-    } catch (e) {}
+         "extended_video_30s"], true);
 
     // Gộp thêm vào feature_gates và camera (giữ nguyên các giá trị cũ)
-    try {
-        var gates = JSON.parse(obj.entries.feature_gates || "{}");
-        ["photobooth", "photo_booth", "photobooth_mode", "photobooth_camera", "photobooth_strip",
+    enableGates(["photobooth", "photo_booth", "photobooth_mode", "photobooth_camera", "photobooth_strip",
          "photobooth_button", "photobooth_icon", "grid_capture", "camera_mode", "camera_modes",
          "camera_mode_button", "camera_timer", "countdown_timer", "timer", "countdown", "self_timer",
          "reply_moment_photo", "direct_message_camera_reply", "photo_reply", "moment_photo_reply",
-         "reply_moment_with_photo", "history_photo_reply"].forEach(function (k) { gates[k] = "enabled"; });
-        obj.entries.feature_gates = JSON.stringify(gates);
-    } catch (e) {}
-    try {
-        var cam = JSON.parse(obj.entries.camera || "{}");
-        cam.timer = true; cam.self_timer = true; cam.countdown_timer = true;
-        obj.entries.camera = JSON.stringify(cam);
-    } catch (e) {}
+         "reply_moment_with_photo", "history_photo_reply"], false);
+    patchJ("camera", function (c) { c.timer = c.self_timer = c.countdown_timer = true; });
 
 
     // ===== Giao diện camera mới: viewfinder + hẹn giờ + photobooth (theo RemoteConfig c9d7d0aa) =====
@@ -1194,19 +1189,11 @@ memory_notifications_config: obj.entries.memory_notifications_config == null ? "
         zoom_controls_enabled: "true",
         zoom_selector_enabled: "true"
     });
-    try {
-        var g = JSON.parse(obj.entries.feature_gates || "{}");
-        var go = JSON.parse(obj.entries.feature_gates_override || "{}");
-        ["ai_looks", "aspect_ratio", "aspect_ratio_picker", "beauty_filter", "beauty_filters", "camera_color_filter", "camera_color_filters", "camera_controls", "camera_controls_redesign", "camera_controls_v2", "camera_filter", "camera_filter_palette", "camera_filter_sheet", "camera_filters", "camera_looks", "camera_lut", "camera_luts", "camera_mode", "camera_mode_button", "camera_mode_picker", "camera_mode_selector", "camera_mode_toggle", "camera_modes", "camera_modes_picker", "camera_presets", "camera_style_filter", "camera_style_filters", "camera_timer", "camera_ultra_wide", "camera_viewfinder_controls", "camera_zoom", "countdown", "countdown_timer", "custom_looks", "direct_message_camera_reply", "face_filter", "face_filters", "grid_capture", "history_activity_reply", "history_photo_reply", "layout_picker", "locket_looks", "looks", "moment_photo_reply", "overlay_navigator", "overlay_navigator_enabled", "overlay_picker", "overlay_picker_enabled", "overlays", "photo_booth", "photo_reply", "photobooth", "photobooth_button", "photobooth_camera", "photobooth_icon", "photobooth_mode", "photobooth_strip", "presets", "reply_moment_photo", "reply_moment_with_photo", "self_timer", "style_filter", "style_filters", "timer", "viewfinder_controls", "viewfinder_redesign", "zoom", "zoom_controls", "zoom_selector"].forEach(function (k) { g[k] = "enabled"; go[k] = "enabled"; });
-        obj.entries.feature_gates = JSON.stringify(g);
-        obj.entries.feature_gates_override = JSON.stringify(go);
-    } catch (e) {}
-    try {
-        var cam = JSON.parse(obj.entries.camera || "{}");
+    enableGates(["ai_looks", "aspect_ratio", "aspect_ratio_picker", "beauty_filter", "beauty_filters", "camera_color_filter", "camera_color_filters", "camera_controls", "camera_controls_redesign", "camera_controls_v2", "camera_filter", "camera_filter_palette", "camera_filter_sheet", "camera_filters", "camera_looks", "camera_lut", "camera_luts", "camera_mode", "camera_mode_button", "camera_mode_picker", "camera_mode_selector", "camera_mode_toggle", "camera_modes", "camera_modes_picker", "camera_presets", "camera_style_filter", "camera_style_filters", "camera_timer", "camera_ultra_wide", "camera_viewfinder_controls", "camera_zoom", "countdown", "countdown_timer", "custom_looks", "direct_message_camera_reply", "face_filter", "face_filters", "grid_capture", "history_activity_reply", "history_photo_reply", "layout_picker", "locket_looks", "looks", "moment_photo_reply", "overlay_navigator", "overlay_navigator_enabled", "overlay_picker", "overlay_picker_enabled", "overlays", "photo_booth", "photo_reply", "photobooth", "photobooth_button", "photobooth_camera", "photobooth_icon", "photobooth_mode", "photobooth_strip", "presets", "reply_moment_photo", "reply_moment_with_photo", "self_timer", "style_filter", "style_filters", "timer", "viewfinder_controls", "viewfinder_redesign", "zoom", "zoom_controls", "zoom_selector"], true);
+    patchJ("camera", function (cam) {
         var add = {"ultra_wide": true, "ultraWide": true, "telephoto": true, "lanczos": true, "srgb": true, "flash_button": true, "flashButton": true, "volume_button": true, "volumeButton": true, "filters": true, "looks": true, "camera_filter": true, "microphone": true, "microphone_button": true, "microphoneButton": true, "camera_microphone": true, "cameraMicrophone": true, "camera_microphone_enabled": true, "cameraMicrophoneEnabled": true, "video_sound": true, "videoSound": true, "sound": true, "audio": true, "audio_enabled": true, "sound_enabled": true, "record_audio": true, "timer": true, "self_timer": true, "countdown_timer": true};
         Object.keys(add).forEach(function (k) { if (!(k in cam)) cam[k] = add[k]; });
-        obj.entries.camera = JSON.stringify(cam);
-    } catch (e) {}
+    });
 
     // ===== Chọn kiểu máy ảnh (Digicam / Film / Instant...) + bộ lọc kiểu (theo RemoteConfig c9d7d0aa) =====
     Object.assign(obj.entries, {
@@ -1306,11 +1293,7 @@ try {
 
     if (liveCfg && typeof liveCfg === "object" && !Array.isArray(liveCfg)) {
         Object.assign(liveCfg, {
-            capture: true,
             video: true,
-            viewing: true,
-            catch_up: true,
-            widget_playback: true
         });
 
         obj.entries.live_photos = JSON.stringify(liveCfg);
