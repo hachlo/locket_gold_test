@@ -2257,10 +2257,10 @@ if (obj && obj.entries) {
         e20.rollcall_picker_pinch_zoom_enabled = "true";
         e20.rollcall_picker_v2_enabled = "true";
         // Key mới từ RemoteConfig server (12/2026): cờ số giữ nguyên giá trị server
-        e20.flag_1 = "4000"; e20.flag_8 = "21"; e20.flag_16 = "1130868880"; e20.flag_20 = "2007080892";
-        e20.flag_21 = "190"; e20.flag_32 = "2"; e20.flag_38 = "1616632069"; e20.flag_44 = "1678825856";
-        e20.flag_46 = "1350685663"; e20.flag_47 = "1603083209"; e20.flag_48 = "1753087825";
-        e20.android_flag_12 = "0";
+        e20.flag_1 = "1"; e20.flag_8 = "1"; e20.flag_16 = "1"; e20.flag_20 = "1";
+        e20.flag_21 = "1"; e20.flag_32 = "1"; e20.flag_38 = "1"; e20.flag_44 = "1";
+        e20.flag_46 = "1"; e20.flag_47 = "1"; e20.flag_48 = "1";
+        e20.android_flag_12 = "1";
         e20.map_prototype_enabled = "true";
         e20.rollcall_tag_friend_mode = "imessage";
         e20.rollcall_tag_reengagement = "true";
