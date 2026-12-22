@@ -710,14 +710,18 @@ if (/locket/i.test(ua) || obj.entries || obj.state) {
         widget_auth_fix: "true",
         widget_auth_fix_2: "true",
         widget_sync_token_reload_mode: "clearTokenNever",
+        // Khung Giáng Sinh (server: christmas_2027), chạy từ hôm nay 22/12/2026
         widget_frame_event: JSON.stringify({
-            uid: "midautumn_2026",
-            url: "https://i.ibb.co/1Yt1Dzzy/Shin-chan-1.png",
+            uid: "christmas_2027",
+            url: "https://public.locketcamera.com/locket-public/widget_frames/christmas_2027/christmas_2027.png",
             use_local_time_zone: true,
             placement: "below",
-            start_at: "2020-01-01T00:00:00",
-            end_at: "2099-12-31T23:59:59"
+            start_at: "2026-12-22T00:00:00",
+            end_at: "2026-12-25T23:59:00",
+            custom_widget_frames: []
         }),
+        // Shin-chan tạm tắt (bỏ comment để dùng lại, đổi uid/end_at nếu cần):
+        // { uid: "midautumn_2026", url: "https://i.ibb.co/1Yt1Dzzy/Shin-chan-1.png", use_local_time_zone: true, placement: "below", start_at: "2020-01-01T00:00:00", end_at: "2099-12-31T23:59:59" }
         live_activity_push_to_start_token_force_update: "true",
         live_activity_push_to_start_token_logging: "true",
         live_activity_push_to_start_token_manual_refresh: "true",
@@ -2252,6 +2256,12 @@ if (obj && obj.entries) {
         });
         e20.rollcall_picker_pinch_zoom_enabled = "true";
         e20.rollcall_picker_v2_enabled = "true";
+        // Key mới từ RemoteConfig server (12/2026): cờ số giữ nguyên giá trị server
+        e20.flag_1 = "4000"; e20.flag_8 = "21"; e20.flag_16 = "1130868880"; e20.flag_20 = "2007080892";
+        e20.flag_21 = "190"; e20.flag_32 = "2"; e20.flag_38 = "1616632069"; e20.flag_44 = "1678825856";
+        e20.flag_46 = "1350685663"; e20.flag_47 = "1603083209"; e20.flag_48 = "1753087825";
+        e20.android_flag_12 = "0";
+        e20.map_prototype_enabled = "true";
         e20.rollcall_tag_friend_mode = "imessage";
         e20.rollcall_tag_reengagement = "true";
         e20.rollcall_video_max_duration_seconds = "60";
