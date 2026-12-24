@@ -19,5 +19,11 @@ rc_rt = type=http-request,pattern=^https:\/\/firebaseremoteconfigrealtime\.googl
 ^https:\/\/api\.locketcamera\.com\/media\/pb_[0-9]{10}_[0-9a-f]{16}\.jpg\?k=([^&]*).*$ 'https://photobooth-compose.vercel.app/api/compose?k=$1' 302
 ^https:\/\/api\.locketcamera\.com\/media\/ai_[0-9]{10}_[0-9a-f]{16}\.jpg\?k=([^&]*).*$ https://locket-ai-filter.vercel.app/api/locket?k=$1 302
 
+[Header Rewrite]
+http-request ^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+ header-del If-None-Match
+http-request ^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+ header-del if-none-match
+http-request ^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+ header-del If-Modified-Since
+http-request ^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+ header-del x-goog-if-none-match
+
 [MITM]
 hostname = %APPEND% api.revenuecat.com, raw.githubusercontent.com, firebaseremoteconfig.googleapis.com, api.locketcamera.com, firebasestorage.googleapis.com, cdn.locketcamera.com, firebaseremoteconfigrealtime.googleapis.com
