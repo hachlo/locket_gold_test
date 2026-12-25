@@ -1939,8 +1939,8 @@ console.log("[Ranking] " + e12.recipient_ranking_config);
     e12.widget_rewind_event = JSON.stringify({
         uid: "rewind_year_2026_v2",
         override_monthly_schedule: "2026-12",
-        start_at: "2026-12-12T00:00:00",
-        end_at: "2027-01-09T23:59:59",
+        start_at: "2020-01-01T00:00:00",   // tắt banner Rewind 2026
+        end_at: "2020-01-01T00:00:01",
         prefetch_moments: false,
         playback_config: {
             title: "2026 Rewind",
@@ -2217,8 +2217,8 @@ if (obj && obj.entries) {
             rw20 = {
                 uid: "rewind_year_2026_v2",
                 override_monthly_schedule: "2026-12",
-                start_at: "2026-12-12T00:00:00",
-                end_at: "2027-01-09T23:59:59",
+                start_at: "2020-01-01T00:00:00",
+                end_at: "2020-01-01T00:00:01",
                 prefetch_moments: false,
                 playback_config: {
                     title: "2026 Rewind",
@@ -2239,7 +2239,10 @@ if (obj && obj.entries) {
         rw20.playback_config.title = "Locket Rewind 2026";
         rw20.playback_config.sticker_text = "Rewind 2026";
         rw20.widget_config = { title: "Rewind 2026" };
-        rw20.banner_end_at = rw20.banner_end_at || rw20.end_at || "2027-01-31T23:59:59";
+        // Tắt banner Rewind 2026: đặt khung giờ đã qua
+        rw20.start_at = "2020-01-01T00:00:00";
+        rw20.end_at = "2020-01-01T00:00:01";
+        rw20.banner_end_at = "2020-01-01T00:00:01";
         rw20.duration_after_playback = 604800;
         rw20.playback_config = Object.assign(rw20.playback_config || {}, {
             rank_moments: true,
@@ -2250,7 +2253,7 @@ if (obj && obj.entries) {
             countdown: true
         });
         e20.widget_rewind_event = JSON.stringify(rw20);
-        e20.widget_rewind_event_enabled = "true";
+        e20.widget_rewind_event_enabled = "false";
         e20.calendarRewindEnabled = "true";
 
         // ===== Rollcall mới =====
