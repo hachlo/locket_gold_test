@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cài Locket</title>
+<style>
+:root{color-scheme:light dark}
+body{font:16px/1.5 -apple-system,sans-serif;max-width:420px;margin:0 auto;padding:32px 16px;background:Canvas;color:CanvasText}
+h1{font-size:24px;margin:0 0 16px}
+a.btn,button{display:block;width:100%;box-sizing:border-box;margin:0 0 12px;padding:14px;border-radius:12px;border:1px solid #8886;font:600 16px -apple-system,sans-serif;text-align:center;text-decoration:none;background:transparent;color:inherit}
+a.btn{background:#d7263d;color:#fff;border:0}
+li{margin-bottom:8px}
+code{word-break:break-all;font-size:13px}
+</style></head><body>
+<h1>Cài module Locket</h1>
+<a class="btn" id="go" href="#">Thêm vào Shadowrocket</a>
+<button id="copy" type="button">Sao chép link module</button>
+<p><code id="url"></code></p>
+<p>Chỉ làm lần đầu trên mỗi máy:</p>
+<ol>
+<li>Shadowrocket: Cấu hình → bấm (i) → Giải mã HTTPS → tạo và cài chứng chỉ.</li>
+<li>Cài đặt iOS → Cài đặt chung → Giới thiệu → Cài đặt tin cậy chứng nhận → bật chứng chỉ Shadowrocket.</li>
+<li>Bật module, bật VPN, mở Locket 2 lần.</li>
+</ol>
+<script>
+var u = new URL("Locket_All.sgmodule", location.href).href;
+document.getElementById("url").textContent = u;
+document.getElementById("go").href = "shadowrocket://install?module=" + encodeURIComponent(u);
+document.getElementById("copy").onclick = function () {
+  var b = this;
+  navigator.clipboard.writeText(u).then(function () { b.textContent = "Đã sao chép"; }, function () { b.textContent = "Hãy nhấn giữ link bên dưới để chép"; });
+};
+</script>
+</body></html>
