@@ -82,7 +82,7 @@ Các script chỉ đọc được và sửa được phản hồi khi Shadowrock
 | `Locket.js` | Phản hồi RevenueCat | Thêm gói Gold giả vào thông tin đăng ký |
 | `del_header.js` | Request RevenueCat | Xoá ETag, đặt header vùng thành Mỹ |
 | `Locket_rc_us.js` | Request Firebase Remote Config | Đặt quốc gia/múi giờ thành Mỹ |
-| `Locket_Unlocked_Clean.js` | Phản hồi Firebase Remote Config | Bật các tính năng Gold |
+| `Locket_Unlocked_Clean.js` | Phản hồi Firebase Remote Config | Bật các tính năng chính thức và thử nghiệm (có thể không ổn định) |
 
 ## Khắc phục sự cố
 
