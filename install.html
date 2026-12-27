@@ -9,6 +9,34 @@ a.btn,button{display:block;width:100%;box-sizing:border-box;margin:0 0 12px;padd
 a.btn{background:#d7263d;color:#fff;border:0}
 li{margin-bottom:8px}
 code{word-break:break-all;font-size:13px}
+/* Hiệu ứng: xóa khối này nếu không thích */
+@media (prefers-reduced-motion:no-preference){
+body>*{animation:up .6s ease both}
+body>:nth-child(2){animation-delay:.1s}body>:nth-child(3){animation-delay:.2s}body>:nth-child(4){animation-delay:.3s}body>:nth-child(5){animation-delay:.4s}body>:nth-child(6){animation-delay:.5s}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+a.btn{background:linear-gradient(110deg,#d7263d 35%,#ff7a8a 50%,#d7263d 65%);background-size:250% 100%;animation:up .6s .1s ease both,shine 2.8s linear infinite}
+@keyframes shine{from{background-position:100% 0}to{background-position:-50% 0}}
+a.btn:active,button:active{transform:scale(.96)}
+.heart{position:fixed;pointer-events:none;font-size:22px;animation:fly 1s ease-out forwards}
+@keyframes fly{to{opacity:0;transform:translate(var(--x),var(--y)) scale(1.6)}}
+}
+/* Nền màu sinh động */
+html{color-scheme:dark;background:#2a0f4a}
+body{color:#fff;background:transparent;position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(135deg,#2a0f4a,#8e1f6b,#d7263d,#b8561a,#2a0f4a);background-size:400% 400%}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg span{position:absolute;bottom:-60px;opacity:.55}
+ol,p{background:#0004;border-radius:14px;padding:12px 16px}ol{padding-left:34px}
+a.btn{box-shadow:0 0 24px #ff7a8a88}button{background:#ffffff22;border-color:#fff6}
+h1{text-align:center;font-size:30px;text-shadow:0 0 18px #ff9ecb}
+@media (prefers-reduced-motion:no-preference){
+body::before{animation:bgmove 12s ease infinite}
+@keyframes bgmove{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+.bg span{animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh) rotate(360deg)}}
+}
+/* Nút chính nổi trên nền màu */
+a.btn{background:linear-gradient(110deg,#fff 35%,#ffd36b 50%,#fff 65%);background-size:250% 100%;color:#8e1f6b}
 </style></head><body>
 <h1>Cài module Locket</h1>
 <a class="btn" id="go" href="#">Thêm vào Shadowrocket</a>
@@ -28,5 +56,35 @@ document.getElementById("copy").onclick = function () {
   var b = this;
   navigator.clipboard.writeText(u).then(function () { b.textContent = "Đã sao chép"; }, function () { b.textContent = "Hãy nhấn giữ link bên dưới để chép"; });
 };
+// Tim bay khi bấm nút
+document.addEventListener("click", function (e) {
+  var t = e.target.closest("a.btn,button");
+  if (!t || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  var r = t.getBoundingClientRect(), x = e.clientX || r.left + r.width / 2, y = e.clientY || r.top + r.height / 2;
+  for (var i = 0; i < 12; i++) {
+    var h = document.createElement("span");
+    h.className = "heart"; h.textContent = i % 3 ? "💛" : "❤️";
+    h.style.left = x + "px"; h.style.top = y + "px";
+    h.style.setProperty("--x", (Math.random() * 200 - 100) + "px");
+    h.style.setProperty("--y", (-Math.random() * 160 - 20) + "px");
+    h.addEventListener("animationend", function () { this.remove(); });
+    document.body.appendChild(h);
+  }
+});
+// Biểu tượng bay ở nền
+(function () {
+  var box = document.createElement("div"); box.className = "bg"; box.setAttribute("aria-hidden", "true");
+  var icons = ["💛", "✨", "📸", "💖", "🎀", "⭐"];
+  for (var i = 0; i < 24; i++) {
+    var e = document.createElement("span"), d = 7 + Math.random() * 9;
+    e.textContent = icons[i % icons.length];
+    e.style.left = Math.random() * 95 + "%";
+    e.style.fontSize = 14 + Math.random() * 22 + "px";
+    e.style.animationDuration = d + "s";
+    e.style.animationDelay = -Math.random() * d + "s";
+    box.appendChild(e);
+  }
+  document.documentElement.appendChild(box);
+})();
 </script>
 </body></html>
